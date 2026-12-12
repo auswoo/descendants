@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 11",
    "Dec 12"
   ],
-  "updatedAt": "2026-12-12T21:46:02.853189Z",
-  "updatedTimePT": "1:46 PM PST",
-  "updatedLongPT": "Dec 12, 1:46 PM PST",
+  "updatedAt": "2026-12-12T21:51:09.069240Z",
+  "updatedTimePT": "1:51 PM PST",
+  "updatedLongPT": "Dec 12, 1:51 PM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     5652,
     6949,
     8616,
-    4273
+    4367
    ],
    "stages": [
     [
@@ -534,9 +534,9 @@ window.BOARD_DATA = {
      78
     ],
     [
-     67,
+     63,
      75,
-     33
+     37
     ]
    ],
    "stress": [
@@ -697,7 +697,7 @@ window.BOARD_DATA = {
     7.42,
     8.41,
     9.37,
-    4.22
+    4.26
    ],
    "hrSeries": [
     [
@@ -3665,22 +3665,22 @@ window.BOARD_DATA = {
      65,
      69,
      73,
-     78,
+     77,
      82,
      86,
      90,
      94,
      98,
-     98,
+     97,
      94,
      90,
      86,
      82,
      78,
      74,
-     70,
-     66,
-     null,
+     71,
+     67,
+     63,
      null,
      null,
      null,
@@ -3772,7 +3772,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 66 vs own avg 55",
    "hrvVsOwnToday": "HRV 55 vs own avg 55",
    "weekly": {
-    "steps": 39782,
+    "steps": 39876,
     "dist": 0.0,
     "avgSleep": 91.2,
     "avgRecovery": 80,
@@ -3784,7 +3784,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 11 (96)"
    },
    "monthly": {
-    "steps": 253758,
+    "steps": 253852,
     "dist": 0.0,
     "avgSleep": 85.9,
     "avgRecovery": 71,
@@ -12299,7 +12299,7 @@ window.BOARD_DATA = {
     null,
     null,
     5.02,
-    6.53
+    6.58
    ],
    "hrSeries": [
     null,
@@ -12460,7 +12460,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Jordan leads steps</b> &mdash; 61,971 vs 39,782 this week (1.6\u00d7).",
+  "<b>Jordan leads steps</b> &mdash; 61,971 vs 39,876 this week (1.6\u00d7).",
   "<b>Austin leads sleep</b> &mdash; avg 91.2 vs 79.6.",
   "<b>Austin leads recovery</b> &mdash; avg 80 vs 72.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
