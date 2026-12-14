@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 13",
    "Dec 14"
   ],
-  "updatedAt": "2026-12-14T17:26:41.887407Z",
-  "updatedTimePT": "9:26 AM PST",
-  "updatedLongPT": "Dec 14, 9:26 AM PST",
+  "updatedAt": "2026-12-14T17:56:59.304776Z",
+  "updatedTimePT": "9:56 AM PST",
+  "updatedLongPT": "Dec 14, 9:56 AM PST",
   "live": true
  },
  "days": [
@@ -11630,7 +11630,7 @@ window.BOARD_DATA = {
     null,
     null,
     10.22,
-    1.44,
+    1.3,
     null
    ],
    "hrSeries": [
@@ -11951,7 +11951,7 @@ window.BOARD_DATA = {
     5387,
     7259,
     5207,
-    660
+    1322
    ],
    "stages": [
     null,
@@ -12215,7 +12215,7 @@ window.BOARD_DATA = {
     140,
     169,
     154,
-    124
+    125
    ],
    "dist": [
     null,
@@ -12279,7 +12279,7 @@ window.BOARD_DATA = {
     8,
     19,
     12,
-    0
+    1
    ],
    "hrload": [
     null,
@@ -12311,7 +12311,7 @@ window.BOARD_DATA = {
     5.02,
     15.0,
     8.92,
-    0.14
+    0.3
    ],
    "hrSeries": [
     null,
@@ -12442,29 +12442,29 @@ window.BOARD_DATA = {
     501
    ],
    "strainYesterday": 12,
-   "strainToday": 0,
+   "strainToday": 1,
    "hrvVsOwnYesterday": "HRV 29.31628 vs own avg 37",
    "hrvVsOwnToday": "HRV 33.703144 vs own avg 37",
    "weekly": {
-    "steps": 660,
+    "steps": 1322,
     "dist": 0.0,
     "avgSleep": 61.0,
     "avgRecovery": 55,
     "avgHrv": 33.7,
-    "avgStrain": 0.0,
-    "totalStrain": 0,
+    "avgStrain": 1.0,
+    "totalStrain": 1,
     "lowRhr": 65.0,
     "bestRec": "Dec 14 (55)",
     "bestSleep": "Dec 14 (61.0)"
    },
    "monthly": {
-    "steps": 18513,
+    "steps": 19175,
     "dist": 0.0,
     "avgSleep": 67.8,
     "avgRecovery": 61,
     "avgHrv": 36.5,
-    "avgStrain": 9.8,
-    "totalStrain": 39,
+    "avgStrain": 10.0,
+    "totalStrain": 40,
     "lowRhr": 59.0,
     "bestRec": "Dec 11 (71)",
     "bestSleep": "Dec 11 (80.0)"
@@ -12472,7 +12472,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ethan leads steps</b> &mdash; 691 vs 660 this week (1.0\u00d7).",
+  "<b>Jacob leads steps</b> &mdash; 1,322 vs 691 this week (1.9\u00d7).",
   "<b>Jadon leads sleep</b> &mdash; avg 78.0 vs 65.0.",
   "<b>Jadon leads recovery</b> &mdash; avg 63 vs 61.",
   "<b>Bottom line</b> &mdash; Jordan leads the last full day; Jadon leads the week."
