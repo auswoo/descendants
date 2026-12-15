@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 13",
    "Dec 14"
   ],
-  "updatedAt": "2026-12-15T00:56:29.433732Z",
-  "updatedTimePT": "4:56 PM PST",
-  "updatedLongPT": "Dec 14, 4:56 PM PST",
+  "updatedAt": "2026-12-15T01:26:37.607240Z",
+  "updatedTimePT": "5:26 PM PST",
+  "updatedLongPT": "Dec 14, 5:26 PM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     8616,
     7024,
     6613,
-    3448
+    3678
    ],
    "stages": [
     [
@@ -697,7 +697,7 @@ window.BOARD_DATA = {
     9.37,
     9.6,
     8.03,
-    4.5
+    4.65
    ],
    "hrSeries": [
     [
@@ -2184,8 +2184,8 @@ window.BOARD_DATA = {
      72,
      72,
      67,
-     69,
-     null,
+     67,
+     70,
      null,
      null,
      null,
@@ -3674,17 +3674,17 @@ window.BOARD_DATA = {
      78,
      75,
      71,
-     67,
+     68,
      64,
-     62,
+     61,
      60,
      58,
-     57,
-     55,
+     56,
+     54,
      53,
      51,
      49,
-     48,
+     47,
      46,
      null,
      null,
@@ -3772,7 +3772,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 57 vs own avg 55",
    "hrvVsOwnToday": "HRV 55 vs own avg 55",
    "weekly": {
-    "steps": 3448,
+    "steps": 3678,
     "dist": 0.0,
     "avgSleep": 65.0,
     "avgRecovery": 61,
@@ -3784,7 +3784,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 14 (65)"
    },
    "monthly": {
-    "steps": 253914,
+    "steps": 254144,
     "dist": 0.0,
     "avgSleep": 85.2,
     "avgRecovery": 71,
@@ -11634,7 +11634,7 @@ window.BOARD_DATA = {
     null,
     null,
     10.22,
-    3.56,
+    3.66,
     null
    ],
    "hrSeries": [
@@ -12315,7 +12315,7 @@ window.BOARD_DATA = {
     5.02,
     15.0,
     8.92,
-    4.05
+    4.19
    ],
    "hrSeries": [
     null,
@@ -12476,7 +12476,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Austin leads steps</b> &mdash; 3,448 vs 3,393 this week (1.0\u00d7).",
+  "<b>Austin leads steps</b> &mdash; 3,678 vs 3,393 this week (1.1\u00d7).",
   "<b>Jordan leads sleep</b> &mdash; avg 81.0 vs 76.0.",
   "<b>Jordan leads recovery</b> &mdash; avg 74 vs 63.",
   "<b>Bottom line</b> &mdash; Jordan leads the last full day; Jordan leads the week."
