@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 15",
    "Dec 16"
   ],
-  "updatedAt": "2026-12-16T10:56:37.762531Z",
-  "updatedTimePT": "2:56 AM PST",
-  "updatedLongPT": "Dec 16, 2:56 AM PST",
+  "updatedAt": "2026-12-16T11:26:40.559540Z",
+  "updatedTimePT": "3:26 AM PST",
+  "updatedLongPT": "Dec 16, 3:26 AM PST",
   "live": true
  },
  "days": [
@@ -3921,7 +3921,7 @@ window.BOARD_DATA = {
     51,
     52,
     55,
-    null
+    53
    ],
    "steps": [
     9643,
@@ -3953,7 +3953,7 @@ window.BOARD_DATA = {
     5380,
     30172,
     818,
-    null
+    49
    ],
    "stages": [
     [
@@ -4246,9 +4246,9 @@ window.BOARD_DATA = {
      4
     ],
     [
-     null,
-     null,
-     null
+     38,
+     16,
+     1
     ]
    ],
    "stress": [
@@ -4281,7 +4281,7 @@ window.BOARD_DATA = {
     29,
     31,
     42,
-    null
+    14
    ],
    "maxhr": [
     108,
@@ -4313,7 +4313,7 @@ window.BOARD_DATA = {
     104,
     169,
     114,
-    null
+    82
    ],
    "dist": [
     null,
@@ -4377,7 +4377,7 @@ window.BOARD_DATA = {
     11,
     20,
     5,
-    null
+    1
    ],
    "hrload": [
     7.25,
@@ -4409,7 +4409,7 @@ window.BOARD_DATA = {
     8.32,
     15.0,
     4.54,
-    null
+    0.52
    ],
    "hrSeries": [
     [
@@ -5862,7 +5862,56 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    null
+    [
+     65,
+     64,
+     62,
+     60,
+     56,
+     63,
+     60,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
    ],
    "batterySeries": [
     [
@@ -7315,7 +7364,56 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    null
+    [
+     23,
+     25,
+     26,
+     28,
+     31,
+     35,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
    ],
    "sleepStart": [
     73,
@@ -7382,29 +7480,29 @@ window.BOARD_DATA = {
     null
    ],
    "strainYesterday": 5,
-   "strainToday": null,
+   "strainToday": 1,
    "hrvVsOwnYesterday": "HRV 49 vs own avg 68",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 30990,
+    "steps": 31039,
     "dist": 0.0,
     "avgSleep": 63.0,
     "avgRecovery": 53,
     "avgHrv": 63.0,
-    "avgStrain": 12.5,
-    "totalStrain": 25,
+    "avgStrain": 8.7,
+    "totalStrain": 26,
     "lowRhr": 52,
     "bestRec": "Dec 14 (74)",
     "bestSleep": "Dec 14 (81)"
    },
    "monthly": {
-    "steps": 322949,
+    "steps": 322998,
     "dist": 0.0,
     "avgSleep": 71.9,
     "avgRecovery": 65,
     "avgHrv": 68.0,
-    "avgStrain": 13.3,
-    "totalStrain": 385,
+    "avgStrain": 12.9,
+    "totalStrain": 386,
     "lowRhr": 48,
     "bestRec": "Nov 18 (86)",
     "bestSleep": "Dec 3 (94)"
@@ -11381,7 +11479,7 @@ window.BOARD_DATA = {
     10.22,
     15.0,
     null,
-    9.63,
+    9.83,
     null
    ],
    "hrSeries": [
@@ -12227,7 +12325,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Jordan leads steps</b> &mdash; 30,990 vs 17,766 this week (1.7\u00d7).",
+  "<b>Jordan leads steps</b> &mdash; 31,039 vs 17,766 this week (1.7\u00d7).",
   "<b>Jadon leads sleep</b> &mdash; avg 69.5 vs 67.5.",
   "<b>Austin leads recovery</b> &mdash; avg 63 vs 58.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
