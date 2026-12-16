@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 15",
    "Dec 16"
   ],
-  "updatedAt": "2026-12-16T14:26:37.004654Z",
-  "updatedTimePT": "6:26 AM PST",
-  "updatedLongPT": "Dec 16, 6:26 AM PST",
+  "updatedAt": "2026-12-16T14:56:41.998937Z",
+  "updatedTimePT": "6:56 AM PST",
+  "updatedLongPT": "Dec 16, 6:56 AM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     6613,
     7170,
     5298,
-    11675
+    11703
    ],
    "stages": [
     [
@@ -661,7 +661,7 @@ window.BOARD_DATA = {
     11,
     11,
     11,
-    13
+    14
    ],
    "hrload": [
     8.23,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     8.03,
     7.76,
     8.21,
-    8.4
+    8.56
    ],
    "hrSeries": [
     [
@@ -2160,7 +2160,7 @@ window.BOARD_DATA = {
      75,
      88,
      82,
-     null,
+     71,
      73,
      74,
      70,
@@ -3681,11 +3681,11 @@ window.BOARD_DATA = {
      37,
      36,
      35,
-     33,
+     34,
      32,
      31,
      30,
-     28,
+     29,
      27,
      26,
      25,
@@ -3694,7 +3694,7 @@ window.BOARD_DATA = {
      21,
      20,
      18,
-     null,
+     17,
      null,
      null
     ]
@@ -3764,29 +3764,29 @@ window.BOARD_DATA = {
     null
    ],
    "strainYesterday": 11,
-   "strainToday": 13,
+   "strainToday": 14,
    "hrvVsOwnYesterday": "HRV 60 vs own avg 55",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 24143,
+    "steps": 24171,
     "dist": 0.0,
     "avgSleep": 67.5,
     "avgRecovery": 63,
     "avgHrv": 57.5,
-    "avgStrain": 11.7,
-    "totalStrain": 35,
+    "avgStrain": 12.0,
+    "totalStrain": 36,
     "lowRhr": 54,
     "bestRec": "Dec 15 (66)",
     "bestSleep": "Dec 15 (70)"
    },
    "monthly": {
-    "steps": 261130,
+    "steps": 261158,
     "dist": 0.0,
     "avgSleep": 84.6,
     "avgRecovery": 71,
     "avgHrv": 55.1,
     "avgStrain": 12.5,
-    "totalStrain": 374,
+    "totalStrain": 375,
     "lowRhr": 53,
     "bestRec": "Dec 11 (86)",
     "bestSleep": "Nov 30 (98)"
@@ -11479,7 +11479,7 @@ window.BOARD_DATA = {
     10.22,
     15.0,
     null,
-    11.03,
+    11.23,
     null
    ],
    "hrSeries": [
@@ -12325,7 +12325,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Jordan leads steps</b> &mdash; 31,039 vs 24,143 this week (1.3\u00d7).",
+  "<b>Jordan leads steps</b> &mdash; 31,039 vs 24,171 this week (1.3\u00d7).",
   "<b>Jadon leads sleep</b> &mdash; avg 69.5 vs 67.5.",
   "<b>Austin leads recovery</b> &mdash; avg 63 vs 58.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
