@@ -107,7 +107,7 @@
   .a2hs-install { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; color: #fff; font-size: 14px; padding: 7px 14px; cursor: pointer; flex-shrink: 0; }
   /* Avatars stage shown in the Daily tab */
   .stage { position: relative; margin-top: 12px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; overflow: hidden; background: #000; padding-top: 32px; }
-  .sprite-row { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); height: 192px; }
+  .sprite-row { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); height: 192px; }
   .col { position: relative; }
   .sprite-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
   .sprite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; opacity: 0; transition: opacity 0.3s ease; background: #000; }
@@ -118,7 +118,7 @@
   .zzz { display: none; position: absolute; left: 50%; transform: translateX(-50%); font-size: 13px; letter-spacing: 2px; color: #999; white-space: nowrap; pointer-events: none; animation: zzzUp 2.8s ease-in-out infinite; }
   @keyframes zzzUp { 0% { opacity: 0; transform: translate(-50%, 8px); } 35% { opacity: 0.65; } 100% { opacity: 0; transform: translate(-50%, -16px); } }
   .ground { position: absolute; left: 0; right: 0; bottom: 60px; height: 1px; background: rgba(255,255,255,0.14); }
-  .label-row { display: grid; grid-template-columns: repeat(5, 1fr); height: 60px; }
+  .label-row { display: grid; grid-template-columns: repeat(6, 1fr); height: 60px; }
   .label { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .label .name { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
   .label .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
@@ -164,10 +164,11 @@
 <p><b>Strain (Est.)</b> = min(21, HR load + min(5, steps &divide; 2000)). HR load = min(15, &Sigma; max(0, HR &minus; resting) &times; min &divide; 3000).</p>
 <p><b>Jadon (Whoop):</b> recovery = 62.5% sleep + 37.5% HRV &mdash; Whoop has no Body Battery, so that term is left out and the other two are rescaled. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score.</p>
 <p><b>Jacob (Whoop):</b> same formulas as Jadon &mdash; recovery = 62.5% sleep + 37.5% HRV, no Body Battery term. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score. Data from Dec 11, 2026 onward.</p>
+<p><b>Ella (Apple Health guest):</b> iPhone steps + distance only, ranked on the Daily/Weekly/Monthly steps boards. She is a true guest &mdash; no overall or Lifetime points, and her steps placement does not take points from anyone else.</p>
 <p><b>Rankings:</b> higher wins, #1 is green. <b>Overall:</b> 3/2/1 pts per board, ties share, max 12 &mdash; except Lifetime, where the strip shows total points. <b>Streaks:</b> consecutive solo wins only; a tie week breaks it.</p>
 <p>~ = partial day. &mdash; = nothing recorded, not zero. Averages use recorded days only. (Est.) = modeled, not a Garmin or Whoop score.</p>
 <p id="info-daily-weekly"><b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.</p>
-<p id="info-data"><b>Data:</b> Garmin Personal API + Whoop. Refreshes hourly.</p>
+<p id="info-data"><b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health steps. Refreshes every 30 minutes.</p>
   </div>
   </div>
 
@@ -247,12 +248,16 @@ const PREV = LAST - 1;
 const LANDSCAPE_SHORT = window.matchMedia("(orientation: landscape) and (max-height: 500px)");
 function shortLandscape() { return LANDSCAPE_SHORT.matches; }
 const PEOPLE = BOARD.people;
+// True guests (Ella, Apple Health steps-only) are ranked visibly on the
+// steps boards but are never in the points pool: overall/Lifetime points
+// are calculated among MEMBERS only, so a guest cannot displace anyone.
+const MEMBERS = PEOPLE.filter((p) => !p.guest);
 const META = BOARD.meta;
 const fmt = (n) => n.toLocaleString("en-US");
 const show = (v) => (v === null || v === undefined ? "\u2014" : v);
 
 const AVATARS = { "Ethan": "assets/ethan.jpg", "Austin": "assets/austin.jpg", "Jordan": "assets/jordan.jpg", "Jadon": "assets/jadon-photo.jpg", "Jacob": "assets/jacob-photo.jpg" };
-const CHART_COLORS = {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#a78bfa", "Jadon": "#f472b6", "Jacob": "#2dd4bf"};
+const CHART_COLORS = {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#a78bfa", "Jadon": "#f472b6", "Jacob": "#2dd4bf", "Ella": "#f5c542"};
  function avatarHtml(name) { if (AVATARS[name]) { return '<img class="avatar" src="' + AVATARS[name] + '" alt="">'; } return '<span class="avatar-fallback" style="color:' + (CHART_COLORS[name] || "#ccc") + '">' + name.charAt(0) + '</span>'; }
  function expandableRow(rank, name, valHtml, panelHtml, subline, delta) {
   const btn = document.createElement("button");
@@ -494,13 +499,13 @@ function renderSleepChart(dayIdx) {
   const el = document.getElementById("sleep-chart");
   if (!el) return;
   const W = 700, rowH = shortLandscape() ? 30 : 36, PT = 10, PB = 24, PL = 20, PR = 170;
-  const H = PT + PEOPLE.length * rowH + PB;
+  const H = PT + MEMBERS.length * rowH + PB;
   const axisStart = 1080;
   const mapMin = (m) => (m >= axisStart ? m - axisStart : m + 360);
   // X-range fits the nights actually shown: earliest bedtime - 1h to latest wake + 1h.
   let winStart = 0, winEnd = 1080;
   const spans = [];
-  PEOPLE.forEach((p) => {
+  MEMBERS.forEach((p) => {
     const ss = p.sleepStart ? p.sleepStart[dayIdx] : null;
     const se = p.sleepEnd ? p.sleepEnd[dayIdx] : null;
     if (ss == null || se == null) { spans.push(null); return; }
@@ -518,10 +523,10 @@ function renderSleepChart(dayIdx) {
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
   for (let v = Math.ceil(winStart / 180) * 180; v <= winEnd; v += 180) {
     const m = (axisStart + v) % 1440;
-    svg += '<line x1="' + x(v) + '" y1="' + PT + '" x2="' + x(v) + '" y2="' + (PT + PEOPLE.length * rowH) + '" stroke="rgba(255,255,255,0.07)"/>';
+    svg += '<line x1="' + x(v) + '" y1="' + PT + '" x2="' + x(v) + '" y2="' + (PT + MEMBERS.length * rowH) + '" stroke="rgba(255,255,255,0.07)"/>';
     svg += '<text x="' + x(v) + '" y="' + (H - 6) + '" fill="#888" font-size="11" text-anchor="middle">' + fmtClock(m) + '</text>';
   }
-  PEOPLE.forEach((p, idx) => {
+  MEMBERS.forEach((p, idx) => {
     const yTop = PT + idx * rowH + 8;
     const ss = p.sleepStart ? p.sleepStart[dayIdx] : null;
     const se = p.sleepEnd ? p.sleepEnd[dayIdx] : null;
@@ -661,7 +666,15 @@ function renderDaily(dayIdx) {
   const box = document.getElementById("daily-boards");
   box.innerHTML = "";
 
-  const byVal = (key, desc) => [...PEOPLE].sort((a, b) => desc ? b[key][dayIdx] - a[key][dayIdx] : a[key][dayIdx] - b[key][dayIdx]);
+  // Category boards rank MEMBERS only, except Steps, where the guest
+  // (Ella) is ranked visibly too. Nulls sort last (missing is not zero).
+  const byVal = (key, desc, pool) => [...(pool || MEMBERS)].sort((a, b) => {
+    const av = a[key][dayIdx], bv = b[key][dayIdx];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return desc ? bv - av : av - bv;
+  });
 
   renderBoard(box, "Recovery (Est.)", byVal("recovery", true).map((p) => ({
     person: p,
@@ -678,7 +691,7 @@ function renderDaily(dayIdx) {
     panelHtml: sleepPanel(p, dayIdx)
   })));
 
-  renderBoard(box, "Steps", byVal("steps", true).map((p) => ({
+  renderBoard(box, "Steps", byVal("steps", true, PEOPLE).map((p) => ({
     person: p,
     valHtml: '<span class="val">' + (p.steps[dayIdx] == null ? "—" : fmt(p.steps[dayIdx])) + "</span>",
     delta: deltaHtml(p.steps[dayIdx], p.steps[dayIdx - 1], deltaLabel, fmt),
@@ -687,7 +700,7 @@ function renderDaily(dayIdx) {
 
   const strainKey = isToday ? "strainToday" : "strainYesterday";
   renderBoard(box, isToday ? "Strain (Est., in progress)" : "Strain (Est.)",
-    [...PEOPLE].sort((a, b) => b[strainKey] - a[strainKey]).map((p) => ({
+    [...MEMBERS].sort((a, b) => (b[strainKey] == null ? -1 : b[strainKey]) - (a[strainKey] == null ? -1 : a[strainKey])).map((p) => ({
       person: p,
       valHtml: ringHtml(p[strainKey], 21, strainColor, (p[strainKey] == null ? "—" : "~" + p[strainKey])),
       delta: deltaHtml(p[strainKey], isToday ? p.strainYesterday : p.strain[dayIdx - 1], deltaLabel, fmtDiff),
@@ -754,7 +767,7 @@ function renderSeason() {
     { key: "overall", label: "Overall" },
   ];
   const tally = {};
-  PEOPLE.forEach((p) => { tally[p.name] = {}; CATS.forEach((c) => { tally[p.name][c.key] = 0; }); });
+  MEMBERS.forEach((p) => { tally[p.name] = {}; CATS.forEach((c) => { tally[p.name][c.key] = 0; }); });
   weeks.forEach((w) => {
     CATS.forEach((c) => {
       (w.winners[c.key] || []).forEach((n) => { if (tally[n]) tally[n][c.key] += 1; });
@@ -762,7 +775,7 @@ function renderSeason() {
   });
   // Weeks competed: a newcomer who joined mid-season shows fewer weeks.
   const played = {};
-  PEOPLE.forEach((p) => { played[p.name] = 0; });
+  MEMBERS.forEach((p) => { played[p.name] = 0; });
   weeks.forEach((w) => {
     (w.played || Object.keys(w.values || {})).forEach((n) => { if (played[n] !== undefined) played[n] += 1; });
   });
@@ -770,11 +783,11 @@ function renderSeason() {
   if (!weeks.length) {
     html += '<p class="delta">No completed weeks yet &mdash; the first week closes Sunday.</p>';
   } else {
-    html += '<table><tr><th></th>' + PEOPLE.map((p) => '<th>' + p.name + '</th>').join("") + '</tr>';
-    html += '<tr><td>Weeks</td>' + PEOPLE.map((p) => '<td>' + played[p.name] + '</td>').join("") + '</tr>';
+    html += '<table><tr><th></th>' + MEMBERS.map((p) => '<th>' + p.name + '</th>').join("") + '</tr>';
+    html += '<tr><td>Weeks</td>' + MEMBERS.map((p) => '<td>' + played[p.name] + '</td>').join("") + '</tr>';
     CATS.forEach((c) => {
-      const top = Math.max.apply(null, PEOPLE.map((p) => tally[p.name][c.key]));
-      html += '<tr><td>' + c.label + '</td>' + PEOPLE.map((p) => {
+      const top = Math.max.apply(null, MEMBERS.map((p) => tally[p.name][c.key]));
+      html += '<tr><td>' + c.label + '</td>' + MEMBERS.map((p) => {
         const v = tally[p.name][c.key];
         return '<td' + (top > 0 && v === top ? ' class="green"' : '') + '>' + v + '</td>';
       }).join("") + '</tr>';
@@ -825,7 +838,7 @@ function renderSeason() {
       svg += '<line x1="' + padL + '" y1="' + ys(g) + '" x2="' + (W - padR) + '" y2="' + ys(g) + '" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>';
       svg += '<text x="' + (padL - 6) + '" y="' + (ys(g) + 4) + '" fill="#888" font-size="11" text-anchor="end">' + g + '</text>';
     });
-    PEOPLE.forEach((p) => {
+    MEMBERS.forEach((p) => {
       const pts = weeks.map((w, i) => xs[i] + "," + ys(w.points[p.name] || 0)).join(" ");
       const color = CHART_COLORS[p.name] || "#fff";
       svg += '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -837,7 +850,7 @@ function renderSeason() {
       svg += '<text x="' + xs[i] + '" y="' + (H - 8) + '" fill="#888" font-size="11" text-anchor="middle">' + seasonWeekLabel(w.start) + '</text>';
     });
     svg += '</svg>';
-    html += '<div class="delta" style="margin-bottom:8px">' + PEOPLE.map((p) => '<span style="color:' + (CHART_COLORS[p.name] || "#fff") + '">&#9679;</span> ' + p.name).join(" &nbsp; ") + '</div>';
+    html += '<div class="delta" style="margin-bottom:8px">' + MEMBERS.map((p) => '<span style="color:' + (CHART_COLORS[p.name] || "#fff") + '">&#9679;</span> ' + p.name).join(" &nbsp; ") + '</div>';
     html += svg;
   }
   html += '</div>';
@@ -950,7 +963,13 @@ function setupVersus() {
 function renderWeekly() {
   const box = document.getElementById("weekly-boards");
   box.innerHTML = "";
-  const byWeekly = (key, desc) => [...PEOPLE].sort((a, b) => desc ? b.weekly[key] - a.weekly[key] : a.weekly[key] - b.weekly[key]);
+  const byWeekly = (key, desc, pool) => [...(pool || MEMBERS)].sort((a, b) => {
+    const av = a.weekly[key], bv = b.weekly[key];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return desc ? bv - av : av - bv;
+  });
 
   renderBoard(box, "Avg recovery (Est.)", byWeekly("avgRecovery", true).map((p) => ({
     person: p,
@@ -964,13 +983,13 @@ function renderWeekly() {
     panelHtml: weeklySleepPanel(p)
   })));
 
-  renderBoard(box, "Steps", byWeekly("steps", true).map((p) => ({
+  renderBoard(box, "Steps", byWeekly("steps", true, PEOPLE).map((p) => ({
     person: p,
     valHtml: '<span class="val">' + (p.weekly.steps == null ? "—" : fmt(p.weekly.steps)) + "</span>",
     panelHtml: weeklyStepsPanel(p)
   })));
 
-  renderBoard(box, "Avg strain (Est.)", [...PEOPLE].sort((a, b) => (b.weekly.avgStrain || 0) - (a.weekly.avgStrain || 0)).map((p) => ({
+  renderBoard(box, "Avg strain (Est.)", [...MEMBERS].sort((a, b) => (b.weekly.avgStrain || 0) - (a.weekly.avgStrain || 0)).map((p) => ({
     person: p,
     valHtml: ringHtml(p.weekly.avgStrain, 21, strainColor, (p.weekly.avgStrain == null ? "—" : String(Math.round(p.weekly.avgStrain)))),
     panelHtml: weeklyStrainPanel(p)
@@ -978,8 +997,9 @@ function renderWeekly() {
 
   
   renderTrendChart(currentTrend.weekly, "weekly");
-  const summaryLeader = (get, fmtMargin) => {
-    const sorted = [...PEOPLE].sort((a, b) => get(b) - get(a));
+  const summaryLeader = (get, fmtMargin, pool) => {
+    const sorted = [...(pool || MEMBERS)].filter((p) => get(p) != null).sort((a, b) => get(b) - get(a));
+    if (!sorted.length) return "—";
     const top = get(sorted[0]);
     const leaders = sorted.filter((p) => get(p) === top).map((p) => p.name);
     const second = sorted.find((p) => get(p) < top);
@@ -989,7 +1009,7 @@ function renderWeekly() {
   const topPts = weeklyScores[0].points;
   const overallLeaders = weeklyScores.filter((e) => e.points === topPts).map((e) => e.person.name);
   document.getElementById("summary-body").innerHTML =
-    '<div class="summary-row"><span class="summary-label">Steps</span><span class="summary-leader">' + summaryLeader((p) => p.weekly.steps, (d) => fmt(d)) + '</span></div>'
+    '<div class="summary-row"><span class="summary-label">Steps</span><span class="summary-leader">' + summaryLeader((p) => p.weekly.steps, (d) => fmt(d), PEOPLE) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Sleep</span><span class="summary-leader">' + summaryLeader((p) => p.weekly.avgSleep, (d) => d.toFixed(1)) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Recovery</span><span class="summary-leader">' + summaryLeader((p) => p.weekly.avgRecovery, (d) => (Number.isInteger(d) ? String(d) : d.toFixed(1))) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Strain</span><span class="summary-leader">' + summaryLeader((p) => p.weekly.avgStrain, (d) => (Number.isInteger(d) ? String(d) : d.toFixed(1))) + '</span></div>'
@@ -999,7 +1019,13 @@ function renderWeekly() {
 function renderMonthly() {
   const box = document.getElementById("monthly-boards");
   box.innerHTML = "";
-  const byMonthly = (key, desc) => [...PEOPLE].sort((a, b) => desc ? b.monthly[key] - a.monthly[key] : a.monthly[key] - b.monthly[key]);
+  const byMonthly = (key, desc, pool) => [...(pool || MEMBERS)].sort((a, b) => {
+    const av = a.monthly[key], bv = b.monthly[key];
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return desc ? bv - av : av - bv;
+  });
 
   renderBoard(box, "Avg recovery (Est.)", byMonthly("avgRecovery", true).map((p) => ({
     person: p,
@@ -1013,21 +1039,22 @@ function renderMonthly() {
     panelHtml: monthlySleepPanel(p)
   })));
 
-  renderBoard(box, "Steps", byMonthly("steps", true).map((p) => ({
+  renderBoard(box, "Steps", byMonthly("steps", true, PEOPLE).map((p) => ({
     person: p,
-    valHtml: '<span class="val">' + fmt(p.monthly.steps) + "</span>",
+    valHtml: '<span class="val">' + (p.steps.some((s) => s != null) ? fmt(p.monthly.steps) : "—") + "</span>",
     panelHtml: monthlyStepsPanel(p)
   })));
 
-  renderBoard(box, "Avg strain (Est.)", [...PEOPLE].sort((a, b) => (b.monthly.avgStrain || 0) - (a.monthly.avgStrain || 0)).map((p) => ({
+  renderBoard(box, "Avg strain (Est.)", [...MEMBERS].sort((a, b) => (b.monthly.avgStrain || 0) - (a.monthly.avgStrain || 0)).map((p) => ({
     person: p,
     valHtml: ringHtml(p.monthly.avgStrain, 21, strainColor, (p.monthly.avgStrain == null ? "—" : String(Math.round(p.monthly.avgStrain)))),
     panelHtml: monthlyStrainPanel(p)
   })));
 
   renderTrendChart(currentTrend.monthly, "monthly");
-  const summaryLeader = (get, fmtMargin) => {
-    const sorted = [...PEOPLE].sort((a, b) => get(b) - get(a));
+  const summaryLeader = (get, fmtMargin, pool) => {
+    const sorted = [...(pool || MEMBERS)].filter((p) => get(p) != null).sort((a, b) => get(b) - get(a));
+    if (!sorted.length) return "—";
     const top = get(sorted[0]);
     const leaders = sorted.filter((p) => get(p) === top).map((p) => p.name);
     const second = sorted.find((p) => get(p) < top);
@@ -1037,7 +1064,7 @@ function renderMonthly() {
   const topPts = monthlyScores[0].points;
   const overallLeaders = monthlyScores.filter((e) => e.points === topPts).map((e) => e.person.name);
   document.getElementById("summary-body-monthly").innerHTML =
-    '<div class="summary-row"><span class="summary-label">Steps</span><span class="summary-leader">' + summaryLeader((p) => p.monthly.steps, (d) => fmt(d)) + '</span></div>'
+    '<div class="summary-row"><span class="summary-label">Steps</span><span class="summary-leader">' + summaryLeader((p) => p.steps.some((s) => s != null) ? p.monthly.steps : null, (d) => fmt(d), PEOPLE) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Sleep</span><span class="summary-leader">' + summaryLeader((p) => p.monthly.avgSleep, (d) => d.toFixed(1)) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Recovery</span><span class="summary-leader">' + summaryLeader((p) => p.monthly.avgRecovery, (d) => (Number.isInteger(d) ? String(d) : d.toFixed(1))) + '</span></div>'
     + '<div class="summary-row"><span class="summary-label">Strain</span><span class="summary-leader">' + summaryLeader((p) => p.monthly.avgStrain, (d) => (Number.isInteger(d) ? String(d) : d.toFixed(1))) + '</span></div>'
@@ -1049,7 +1076,7 @@ document.getElementById("day-today").innerHTML = "Today &middot; " + DAYS[LAST];
 document.getElementById("info-daily-weekly").innerHTML = "<b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.";
 if (META.live) {
   document.getElementById("sub-line").textContent = DAYS[LAST] + ", " + META.endDate.slice(0, 4) + " · Updated " + META.updatedTimePT;
-  document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop. Refreshes hourly.";
+  document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health steps. Refreshes every 30 minutes.";
 }
 const peopleStrip = document.createElement("div");
 peopleStrip.className = "people-strip";
@@ -1062,11 +1089,11 @@ function overallScores(view, dayIdx) {
   }
   if (view === "season") {
     const totals = {};
-    PEOPLE.forEach((p) => { totals[p.name] = 0; });
+    MEMBERS.forEach((p) => { totals[p.name] = 0; });
     (SEASON ? SEASON.weeks : []).forEach((w) => {
-      Object.keys(w.points || {}).forEach((n) => { totals[n] = (totals[n] || 0) + w.points[n]; });
+      Object.keys(w.points || {}).forEach((n) => { if (totals[n] !== undefined) totals[n] += w.points[n]; });
     });
-    return PEOPLE.map((p) => ({ person: p, points: totals[p.name] || 0 })).sort((a, b) => b.points - a.points);
+    return MEMBERS.map((p) => ({ person: p, points: totals[p.name] || 0 })).sort((a, b) => b.points - a.points);
   }
   const metrics = view === "monthly" ? [
     { get: (p) => p.monthly.steps, desc: true },
@@ -1084,10 +1111,12 @@ function overallScores(view, dayIdx) {
     { get: (p) => p.steps[dayIdx], desc: true },
     { get: (p) => (dayIdx === LAST ? p.strainToday : p.strainYesterday), desc: true },
   ];
+  // Points pool is MEMBERS only: the guest (Ella) earns no overall
+  // points and her steps placement does not displace anyone else's.
   const points = {};
-  PEOPLE.forEach((p) => { points[p.name] = 0; });
+  MEMBERS.forEach((p) => { points[p.name] = 0; });
   metrics.forEach((m) => {
-    const ranked = PEOPLE.map((p) => ({ name: p.name, v: m.get(p) })).filter((e) => e.v !== null && e.v !== undefined);
+    const ranked = MEMBERS.map((p) => ({ name: p.name, v: m.get(p) })).filter((e) => e.v !== null && e.v !== undefined);
     ranked.sort((a, b) => m.desc ? b.v - a.v : a.v - b.v);
     let lastV = null;
     let lastPts = 0;
@@ -1097,7 +1126,7 @@ function overallScores(view, dayIdx) {
       points[e.name] += lastPts;
     });
   });
-  return PEOPLE.map((p) => ({ person: p, points: points[p.name] })).sort((a, b) => b.points - a.points);
+  return MEMBERS.map((p) => ({ person: p, points: points[p.name] })).sort((a, b) => b.points - a.points);
 }
 function renderPeopleStrip(view, dayIdx) {
   peopleStrip.innerHTML = "";
@@ -1199,8 +1228,10 @@ function renderAvatars() {
     label.className = "label";
     const battPct = (battery === null || battery === undefined) ? 0 : Math.max(0, Math.min(100, battery));
     label.innerHTML = '<span class="name"><span class="dot" style="background:' + color + '"></span>' + p.name + '</span>'
-      + '<span class="batt">' + show(battery) + '%</span>'
-      + '<span class="battbar"><span class="battfill" style="width:' + battPct + '%;background:' + color + '"></span></span>';
+      + (p.guest
+        ? '<span class="batt">steps guest</span>'
+        : '<span class="batt">' + show(battery) + '%</span>'
+          + '<span class="battbar"><span class="battfill" style="width:' + battPct + '%;background:' + color + '"></span></span>');
     labelRow.appendChild(label);
     const sprites = AVATAR_SPRITES[p.name];
     if (sprites) {
