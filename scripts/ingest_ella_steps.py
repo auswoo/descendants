@@ -146,7 +146,10 @@ def ingest(days, today, store_path=STORE_PATH):
         return False, "ella_days has %d entries (max %d)" % (
             len(days), MAX_ENTRIES)
     if not days:
-        return False, "ella_days is empty"
+        # Empty array = Shortcut found no Health samples (e.g.
+        # permission not granted yet). No-op success so the rest of
+        # the board update still runs instead of failing the run.
+        return True, "ella ingest: empty ella_days array, nothing to merge"
     incoming = {}
     skipped = []
     for entry in days:
