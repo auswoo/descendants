@@ -704,18 +704,48 @@ def _whoop_dt(iso):
     return dt
 
 
-def whoop_local_date(iso):
-    """PT date of a Whoop ISO datetime, or None."""
+def _whoop_tz(offset):
+    """Fixed tzinfo from a Whoop timezone_offset, or PT as fallback.
+
+    Whoop reports the wearer's offset when the record was made
+    ("+09:00" in Japan, "-08:00" in California, or "Z"). Using it
+    keeps a traveling Whoop user's days on their local calendar,
+    matching Garmin's local calendarDate. Missing/invalid offsets
+    fall back to Pacific, the board's home timezone.
+    """
+    if not isinstance(offset, str):
+        return PT
+    offset = offset.strip()
+    if offset in ("Z", "z"):
+        return datetime.timezone.utc
+    sign = 1
+    if offset[:1] in ("+", "-"):
+        sign = -1 if offset[0] == "-" else 1
+        offset = offset[1:]
+    parts = offset.split(":")
+    try:
+        hours = int(parts[0])
+        minutes = int(parts[1]) if len(parts) > 1 else 0
+    except (ValueError, IndexError):
+        return PT
+    if hours > 14 or minutes > 59:
+        return PT
+    return datetime.timezone(
+        sign * datetime.timedelta(hours=hours, minutes=minutes))
+
+
+def whoop_local_date(iso, offset=None):
+    """Wearer-local date of a Whoop ISO datetime, or None."""
     dt = _whoop_dt(iso)
-    return dt.astimezone(PT).date() if dt else None
+    return dt.astimezone(_whoop_tz(offset)).date() if dt else None
 
 
-def whoop_local_minute(iso):
-    """PT minute-of-day of a Whoop ISO datetime, or None."""
+def whoop_local_minute(iso, offset=None):
+    """Wearer-local minute-of-day of a Whoop ISO datetime, or None."""
     dt = _whoop_dt(iso)
     if not dt:
         return None
-    local = dt.astimezone(PT)
+    local = dt.astimezone(_whoop_tz(offset))
     return local.hour * 60 + local.minute
 
 
@@ -740,8 +770,10 @@ def fetch_whoop(start, end, person, token_secret):
     returns (False, {}) and main() publishes nothing. Only data dated
     on/after WHOOP_CUTOFF is kept; older records are from a previous
     wearer (Jadon) or cut by Austin's choice (Jacob). Day attribution:
-    cycles by the PT date of cycle start, sleeps/recoveries by the PT
-    date the sleep ends (the morning the recovery describes).
+    cycles by the wearer-local date of cycle start, sleeps/recoveries
+    by the wearer-local date the sleep ends (the morning the recovery
+    describes), using each record's timezone_offset so travel days
+    stay on the wearer's calendar like Garmin's calendarDate.
     """
     client_id = os.environ.get("WHOOP_CLIENT_ID", "").strip()
     client_secret = os.environ.get("WHOOP_CLIENT_SECRET", "").strip()
@@ -782,11 +814,13 @@ def fetch_whoop(start, end, person, token_secret):
           file=sys.stderr)
     days = {}
     sleeps_by_id = {}
+    cycles_by_id = {c.get("id"): c for c in cycles
+                    if isinstance(c, dict)}
     for s in sleeps:
         if not isinstance(s, dict) or s.get("nap"):
             continue
         sleeps_by_id[s.get("id")] = s
-        d = whoop_local_date(s.get("end"))
+        d = whoop_local_date(s.get("end"), s.get("timezone_offset"))
         if d is None or d < WHOOP_CUTOFF:
             continue
         sc = s.get("score") or {}
@@ -803,16 +837,24 @@ def fetch_whoop(start, end, person, token_secret):
         row = days.setdefault(d.isoformat(), {})
         row["sleep"] = sc.get("sleep_performance_percentage")
         row["stages"] = stages
-        row["sleepStartMin"] = whoop_local_minute(s.get("start"))
-        row["sleepEndMin"] = whoop_local_minute(s.get("end"))
+        row["sleepStartMin"] = whoop_local_minute(
+            s.get("start"), s.get("timezone_offset"))
+        row["sleepEndMin"] = whoop_local_minute(
+            s.get("end"), s.get("timezone_offset"))
     for r in recoveries:
         if not isinstance(r, dict):
             continue
         sc = r.get("score") or {}
         sleep_rec = sleeps_by_id.get(r.get("sleep_id"))
-        d = (whoop_local_date(sleep_rec.get("end")) if sleep_rec else None)
+        d = (whoop_local_date(sleep_rec.get("end"),
+                              sleep_rec.get("timezone_offset"))
+             if sleep_rec else None)
         if d is None:
-            d = whoop_local_date(r.get("created_at"))
+            # Recovery records carry no timezone_offset; borrow the
+            # linked cycle's offset before falling back to Pacific.
+            cycle_rec = cycles_by_id.get(r.get("cycle_id")) or {}
+            d = whoop_local_date(r.get("created_at"),
+                                 cycle_rec.get("timezone_offset"))
         if d is None or d < WHOOP_CUTOFF:
             continue
         row = days.setdefault(d.isoformat(), {})
@@ -823,7 +865,7 @@ def fetch_whoop(start, end, person, token_secret):
     for c in cycles:
         if not isinstance(c, dict):
             continue
-        d = whoop_local_date(c.get("start"))
+        d = whoop_local_date(c.get("start"), c.get("timezone_offset"))
         if d is None or d < WHOOP_CUTOFF:
             continue
         sc = c.get("score") or {}
