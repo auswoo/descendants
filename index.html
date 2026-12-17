@@ -256,7 +256,7 @@ const META = BOARD.meta;
 const fmt = (n) => n.toLocaleString("en-US");
 const show = (v) => (v === null || v === undefined ? "\u2014" : v);
 
-const AVATARS = { "Ethan": "assets/ethan.jpg", "Austin": "assets/austin.jpg", "Jordan": "assets/jordan.jpg", "Jadon": "assets/jadon-photo.jpg", "Jacob": "assets/jacob-photo.jpg" };
+const AVATARS = { "Ethan": "assets/ethan.jpg", "Austin": "assets/austin.jpg", "Jordan": "assets/jordan.jpg", "Jadon": "assets/jadon-photo.jpg", "Jacob": "assets/jacob-photo.jpg", "Ella": "assets/ella-photo.jpg" };
 const CHART_COLORS = {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#a78bfa", "Jadon": "#f472b6", "Jacob": "#2dd4bf", "Ella": "#f5c542"};
  function avatarHtml(name) { if (AVATARS[name]) { return '<img class="avatar" src="' + AVATARS[name] + '" alt="">'; } return '<span class="avatar-fallback" style="color:' + (CHART_COLORS[name] || "#ccc") + '">' + name.charAt(0) + '</span>'; }
  function expandableRow(rank, name, valHtml, panelHtml, subline, delta) {
