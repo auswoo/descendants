@@ -1148,7 +1148,12 @@ function renderPeopleStrip(view, dayIdx) {
   race.innerHTML = ranked.map((entry) => {
     const isLeader = vsLeader && entry.rank === 1;
     return '<div class="race-row"><span class="race-rank">' + entry.rank + '</span>' + avatarHtml(entry.person.name) + '<span class="race-name' + (isLeader ? ' vs-win' : '') + '">' + entry.person.name + '</span><div class="race-track"><div class="race-fill" style="width:' + (maxPts ? entry.points / maxPts * 100 : 0) + '%;background:' + (CHART_COLORS[entry.person.name] || "#fff") + '"></div></div><span class="race-pts' + (isLeader ? ' vs-win' : '') + '">' + (isSeason ? entry.points + " pts" : isVersus ? entry.points + "/4" : entry.points + "/12") + '</span></div>';
-  }).join("");
+  }).join("")
+  // True guest (Ella) gets a row in the top strip too, so she has a
+  // profile-pic slot like everyone else, but no rank, bar, or points.
+  + (isVersus ? "" : PEOPLE.filter((p) => p.guest).map((p) =>
+    '<div class="race-row"><span class="race-rank">—</span>' + avatarHtml(p.name) + '<span class="race-name">' + p.name + '</span><div class="race-track"></div><span class="race-pts">guest</span></div>'
+  ).join(""));
   peopleStrip.appendChild(race);
 }
  let currentDay = LAST;
