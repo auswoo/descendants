@@ -1,6 +1,6 @@
-"""Fetch Austin's, Jordan Hemus's, and Ethan's Garmin Personal API data and
-Jadon Sun's and Jacob Woo's Whoop data, and rebuild data.js for the public
-leaderboard
+"""Fetch Austin's, Jordan Hemus's, and Ethan's Garmin Personal API data,
+Jadon Sun's and Jacob Woo's Whoop data, and Ella's Apple Health steps, and
+rebuild data.js for the public leaderboard
 (auswoo.github.io/garmin-leaderboard/).
 
 Runs on GitHub Actions, where the API keys live as repository secrets
@@ -33,6 +33,21 @@ Auth flow (Whoop, Jadon Sun and Jacob Woo):
     account are from a previous wearer; Jacob's history is cut to the
     same fresh start by Austin's choice. The cutoff applies to the HRV
     baseline too.
+
+Ella (Apple Health, steps-only guest):
+  - Apple Health has no server API, so Ella's iPhone Shortcut pushes her
+    daily steps + walking/running distance to this repo as the ella_days
+    workflow_dispatch input; scripts/ingest_ella_steps.py
+    validates the payload and merges it into ella_steps.json at the repo
+    root. This script only reads that file. A missing or corrupt file means
+    Ella is all-null for the run; it never fails the board update.
+  - Ella is a TRUE GUEST (Austin's call, Dec 17, 2026): she is ranked
+    visibly on the Daily/Weekly/Monthly steps boards with distance shown,
+    sleep/recovery/strain stay null, and she is excluded from overall and
+    Lifetime points AND from the points pool, so full members' points are
+    identical with or without her. The frontend enforces the points pool;
+    rollup_seasons() here drops guests before recording any week. Whatever
+    days she sends count (no cutoff); she has no points to protect.
 
 Data window: the last 30 days ending today, America/Los_Angeles (Nov 6,
 2026: widened from 7 days for the Monthly tab). The output always has
@@ -92,6 +107,7 @@ joined mid-season is visibly short of the full count. It is idempotent (a
 recorded week is never added twice, and a week whose Sunday has not passed
 yet is never recorded) and guarded so a seasons failure can never break
 the data.js publish. The workflow commits seasons.js alongside data.js.
+Guests (Ella) are dropped by rollup_seasons() before anything is recorded.
 """
 
 import base64
@@ -137,6 +153,12 @@ WHOOP_UA = "DescendantsLeaderboard/1.0"
 # wearer. Jacob has worn his longer, but Austin chose the same fresh
 # start for him. Never use older records, including for the HRV baseline.
 WHOOP_CUTOFF = datetime.date(2026, 12, 11)
+
+# Ella, the Apple Health steps-only guest. Her rows come from
+# ella_steps.json at the repo root, written by scripts/ingest_ella_steps.py
+# when her iPhone Shortcut dispatches the workflow. See module docstring.
+ELLA_NAME = "Ella"
+ELLA_STORE_PATH = "ella_steps.json"
 
 
 def local_minute(ts):
@@ -895,13 +917,58 @@ def fetch_whoop(start, end, person, token_secret):
     # No hrSeries / batterySeries / battery / stress / dist for Whoop: the
     # keys stay absent and compute_person fills them with None.
     return True, days
-def compute_person(name, dates, rows, whoop=False):
+
+
+def load_ella_rows(dates, path=ELLA_STORE_PATH):
+    """Ella's day rows ({iso_date: {"steps": int, "dist": miles}}) from
+    ella_steps.json, restricted to the board window.
+
+    Missing/corrupt file or malformed rows yield {} / skipped rows, never
+    an exception: Ella is a guest, and her data path must not be able to
+    take down the whole board update. No cutoff: whatever days she sent
+    inside the window count.
+    """
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        days = data.get("days") if isinstance(data, dict) else None
+        if not isinstance(days, dict):
+            return {}
+    except (OSError, ValueError):
+        return {}
+    window = {d.isoformat() for d in dates}
+    rows = {}
+    for date_iso, row in days.items():
+        if date_iso not in window or not isinstance(row, dict):
+            continue
+        steps = row.get("steps")
+        if (not isinstance(steps, (int, float))
+                or isinstance(steps, bool) or int(steps) != steps
+                or steps < 0 or steps > 100000):
+            continue
+        dist = row.get("distMi")
+        if (not isinstance(dist, (int, float))
+                or isinstance(dist, bool) or dist < 0 or dist > 100):
+            dist = None
+        rows[date_iso] = {
+            "steps": int(steps),
+            "dist": None if dist is None else round_half_up(float(dist), 2),
+        }
+    return rows
+
+
+def compute_person(name, dates, rows, whoop=False, guest=False):
     """Build the board's person object from raw day rows (None-padded).
 
     whoop=True selects the Whoop formulas (Jadon and Jacob): recovery is
     the sleep/HRV terms rescaled to 62.5%/37.5% (no Body Battery), and HR
     load already sits in the row (computed from the cycle average in
     fetch_whoop), so strain() is unchanged.
+
+    guest=True (Ella) only stamps "guest": True on the person object; her
+    rows carry steps/dist alone, so every other metric is already null.
+    The flag is what the frontend uses to keep her out of the points pool
+    and the Lifetime tally.
     """
     sleep, recovery, hrv, rhr, steps, stages = [], [], [], [], [], []
     battery, stress, maxhr, dist = [], [], [], []
@@ -1032,7 +1099,7 @@ def compute_person(name, dates, rows, whoop=False):
                 "days": rec,
             })
 
-    return {
+    person = {
         "name": name,
         "sleep": sleep,
         "recovery": recovery,
@@ -1059,6 +1126,9 @@ def compute_person(name, dates, rows, whoop=False):
         "monthly": monthly,
         "_weeks": season_weeks,
     }
+    if guest:
+        person["guest"] = True
+    return person
 
 
 def fmt(n):
@@ -1161,6 +1231,9 @@ def rollup_seasons(people, dates, today_pt, path="seasons.js"):
     except (OSError, ValueError):
         pass
     have = {w["start"] for w in season.get("weeks", [])}
+    # True guests (Ella) never enter Lifetime: no points, no winners, no
+    # played weeks, and no displacement of full members' steps points.
+    people = [p for p in people if not p.get("guest")]
     by_start = {}
     for p in people:
         for w in p.get("_weeks", []):
@@ -1269,6 +1342,15 @@ def main():
         people.append(compute_person(person, dates, rows, whoop=True))
         print("%s: baseline30=%s"
               % (person, people[-1]["hrvBaseline30"]), file=sys.stderr)
+
+    # Ella, the Apple Health steps-only guest: rows come from
+    # ella_steps.json (written by the ingest step when her Shortcut
+    # dispatches with ella_days). Missing/corrupt file = all-null Ella, never
+    # a failed run.
+    ella_rows = load_ella_rows(dates)
+    print("%s (guest): %d/30 steps days" % (ELLA_NAME, len(ella_rows)),
+          file=sys.stderr)
+    people.append(compute_person(ELLA_NAME, dates, ella_rows, guest=True))
 
     now_pt = datetime.datetime.now(PT)
     hour12 = now_pt.hour % 12 or 12
