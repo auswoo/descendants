@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 16",
    "Dec 17"
   ],
-  "updatedAt": "2026-12-17T20:56:50.862881Z",
-  "updatedTimePT": "12:56 PM PST",
-  "updatedLongPT": "Dec 17, 12:56 PM PST",
+  "updatedAt": "2026-12-17T21:26:57.121854Z",
+  "updatedTimePT": "1:26 PM PST",
+  "updatedLongPT": "Dec 17, 1:26 PM PST",
   "live": true
  },
  "days": [
@@ -4250,8 +4250,8 @@ window.BOARD_DATA = {
      68
     ],
     [
-     74,
-     55,
+     75,
+     56,
      14
     ]
    ],
@@ -4413,7 +4413,7 @@ window.BOARD_DATA = {
     15.0,
     7.17,
     7.21,
-    3.16
+    3.22
    ],
    "hrSeries": [
     [
@@ -5892,8 +5892,8 @@ window.BOARD_DATA = {
      65,
      61,
      63,
-     69,
-     null,
+     64,
+     67,
      null,
      null,
      null,
@@ -7379,22 +7379,22 @@ window.BOARD_DATA = {
      19,
      21,
      25,
-     30,
+     29,
      34,
-     39,
+     38,
      43,
      47,
      52,
      56,
-     58,
-     60,
-     62,
+     57,
+     59,
+     61,
      64,
-     67,
-     69,
-     71,
-     73,
-     null,
+     66,
+     68,
+     70,
+     72,
+     74,
      null,
      null,
      null,
@@ -11589,7 +11589,7 @@ window.BOARD_DATA = {
     15.0,
     null,
     8.81,
-    9.07,
+    9.21,
     null
    ],
    "hrSeries": [
@@ -12278,7 +12278,7 @@ window.BOARD_DATA = {
     7.8,
     2.39,
     null,
-    6.52
+    6.63
    ],
    "hrSeries": [
     null,
