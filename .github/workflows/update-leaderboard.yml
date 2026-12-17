@@ -11,6 +11,17 @@
 # Whoop rotates the refresh token on every use, so the script writes the
 # new one back to each user's secret every run using GH_PAT, a fine-grained
 # personal access token with Secrets read/write on this repo.
+# Ella (Apple Health steps-only guest) has no server API: her iPhone
+# Shortcut triggers this same workflow via the workflow_dispatch API
+# with a dedicated fine-grained PAT (Actions read/write, this repo
+# only -- that endpoint needs nothing broader) and passes her last
+# 30 days of steps/distance as the ella_days string input (a JSON
+# array, ~1.5KB; the input payload limit is 65,535 characters). When
+# ella_days is non-empty, the ingest step validates it and merges it
+# into ella_steps.json before the board rebuild; the commit step then
+# commits ella_steps.json alongside data.js/seasons.js. Normal runs
+# (Muse cron dispatch with no inputs, ella_days defaults to '')
+# skip ingest and just read the committed ella_steps.json.
 # The script rebuilds data.js and commits it only when it changed. GitHub
 # Pages then serves the updated board a few minutes later.
 #
@@ -21,7 +32,13 @@
 name: Update leaderboard
 
 on:
-  workflow_dispatch:  # triggered hourly by an external dispatch, not by GitHub's scheduler
+  workflow_dispatch:  # every 30 min by external dispatch; Ella's Shortcut adds ella_days
+    inputs:
+      ella_days:
+        description: "Ella steps JSON array"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -36,6 +53,11 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies (PyNaCl for the Whoop secret write-back)
         run: python3 -m pip install pynacl
+      - name: Ingest Ella's Apple Health steps (only when ella_days sent)
+        if: inputs.ella_days != ''
+        env:
+          ELLA_DAYS_JSON: ${{ inputs.ella_days }}
+        run: python3 scripts/ingest_ella_steps.py
       - name: Fetch data and rebuild data.js
         env:
           GARMIN_API_KEY_AUSTIN: ${{ secrets.GARMIN_API_KEY_AUSTIN }}
@@ -47,13 +69,15 @@ jobs:
           WHOOP_REFRESH_TOKEN_JACOB: ${{ secrets.WHOOP_REFRESH_TOKEN_JACOB }}
           GH_PAT: ${{ secrets.GH_PAT }}
         run: python3 scripts/update_board_data.py
-      - name: Commit data.js and seasons.js if they changed
+      - name: Commit data.js, seasons.js, and ella_steps.json if they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.js seasons.js
+          # ella_steps.json does not exist until Ella's first push.
+          if [ -f ella_steps.json ]; then git add ella_steps.json; fi
           if git diff --cached --quiet; then
-            echo "data.js and seasons.js unchanged, nothing to commit"
+            echo "data.js, seasons.js, and ella_steps.json unchanged, nothing to commit"
           else
             git commit -m "Update leaderboard data"
             git push || (git pull --rebase && git push)
