@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 16",
    "Dec 17"
   ],
-  "updatedAt": "2026-12-17T15:26:47.736973Z",
-  "updatedTimePT": "7:26 AM PST",
-  "updatedLongPT": "Dec 17, 7:26 AM PST",
+  "updatedAt": "2026-12-17T16:26:37.780554Z",
+  "updatedTimePT": "8:26 AM PST",
+  "updatedLongPT": "Dec 17, 8:26 AM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     7170,
     5298,
     11824,
-    20769
+    20787
    ],
    "stages": [
     [
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     7.76,
     8.21,
     8.6,
-    9.6
+    9.79
    ],
    "hrSeries": [
     [
@@ -2160,7 +2160,7 @@ window.BOARD_DATA = {
      90,
      88,
      80,
-     null,
+     72,
      65,
      61,
      61,
@@ -3685,16 +3685,16 @@ window.BOARD_DATA = {
      64,
      61,
      58,
-     54,
+     55,
      51,
      48,
-     44,
+     45,
      41,
      38,
-     34,
-     31,
+     35,
+     32,
      28,
-     null,
+     25,
      null,
      null
     ]
@@ -3768,7 +3768,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV 68 vs own avg 56",
    "weekly": {
-    "steps": 45061,
+    "steps": 45079,
     "dist": 0.0,
     "avgSleep": 71.7,
     "avgRecovery": 67,
@@ -3780,7 +3780,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 17 (80)"
    },
    "monthly": {
-    "steps": 273809,
+    "steps": 273827,
     "dist": 0.0,
     "avgSleep": 84.1,
     "avgRecovery": 71,
@@ -3953,7 +3953,7 @@ window.BOARD_DATA = {
     30172,
     2050,
     2861,
-    1951
+    1966
    ],
    "stages": [
     [
@@ -4246,9 +4246,9 @@ window.BOARD_DATA = {
      68
     ],
     [
-     20,
-     0,
-     13
+     54,
+     35,
+     14
     ]
    ],
    "stress": [
@@ -4281,7 +4281,7 @@ window.BOARD_DATA = {
     31,
     35,
     25,
-    61
+    33
    ],
    "maxhr": [
     173,
@@ -4377,7 +4377,7 @@ window.BOARD_DATA = {
     20,
     8,
     9,
-    3
+    4
    ],
    "hrload": [
     12.5,
@@ -4409,7 +4409,7 @@ window.BOARD_DATA = {
     15.0,
     7.17,
     7.21,
-    2.01
+    2.52
    ],
    "hrSeries": [
     [
@@ -5870,15 +5870,15 @@ window.BOARD_DATA = {
      95,
      82,
      70,
-     73,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     66,
+     61,
+     66,
+     62,
+     60,
+     65,
+     61,
+     57,
+     59,
      null,
      null,
      null,
@@ -7366,21 +7366,21 @@ window.BOARD_DATA = {
     ],
     [
      32,
-     29,
+     30,
      27,
-     24,
-     22,
+     25,
+     23,
      21,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     20,
+     20,
+     22,
+     24,
+     27,
+     32,
+     37,
+     43,
+     48,
+     53,
      null,
      null,
      null,
@@ -7480,29 +7480,29 @@ window.BOARD_DATA = {
     null
    ],
    "strainYesterday": 9,
-   "strainToday": 3,
+   "strainToday": 4,
    "hrvVsOwnYesterday": "HRV 81 vs own avg 69",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 37034,
+    "steps": 37049,
     "dist": 0.0,
     "avgSleep": 74.7,
     "avgRecovery": 64,
     "avgHrv": 69.0,
-    "avgStrain": 10.0,
-    "totalStrain": 40,
+    "avgStrain": 10.3,
+    "totalStrain": 41,
     "lowRhr": 51,
     "bestRec": "Dec 16 (87)",
     "bestSleep": "Dec 16 (98)"
    },
    "monthly": {
-    "steps": 319350,
+    "steps": 319365,
     "dist": 0.0,
     "avgSleep": 72.8,
     "avgRecovery": 65,
     "avgHrv": 68.8,
-    "avgStrain": 12.9,
-    "totalStrain": 388,
+    "avgStrain": 13.0,
+    "totalStrain": 389,
     "lowRhr": 48,
     "bestRec": "Dec 16 (87)",
     "bestSleep": "Dec 16 (98)"
@@ -11581,7 +11581,7 @@ window.BOARD_DATA = {
     15.0,
     null,
     8.81,
-    7.64,
+    7.9,
     null
    ],
    "hrSeries": [
@@ -12270,7 +12270,7 @@ window.BOARD_DATA = {
     7.8,
     2.39,
     null,
-    6.76
+    6.53
    ],
    "hrSeries": [
     null,
@@ -13096,7 +13096,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Austin leads steps</b> &mdash; 45,061 vs 42,457 this week (1.1\u00d7).",
+  "<b>Austin leads steps</b> &mdash; 45,079 vs 42,457 this week (1.1\u00d7).",
   "<b>Ethan leads sleep</b> &mdash; avg 84.0 vs 74.7.",
   "<b>Austin leads recovery</b> &mdash; avg 67 vs 64.",
   "<b>Bottom line</b> &mdash; Jordan leads the last full day; Austin leads the week."
