@@ -798,6 +798,23 @@ def whoop_local_minute(iso, offset=None):
     return local.hour * 60 + local.minute
 
 
+def whoop_cycle_date(cycle, mapped_date=None):
+    """Board date for a Whoop cycle: the wake date, not the start date.
+
+    A Whoop cycle starts at sleep onset, so a cycle starting 23:48
+    local contains the NEXT day's daytime steps/strain. The linked
+    recovery's sleep-end date is authoritative; without it, start+12h
+    lands on the wake date for any normal sleep length.
+    """
+    if mapped_date is not None:
+        return mapped_date
+    dt = _whoop_dt(cycle.get("start"))
+    if not dt:
+        return None
+    return (dt + datetime.timedelta(hours=12)).astimezone(
+        _whoop_tz(cycle.get("timezone_offset"))).date()
+
+
 def whoop_minutes(start_iso, end_iso):
     """Minutes between two Whoop ISO datetimes; end=None means now (the
     current, still-open cycle). None if the span is not positive."""
@@ -871,8 +888,7 @@ def fetch_whoop(start, end, person, token_secret):
               "avg_hr=%s steps=%s score_state=%s"
               % (person, c.get("start"), c.get("end"),
                  c.get("timezone_offset"),
-                 whoop_local_date(c.get("start"),
-                                  c.get("timezone_offset")),
+                 whoop_cycle_date(c),
                  csc.get("average_heart_rate"), c.get("step_count"),
                  c.get("score_state")),
               file=sys.stderr)
@@ -905,6 +921,7 @@ def fetch_whoop(start, end, person, token_secret):
             s.get("start"), s.get("timezone_offset"))
         row["sleepEndMin"] = whoop_local_minute(
             s.get("end"), s.get("timezone_offset"))
+    cycle_dates = {}
     for r in recoveries:
         if not isinstance(r, dict):
             continue
@@ -913,6 +930,8 @@ def fetch_whoop(start, end, person, token_secret):
         d = (whoop_local_date(sleep_rec.get("end"),
                               sleep_rec.get("timezone_offset"))
              if sleep_rec else None)
+        if d is not None and r.get("cycle_id") is not None:
+            cycle_dates[r.get("cycle_id")] = d
         if d is None:
             # Recovery records carry no timezone_offset; borrow the
             # linked cycle's offset before falling back to Pacific.
@@ -929,7 +948,7 @@ def fetch_whoop(start, end, person, token_secret):
     for c in cycles:
         if not isinstance(c, dict):
             continue
-        d = whoop_local_date(c.get("start"), c.get("timezone_offset"))
+        d = whoop_cycle_date(c, cycle_dates.get(c.get("id")))
         if d is None or d < WHOOP_CUTOFF:
             continue
         sc = c.get("score") or {}
