@@ -277,6 +277,10 @@ def fetch_person(api_key, start, end):
         mv = srows[0].get("movement")
         if isinstance(mv, dict):
             print("keys movement: %s" % sorted(mv.keys()), file=sys.stderr)
+            steps_obj = mv.get("steps")
+            if isinstance(steps_obj, dict):
+                print("keys movement.steps: %s" % sorted(steps_obj.keys()),
+                      file=sys.stderr)
         elif isinstance(mv, list):
             print("movement type: list of %d items" % len(mv), file=sys.stderr)
             if mv and isinstance(mv[0], dict):
@@ -502,19 +506,42 @@ def extract_steps(summary, movement):
 
 
 def extract_distance(summary, movement, steps):
-    """Best-effort distance in miles. Unknown units are the risk: a daily
-    distance over 100 can only be meters, and a large value with almost no
-    steps can only be meters. Otherwise assume miles."""
+    """Daily distance in miles.
+
+    Garmin Personal API daily summary: movement is
+    {floorsAscended, floorsDescended, pushes, steps} and movement.steps
+    is a counter object {value, goal, distanceInMeters} (confirmed
+    schema, Dec 18 2026 log check + Personal API client models). The
+    distance lives nested inside movement.steps, which is why the
+    earlier top-level candidates never matched.
+    """
+    meter_candidates = [summary.get("distanceInMeters"),
+                        summary.get("distanceMeters"),
+                        summary.get("totalDistanceMeters"),
+                        summary.get("totalDistanceInMeters"),
+                        summary.get("wellnessDistanceMeters")]
+    if isinstance(movement, dict):
+        meter_candidates.append(movement.get("distanceInMeters"))
+        steps_obj = movement.get("steps")
+        if isinstance(steps_obj, dict):
+            meter_candidates += [steps_obj.get("distanceInMeters"),
+                                 steps_obj.get("distanceMeters"),
+                                 steps_obj.get("totalDistanceMeters")]
+    for v in meter_candidates:
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return round_half_up(v / 1609.344, 2)
+    # Fallback: unit-unknown candidates. A daily distance over 100 can
+    # only be meters; otherwise assume miles.
     candidates = [summary.get("distance"), summary.get("totalDistance"),
-                  summary.get("distanceInMeters"),
-                  summary.get("distanceMeters"),
-                  summary.get("totalDistanceInMeters"),
                   summary.get("distanceMiles")]
     if isinstance(movement, dict):
-        candidates += [movement.get("distance"),
-                       movement.get("distanceInMeters")]
+        candidates.append(movement.get("distance"))
+        steps_obj = movement.get("steps")
+        if isinstance(steps_obj, dict):
+            candidates.append(steps_obj.get("distance"))
     value = next((v for v in candidates
-                  if isinstance(v, (int, float))), None)
+                  if isinstance(v, (int, float))
+                  and not isinstance(v, bool)), None)
     if value is None:
         return None
     if value > 100 or (value > 1 and isinstance(steps, (int, float))
