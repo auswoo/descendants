@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 17",
    "Dec 18"
   ],
-  "updatedAt": "2026-12-18T16:26:38.214367Z",
-  "updatedTimePT": "8:26 AM PST",
-  "updatedLongPT": "Dec 18, 8:26 AM PST",
+  "updatedAt": "2026-12-18T16:56:52.212383Z",
+  "updatedTimePT": "8:56 AM PST",
+  "updatedLongPT": "Dec 18, 8:56 AM PST",
   "live": true
  },
  "days": [
@@ -3921,7 +3921,7 @@ window.BOARD_DATA = {
     56,
     51,
     56,
-    57
+    51
    ],
    "steps": [
     13669,
@@ -3953,7 +3953,7 @@ window.BOARD_DATA = {
     2050,
     2861,
     1966,
-    352
+    555
    ],
    "stages": [
     [
@@ -4246,8 +4246,8 @@ window.BOARD_DATA = {
      14
     ],
     [
-     34,
-     1,
+     90,
+     57,
      2
     ]
    ],
@@ -4281,7 +4281,7 @@ window.BOARD_DATA = {
     35,
     25,
     28,
-    22
+    10
    ],
    "maxhr": [
     125,
@@ -4345,7 +4345,7 @@ window.BOARD_DATA = {
     1.02,
     1.42,
     0.97,
-    0.17
+    0.28
    ],
    "strain": [
     15,
@@ -4377,7 +4377,7 @@ window.BOARD_DATA = {
     8,
     9,
     4,
-    0
+    1
    ],
    "hrload": [
     10.31,
@@ -4409,7 +4409,7 @@ window.BOARD_DATA = {
     7.17,
     7.21,
     3.22,
-    0.21
+    0.8
    ],
    "hrSeries": [
     [
@@ -5869,18 +5869,18 @@ window.BOARD_DATA = {
      null,
      null,
      null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     57,
+     56,
+     51,
+     56,
+     62,
+     54,
+     53,
+     55,
+     58,
+     54,
+     53,
+     53,
      null,
      null,
      null,
@@ -7367,21 +7367,21 @@ window.BOARD_DATA = {
     [
      36,
      34,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     35,
+     35,
+     36,
+     36,
+     37,
+     41,
+     45,
+     48,
+     52,
+     56,
+     62,
+     68,
+     74,
+     80,
+     86,
      null,
      null,
      null,
@@ -7480,29 +7480,29 @@ window.BOARD_DATA = {
     null
    ],
    "strainYesterday": 4,
-   "strainToday": 0,
+   "strainToday": 1,
    "hrvVsOwnYesterday": "HRV 64 vs own avg 68",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 37401,
-    "dist": 19.89,
+    "steps": 37604,
+    "dist": 20.0,
     "avgSleep": 71.5,
     "avgRecovery": 62,
     "avgHrv": 67.8,
-    "avgStrain": 8.2,
-    "totalStrain": 41,
+    "avgStrain": 8.4,
+    "totalStrain": 42,
     "lowRhr": 51,
     "bestRec": "Dec 16 (87)",
     "bestSleep": "Dec 16 (98)"
    },
    "monthly": {
-    "steps": 306539,
-    "dist": 157.29,
+    "steps": 306742,
+    "dist": 157.4,
     "avgSleep": 71.9,
     "avgRecovery": 65,
     "avgHrv": 68.0,
     "avgStrain": 12.4,
-    "totalStrain": 371,
+    "totalStrain": 372,
     "lowRhr": 49,
     "bestRec": "Dec 16 (87)",
     "bestSleep": "Dec 16 (98)"
@@ -11553,7 +11553,7 @@ window.BOARD_DATA = {
     18,
     14,
     10,
-    8,
+    9,
     null
    ],
    "hrload": [
@@ -11585,7 +11585,7 @@ window.BOARD_DATA = {
     13.3,
     8.81,
     6.87,
-    6.72,
+    6.84,
     null
    ],
    "hrSeries": [
@@ -11716,7 +11716,7 @@ window.BOARD_DATA = {
     798,
     null
    ],
-   "strainYesterday": 8,
+   "strainYesterday": 9,
    "strainToday": null,
    "hrvVsOwnYesterday": "HRV 117.010284 vs own avg 125",
    "hrvVsOwnToday": "HRV \u2014",
@@ -11726,8 +11726,8 @@ window.BOARD_DATA = {
     "avgSleep": 74.0,
     "avgRecovery": 62,
     "avgHrv": 120.0,
-    "avgStrain": 12.5,
-    "totalStrain": 50,
+    "avgStrain": 12.8,
+    "totalStrain": 51,
     "lowRhr": 52.0,
     "bestRec": "Dec 14 (69)",
     "bestSleep": "Dec 16 (79.0)"
@@ -11738,8 +11738,8 @@ window.BOARD_DATA = {
     "avgSleep": 66.0,
     "avgRecovery": 60,
     "avgHrv": 124.6,
-    "avgStrain": 13.7,
-    "totalStrain": 82,
+    "avgStrain": 13.8,
+    "totalStrain": 83,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (73)",
     "bestSleep": "Dec 16 (79.0)"
@@ -12278,7 +12278,7 @@ window.BOARD_DATA = {
     2.39,
     null,
     6.58,
-    6.66
+    6.8
    ],
    "hrSeries": [
     null,
