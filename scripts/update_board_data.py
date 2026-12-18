@@ -861,6 +861,21 @@ def fetch_whoop(start, end, person, token_secret):
     print("whoop records (%s): recovery=%d cycle=%d sleep=%d"
           % (person, len(recoveries), len(cycles), len(sleeps)),
           file=sys.stderr)
+    # Diagnostic: recent cycle attribution/scoring (no secrets), so a
+    # missing steps day can be told apart from an unscored/unworn cycle
+    # or a date-attribution issue from the run log alone.
+    for c in sorted([c for c in cycles if isinstance(c, dict)],
+                    key=lambda c: c.get("start") or "")[-5:]:
+        csc = c.get("score") or {}
+        print("whoop cycle (%s): start=%s end=%s tz=%s attributed=%s "
+              "avg_hr=%s steps=%s score_state=%s"
+              % (person, c.get("start"), c.get("end"),
+                 c.get("timezone_offset"),
+                 whoop_local_date(c.get("start"),
+                                  c.get("timezone_offset")),
+                 csc.get("average_heart_rate"), c.get("step_count"),
+                 c.get("score_state")),
+              file=sys.stderr)
     days = {}
     sleeps_by_id = {}
     cycles_by_id = {c.get("id"): c for c in cycles
