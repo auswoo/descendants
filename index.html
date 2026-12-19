@@ -2382,6 +2382,32 @@ function renderRecords() {
   if (recDrop && recDrop.v > 0) rows.push({ label: "Biggest recovery drop",
     name: recDrop.name, names: [recDrop.name], d: recDrop.d,
     sub: recDrop.name + " \u00b7 " + DAYS[recDrop.d], val: "-" + Math.round(recDrop.v) });
+
+  let lowRec = null;
+  MEMBERS.forEach((pp) => {
+    (pp.recovery || []).forEach((v, d) => {
+      if (v != null && (!lowRec || v < lowRec.v || (v === lowRec.v && d < lowRec.d)))
+        lowRec = { v, name: pp.name, d };
+    });
+  });
+  if (lowRec) rows.push({ label: "Lowest recovery", name: lowRec.name,
+    names: [lowRec.name], d: lowRec.d,
+    sub: lowRec.name + " \u00b7 " + DAYS[lowRec.d], val: num(lowRec.v) });
+  // Glass cannon: strain weighted by how bad the sleep was.
+  let glass = null;
+  MEMBERS.forEach((pp) => {
+    for (let d = 0; d <= LAST; d++) {
+      if (pp.strain && pp.strain[d] != null && pp.sleep && pp.sleep[d] != null) {
+        const score = pp.strain[d] * (100 - pp.sleep[d]) / 100;
+        if (!glass || score > glass.score || (score === glass.score && d < glass.d))
+          glass = { score, strain: pp.strain[d], sleep: pp.sleep[d], name: pp.name, d };
+      }
+    }
+  });
+  if (glass) rows.push({ label: "Glass cannon day", name: glass.name,
+    names: [glass.name], d: glass.d,
+    sub: glass.name + " \u00b7 " + DAYS[glass.d] + " \u00b7 sleep " + Math.round(glass.sleep),
+    val: glass.strain.toFixed(1) + " strain" });
   const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
