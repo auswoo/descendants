@@ -2119,6 +2119,7 @@ function setPeriod(ui, push) {
   });
   syncPeriodPicker();
   syncChartPanels();
+  if (typeof renderWeekRecap === "function") renderWeekRecap();
   if (META.live) {
     let label;
     if (activePeriodKey === "season" && SEASON) label = "Since " + seasonWeekLabel(SEASON.seasonStart) + ", " + META.endDate.slice(0, 4);
@@ -2136,9 +2137,9 @@ function setPeriod(ui, push) {
 function renderWeekRecap() {
   const el = document.getElementById("week-recap");
   if (!el) return;
-  // Always show the last finished Mon-Sun week.
+  // Week period only: last finished Mon-Sun week.
   const end = WEEK_START - 1, start = end - 6;
-  if (start < 0) { el.classList.add("hidden"); return; }
+  if (activePeriodKey !== "weekly" || start < 0) { el.classList.add("hidden"); return; }
   const idxs = Array.from({ length: 7 }, (_, i) => start + i);
   const agg = (pp, key, mode) => {
     const vals = idxs.map((d) => pp[key] ? pp[key][d] : null).filter((v) => v != null);
@@ -2185,7 +2186,7 @@ function renderWeekRecap() {
   const lastPerson = MEMBERS.find((pp) => pp.name === last.name);
   const lastDays = idxs.filter((d) =>
     ["steps", "sleep", "recovery", "strain"].some((k) => lastPerson[k] && lastPerson[k][d] != null)).length;
-  el.innerHTML = '<div class="recap"><h2>The week, wrapped</h2>' +
+  el.innerHTML = '<div class="recap"><h2>Last week, wrapped</h2>' +
     '<p class="recap-line">' + winner.name + " takes the week with " + winner.pts +
     " points." + (lastDays >= 7
       ? " " + last.name + " brought up the rear with " + last.pts + "." : "") + "</p>" +
