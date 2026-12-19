@@ -2136,14 +2136,22 @@ function renderRecords() {
     let b = null;
     people.forEach((pp) => {
       (pp[key] || []).forEach((v, d) => {
-        if (v != null && (!b || v > b.v)) b = { name: pp.name, v, d };
+        if (v == null) return;
+        if (!b || v > b.v + 1e-9) b = { v, holders: [{ name: pp.name, d }] };
+        else if (Math.abs(v - b.v) < 1e-9 && d < b.holders[0].d)
+          b.holders = [{ name: pp.name, d }];
       });
     });
+    if (b) { b.name = b.holders[0].name; b.d = Math.max(...b.holders.map((h) => h.d)); }
     return b;
   };
   const rows = [];
   const add = (label, b, fmtV) => {
-    if (b) rows.push({ label, name: b.name, d: b.d, sub: b.name + " \u00b7 " + DAYS[b.d], val: fmtV(b.v) });
+    if (!b) return;
+    const holders = b.holders || [{ name: b.name, d: b.d }];
+    const sub = holders.map((h) => h.name + " \u00b7 " + DAYS[h.d]).join("  ");
+    rows.push({ label, name: holders[0].name, names: holders.map((h) => h.name),
+      d: Math.max(...holders.map((h) => h.d)), sub, val: fmtV(b.v) });
   };
   const num = (v) => Math.round(v).toLocaleString("en-US");
   add("Most steps in a day", best(PEOPLE, "steps"), num);
@@ -2161,7 +2169,10 @@ function renderRecords() {
     const top = Math.max(...withData.map((pp) => pts[pp.name]));
     const winners = withData.filter((pp) => pts[pp.name] === top);
     withData.forEach((pp) => {
-      if (!bestPts || pts[pp.name] > bestPts.v) bestPts = { name: pp.name, v: pts[pp.name], d };
+      if (!bestPts || pts[pp.name] > bestPts.v)
+        bestPts = { v: pts[pp.name], holders: [{ name: pp.name, d }] };
+      else if (pts[pp.name] === bestPts.v && d < bestPts.holders[0].d)
+        bestPts.holders = [{ name: pp.name, d }];
     });
     MEMBERS.forEach((pp) => {
       const won = winners.length === 1 && winners[0] === pp;
@@ -2171,8 +2182,15 @@ function renderRecords() {
     });
   }
   add("Most points in a day", bestPts, (v) => v + " / 12");
-  const bs = Object.values(bestStreak).sort((a, b) => b.v - a.v)[0];
-  if (bs && bs.v > 0) rows.push({ label: "Longest win streak", name: bs.name, d: bs.d, sub: bs.name + " \u00b7 ended " + DAYS[bs.d], val: bs.v + (bs.v === 1 ? " day" : " days") });
+  const bsAll = Object.values(bestStreak).sort((a, b) => b.v - a.v);
+  const bs = bsAll[0];
+  if (bs && bs.v > 0) {
+    const holders = [bsAll.filter((e) => e.v === bs.v).sort((a, b) => a.d - b.d)[0]];
+    rows.push({ label: "Longest win streak", name: bs.name,
+      names: holders.map((h) => h.name), d: Math.max(...holders.map((h) => h.d)),
+      sub: holders.map((h) => h.name + " \u00b7 ended " + DAYS[h.d]).join("  "),
+      val: bs.v + (bs.v === 1 ? " day" : " days") });
+  }
   // Biggest family steps day
   let fam = null;
   for (let d = 0; d <= LAST; d++) {
@@ -2188,8 +2206,8 @@ function renderRecords() {
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
   el.innerHTML = rows.map((r) => {
     const isNew = LAST - r.d < 7;
-    const avatar = PHOTOS[r.name]
-      ? '<img class="record-avatar" src="' + PHOTOS[r.name] + '" alt="">' : "";
+    const avatar = (r.names || [r.name]).filter((n) => PHOTOS[n])
+      .map((n) => '<img class="record-avatar" src="' + PHOTOS[n] + '" alt="">').join("");
     return '<div class="record-row"><div><div class="record-label">' + r.label +
       (isNew ? ' <span class="record-new">New</span>' : "") +
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
@@ -2204,19 +2222,19 @@ function renderRecords() {
   const pick = (arr, salt) => arr[(seed + salt) % arr.length];
   const candidates = [];
   const recent = personal.filter((r) => LAST - r.d < 7).sort((a, b) => b.d - a.d)[0];
-  if (recent) candidates.push(recent.name + " set the " + recent.label.toLowerCase() +
+  if (recent) candidates.push((recent.names || [recent.name]).join(" and ") + " set the " + recent.label.toLowerCase() +
     " record on " + DAYS[recent.d] + ". " + pick([
       "The rest of you, take notes.",
       "Jim would've done it twice.",
       "Superman stuff."], 1));
   const counts = {};
-  personal.forEach((r) => { counts[r.name] = (counts[r.name] || 0) + 1; });
+  personal.forEach((r) => (r.names || [r.name]).forEach((n) => { counts[n] = (counts[n] || 0) + 1; }));
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   if (top) candidates.push(top[0] + " holds " + top[1] + " of " + personal.length +
     " records. " + pick(["Everyone else is chasing.", "Jim-level hoarding."], 2));
   const oldest = personal.slice().sort((a, b) => a.d - b.d)[0];
   if (oldest) candidates.push("The " + oldest.label.toLowerCase() +
-    " record has stood since " + DAYS[oldest.d] + ". " + oldest.name + ", unbothered.");
+    " record has stood since " + DAYS[oldest.d] + ". " + (oldest.names || [oldest.name]).join(" and ") + ", unbothered.");
   // Closest to falling: smallest relative gap between holder and
   // the best other person, across the raw metrics.
   let closest = null;
@@ -2235,8 +2253,8 @@ function renderRecords() {
     }
   });
   if (closest) candidates.push(closest.gap < 0.5
-    ? closest.chaser + " is tied with " + closest.holder + " on the " +
-      closest.label + " record. Sharing is caring, apparently."
+    ? closest.chaser + " tied " + closest.holder + "'s " +
+      closest.label + " record but didn't take it. First come."
     : closest.chaser + " is " +
       Math.round(closest.gap).toLocaleString("en-US") + " off " + closest.holder +
       "'s " + closest.label + " record. So close it's rude.");
