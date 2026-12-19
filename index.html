@@ -5,13 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Descendants">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" id="theme-color" content="#fbfbfa">
+<script>
+/* Theme, applied before first paint so there is no flash: a saved
+   Dark/Light choice wins; on a first visit the system setting decides. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("descendants-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+  var m = document.getElementById("theme-color");
+  if (m) m.setAttribute("content", t === "dark" ? "#111214" : "#fbfbfa");
+})();
+</script>
+<meta name="description" content="Descendants of the Great Great Grandma leaderboard.">
 <title>Descendants of the Great Great Grandma</title>
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #000; color: #e8e8e8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -146,78 +165,354 @@
     .person-table { margin-top: 18px; }
   }
 </style>
+<style>
+/* Plain editorial theme. One typeface (Inter), off-white, black ink,
+   cobalt accent used sparingly. Layout/logic from original board. */
+:root{
+  color-scheme:light;
+  --bg:#fbfbfa; --ink:#151515; --muted:#6b6b66; --faint:#9a9a94;
+  --line:#e3e3de; --line-dark:#c9c9c2; --accent:#2438e6;
+  --surface:#ffffff; --track:#ececea; --branch:#c9c9c2; --segment-active:#ffffff;
+  --photo-bg:#eeeeec; --photo-border:rgba(20,20,20,.10);
+  --scrim:rgba(251,251,250,.92); --toggle-bg:rgba(251,251,250,.96);
+  --backdrop:rgba(20,20,20,.45); --sheet-text:#44443f;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:760px;padding:30px 22px calc(104px + env(safe-area-inset-bottom));padding-top:calc(30px + env(safe-area-inset-top))}
+.top-scrim{background:var(--scrim)}
+::selection{background:rgba(36,56,230,.16)}
+a{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{padding:6px 0 0;text-align:left}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.hero-eyebrow{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.theme-icon-btn{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:none;border:none;border-radius:50%;color:var(--muted);cursor:pointer;padding:0;margin:-6px -6px -6px 0}
+.theme-icon-btn:hover{color:var(--ink)}
+.theme-icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-icon-btn svg{width:20px;height:20px;display:block}
+/* Icon shows what you switch TO: moon in light theme, sun in dark. */
+.theme-icon-btn .icon-sun{display:none}
+html[data-theme="dark"] .theme-icon-btn .icon-sun{display:block}
+html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
+.hero-eyebrow span{color:var(--muted);font-weight:400}
+/* The dynamic standings sentence IS the headline. Fallback text in
+   the markup ("Leaderboard") only shows if the data fails to load. */
+.hero h1.hero-dynamic{font-family:var(--sans);font-weight:700;
+  font-size:clamp(24px,6.2vw,30px);line-height:1.15;letter-spacing:-.025em;
+  color:var(--ink);max-width:18em;text-wrap:balance}
+/* Long sentence variants (tied leaders + several last-place names)
+   step down so the headline stays within three lines. */
+.hero h1.hero-dynamic.headline-long{font-size:clamp(20px,5.3vw,26px)}
+.hero h1.hero-dynamic.headline-xlong{font-size:clamp(17px,4.5vw,23px)}
+.hero-updated{margin-top:12px;font-size:13px;color:var(--faint)}
+.tree{position:relative;height:346px;max-width:700px;margin:6px auto 0}
+.metric-toggle{display:flex;gap:16px;margin:20px 0 0;flex-wrap:wrap}
+.metric-toggle button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;padding:3px 0;cursor:pointer}
+.metric-toggle button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.metric-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tree-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.branch{fill:none;stroke:var(--branch);stroke-width:1;vector-effect:non-scaling-stroke}
+.gg-label{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:15px;font-weight:700;
+  color:var(--ink);white-space:nowrap}
+.tree-person{position:absolute;transform:translateX(-50%);text-align:center;width:96px}
+.tree-photo{display:block;width:76px;height:76px;margin:0 auto;border-radius:3px;object-fit:cover;background:var(--photo-bg);border:1px solid var(--photo-border)}
+.tree-person.uncle .tree-photo{width:60px;height:60px}
+.tree-name{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink)}
+.tree-value{display:block;margin-top:1px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:17px}
+.tree-person.leader .tree-name{color:var(--accent);font-weight:700;text-decoration:none}
+.tree-person.leader .tree-value{color:var(--accent);font-weight:700;text-decoration:none}
+.tree-person.leader .tree-photo{border:2px solid var(--accent)}
+.tree-person.dimmed{opacity:.38}
+.tree-guest{display:block;width:max-content;max-width:none;margin:1px 0 0 50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:12px;font-weight:500;color:var(--muted)}
+
+/* hero stats: one huge number, hairline only */
+.hero-stats{margin-top:4px;border-top:1px solid var(--ink);padding-top:14px}
+.hs-big .hs-lab{font-size:14px;font-weight:500;color:var(--muted)}
+.hs-big .hs-val{font-size:clamp(76px,19vw,148px);font-weight:800;letter-spacing:-.04em;line-height:.95;
+  color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+
+/* ---------- header / tabs ---------- */
+.eyebrow{display:none}
+h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;color:var(--ink)}
+.sub{color:var(--muted);font-size:13px;margin-top:0;white-space:nowrap}
+.info-btn{width:auto;height:auto;border:none;background:none;color:var(--muted);font-family:var(--sans);
+  font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:6px 0;white-space:nowrap}
+.info-btn[aria-expanded="true"]{background:none;border:none;color:var(--accent)}
+.people-strip{display:block;margin:12px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  padding:12px 0;color:var(--ink)}
+.points-head-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px}
+.points-meta{display:flex;gap:14px;align-items:baseline;margin-left:auto}
+.people-strip .points-race{margin-top:0;gap:10px}
+.points-heading{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
+.race-rank{color:var(--faint);font-size:15px;font-weight:600}
+.race-name{color:var(--ink);font-weight:600;width:58px}
+.race-track{background:var(--track);height:8px;border-radius:0}
+.race-fill{border-radius:0}
+.race-pts{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.people-strip .race-track{min-width:0}
+.people-strip .race-pts{width:auto;min-width:52px}
+/* Points-strip photos all get the same neutral border; the accent
+   leader highlight lives only in the tree (selected metric leader). */
+.people-strip .avatar{width:32px;height:32px;border-radius:3px;border:1px solid var(--photo-border)}
+.people-strip .avatar-fallback{width:32px;height:32px;border:1px solid var(--photo-border);border-radius:3px}
+/* Period is a single dropdown chip under Updated; the view
+   switcher is a fixed bottom tab bar (Tree / Rankings / Charts). */
+.period-picker{position:relative;display:inline-block;margin:16px 0 0}
+.period-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+  border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);
+  font-family:var(--sans);font-size:14px;font-weight:600;padding:7px 13px;cursor:pointer}
+.period-chip .chip-caret{color:var(--muted);font-size:11px;line-height:1}
+.period-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.period-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:176px;
+  background:var(--surface);border:1px solid var(--line-dark);border-radius:8px;
+  padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.16)}
+.period-menu[hidden]{display:none}
+.period-menu button{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  width:100%;background:none;border:none;border-radius:5px;color:var(--ink);
+  font-family:var(--sans);font-size:15px;font-weight:500;text-align:left;
+  padding:9px 10px;cursor:pointer}
+.period-menu button:hover,.period-menu button:focus-visible{background:var(--track);outline:none}
+.period-menu button.active{font-weight:700}
+.period-menu button.active::after{content:"\2713";color:var(--accent);font-weight:700}
+.period-menu button[hidden]{display:none}
+.period-menu-divider{height:1px;background:var(--line);margin:5px 4px}
+.period-menu-divider[hidden]{display:none}
+.bottom-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;
+  background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-tabbar button{flex:1;position:relative;background:none;border:none;color:var(--faint);
+  font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;
+  padding:14px 0 13px;cursor:pointer}
+.bottom-tabbar button.active{color:var(--ink);font-weight:700}
+.bottom-tabbar button.active::before{content:"";position:absolute;top:-1px;left:50%;
+  transform:translateX(-50%);width:30px;height:2px;background:var(--accent)}
+.bottom-tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.app-view .board:first-child{margin-top:26px}
+#view-rankings .daylabel{margin-top:20px}
+#view-rankings .vs-picker{margin-top:22px}
+.no-data-row{color:var(--muted);font-size:14px;padding:12px 0 12px 14px;border-bottom:1px solid var(--line)}
+.daylabel{color:var(--muted);font-size:14px;margin:14px 0 0}
+.vs-picker select{background:var(--surface);color:var(--ink);border:1px solid var(--line-dark);border-radius:3px;
+  font-family:var(--sans);font-size:15px;padding:8px 10px}
+.vs-picker .vs-mid{color:var(--muted);font-size:14px}
+.vs-win{color:var(--accent) !important;font-weight:700}
+
+/* ---------- boards: hairlines, no cards ---------- */
+.board{margin-top:44px}
+.board h2{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.02em;text-transform:none;
+  color:var(--ink);margin-bottom:4px}
+.row{border-bottom:1px solid var(--line);padding:14px 0 14px 14px;animation:none}
+.row::before{top:14px;bottom:14px;width:3px;border-radius:0}
+.rank{font-size:20px;font-weight:600;color:var(--faint);width:30px}
+.name{font-size:16px;font-weight:600;color:var(--ink)}
+.rowsub{color:var(--muted);font-size:13px}
+.avatar{width:36px;height:36px;border-radius:3px;border:1px solid var(--photo-border);background:var(--photo-bg)}
+.avatar-fallback{background:var(--track);color:var(--muted);width:36px;height:36px;border-radius:3px}
+.val{font-family:var(--sans);font-weight:700;font-size:30px;letter-spacing:-.03em;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.val.green{color:var(--accent)}
+.val.small{font-size:23px}
+.ring{width:54px;height:54px}
+.ring text,svg text{font-family:var(--sans)}
+.chev{color:var(--faint)}
+.row[aria-expanded="true"] .chev{color:var(--ink)}
+.panel{border-bottom:1px solid var(--line);padding:4px 0 16px 44px}
+.panel div{color:var(--muted);font-size:14px}
+.panel div b{color:var(--ink);font-weight:600}
+/* Delta text is neutral grey: direction (sign) and score tier (ring
+   colour) are different facts, so a red "-6" never sits by a green ring. */
+.delta{color:var(--muted)}
+.delta.up,.delta.down{color:var(--muted)}
+.personal-row{border-bottom:1px solid var(--line);color:var(--ink)}
+.summary{margin-top:44px;border-top:none;padding-top:0}
+.summary h2{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.02em;text-transform:none;
+  color:var(--ink);margin-bottom:4px}
+.summary-row{border-bottom:1px solid var(--line);padding:12px 0}
+.summary-label{font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.summary-leader{color:var(--ink);font-weight:600;font-size:15px}
+.person-table h3{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.02em}
+th{color:var(--muted);font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;
+  border-bottom:1px solid var(--ink)}
+td{border-bottom:1px solid var(--line);color:var(--ink)}
+td:first-child{color:var(--muted)}
+td.green{color:var(--accent);font-weight:700}
+.trend-tooltip{color:var(--muted);font-size:13px}
+.trend-tooltip b{color:var(--ink)}
+
+/* ---------- Right Now: one plain black band ---------- */
+.stage{border:none;border-radius:0;padding-top:34px;background:#000}
+.sprite{background:#000}
+.sprite-fallback span{background:rgba(255,255,255,.08);color:#ccc;border-radius:3px}
+.shadow{background:radial-gradient(ellipse at center,rgba(255,255,255,.14),rgba(255,255,255,0) 70%)}
+.zzz{color:#bbb}
+.ground{background:rgba(255,255,255,.2)}
+.label .name{font-size:13px;color:#fff}
+.label .batt{color:rgba(255,255,255,.65);font-size:11px;white-space:normal;text-align:center;line-height:1.3}
+.label-row{height:auto;min-height:60px;padding:6px 0}
+.battbar{background:rgba(255,255,255,.18);width:48px;border-radius:0}
+.battfill{border-radius:0}
+.bb-legend{color:var(--muted);white-space:normal;line-height:1.5;margin:12px 0 0;font-size:13px}
+
+/* ---------- info sheet / a2hs ---------- */
+.info-backdrop{background:var(--backdrop);z-index:85}
+.info-sheet{max-width:640px;background:var(--surface);color:var(--ink);border-radius:12px 12px 0 0}
+@media (min-width:600px){.info-sheet{border-radius:12px}}
+.info-sheet h3{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.info-close{border:1px solid var(--line-dark);color:var(--muted);border-radius:3px}
+.info-sheet p{color:var(--sheet-text)}
+.info-sheet p b{color:var(--ink)}
+.a2hs-card{bottom:calc(76px + env(safe-area-inset-bottom));background:var(--surface);border:1px solid var(--line-dark);border-radius:6px;color:var(--ink);
+  box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.a2hs-close{color:var(--muted)}
+.a2hs-install{background:none;border:none;color:var(--accent);font-weight:700;padding:6px 2px}
+
+@media (max-width:430px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .tree{height:334px}
+  .tree-person{width:72px}
+  .tree-photo{width:64px;height:64px}
+  .tree-person.uncle .tree-photo{width:52px;height:52px}
+  .tree-name{font-size:13px}
+  .tree-value{font-size:12px}
+  .metric-toggle{gap:15px}
+  .label .name{font-size:12px;gap:3px}
+  .label .dot{width:6px;height:6px}
+  .sprite-row{height:176px}
+  .panel{padding-left:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* ---------- dark theme: manual toggle, defaults to system setting ---------- */
+html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#111214; --ink:#f2f2ef; --muted:#b8b8b2; --faint:#8e8e88;
+    --line:#2c2d30; --line-dark:#45464a; --accent:#8296ff;
+    --surface:#1a1b1e; --track:#2a2b2e; --branch:#5c5d60; --segment-active:#3d3e42;
+    --photo-bg:#232427; --photo-border:rgba(255,255,255,.16);
+    --scrim:rgba(17,18,20,.92); --toggle-bg:rgba(17,18,20,.96);
+    --backdrop:rgba(0,0,0,.65); --sheet-text:#c9c9c2;
+  }
+}
+html[data-theme="dark"] ::selection{background:rgba(130,150,255,.30)}
+html[data-theme="dark"] .stage{border:1px solid var(--line)}
+html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
+/* ---------- person detail ---------- */
+.person-photo-btn{background:none;border:none;padding:0;margin:0;cursor:pointer;font-family:var(--sans);
+  color:inherit;display:flex;align-items:center;gap:10px;text-align:left}
+.person-photo-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.tree-person-btn{flex-direction:column;gap:0;width:100%;text-align:center;align-items:center}
+.tree-person-btn .tree-name{cursor:pointer}
+.person-backdrop{position:fixed;inset:0;background:var(--backdrop);z-index:90;display:flex;align-items:stretch;justify-content:center}
+.person-sheet{outline:none;background:var(--bg);color:var(--ink);width:100%;max-width:680px;height:100dvh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (min-width:720px){
+  .person-backdrop{align-items:center;padding:24px}
+  .person-sheet{height:auto;max-height:calc(100dvh - 48px);border:1px solid var(--line-dark);border-radius:12px}
+}
+.person-inner{max-width:560px;margin:0 auto;padding:18px 22px calc(44px + env(safe-area-inset-bottom))}
+.person-close{position:sticky;top:10px;float:right;width:38px;height:38px;border:1px solid var(--line-dark);
+  background:var(--bg);color:var(--muted);border-radius:3px;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.person-close:hover{color:var(--ink)}
+.person-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.person-head{display:flex;gap:20px;align-items:flex-end;margin-top:26px;clear:both}
+.person-photo{width:112px;height:112px;border-radius:3px;object-fit:cover;background:var(--photo-bg);
+  border:1px solid var(--photo-border);flex-shrink:0}
+.person-head h2{font-family:var(--sans);font-weight:800;font-size:42px;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.person-context{margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)}
+.person-section{margin-top:38px;border-top:1px solid var(--ink);padding-top:14px}
+.person-section h3{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.person-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+.person-row:last-child{border-bottom:none}
+.person-row .pr-label{font-size:14px;color:var(--muted)}
+.person-row .pr-value{font-size:15px;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person-row .pr-value .pr-sub{font-weight:400;color:var(--muted)}
+.person-spark{margin-top:10px}
+.person-spark svg{width:100%;height:auto;display:block}
+.person-spark-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--faint);margin-top:4px;font-variant-numeric:tabular-nums}
+@media (max-width:430px){
+  .person-inner{padding-left:18px;padding-right:18px}
+  .person-photo{width:88px;height:88px}
+  .person-head h2{font-size:36px}
+  .person-row .pr-value{white-space:normal}
+}
+
+</style>
 </head>
 <body>
 <div class="top-scrim"></div>
 <div class="wrap">
-  <p class="eyebrow">Descendants of the Great Great Grandma</p>
-  <div class="head">
-    <h1>Leaderboard</h1>
-    <button id="info-btn" class="info-btn" aria-expanded="false" aria-controls="info-panel" title="How the numbers are computed">i</button>
-  </div>
-  <p class="sub" id="sub-line">Oct 29&ndash;Nov 4, 2026 &middot; Updated 10:57 AM PST</p>
-
-  <div id="info-backdrop" class="info-backdrop hidden">
-  <div id="info-panel" class="info-sheet" role="dialog" aria-modal="true" aria-label="How the numbers are computed">
-    <div class="info-sheet-head"><h3>How the numbers are computed</h3><button id="info-close" class="info-close" aria-label="Close">×</button></div>
-    <p><b>Recovery (Est.)</b> = 50% sleep + 30% HRV + 20% Body Battery charged. HRV = 50 + (last night's HRV &minus; 30-day avg) &times; 2, clamped to 0&ndash;100.</p>
-<p><b>Strain (Est.)</b> = min(21, HR load + min(5, steps &divide; 2000)). HR load = min(15, &Sigma; max(0, HR &minus; resting) &times; min &divide; 3000).</p>
-<p><b>Jadon (Whoop):</b> recovery = 62.5% sleep + 37.5% HRV &mdash; Whoop has no Body Battery, so that term is left out and the other two are rescaled. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score.</p>
-<p><b>Jacob (Whoop):</b> same formulas as Jadon &mdash; recovery = 62.5% sleep + 37.5% HRV, no Body Battery term. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score. Data from Dec 11, 2026 onward.</p>
-<p><b>Ella (Apple Health guest):</b> iPhone steps + distance only, ranked on the Daily/Weekly/Monthly steps boards. She is a true guest &mdash; no overall or Lifetime points, and her steps placement does not take points from anyone else.</p>
-<p><b>Rankings:</b> higher wins, #1 is green. <b>Overall:</b> 3/2/1 pts per board, ties share, max 12 &mdash; except Lifetime, where the strip shows total points. <b>Streaks:</b> consecutive solo wins only; a tie week breaks it.</p>
-<p>~ = partial day. &mdash; = nothing recorded, not zero. Averages use recorded days only. (Est.) = modeled, not a Garmin or Whoop score.</p>
-<p id="info-daily-weekly"><b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.</p>
-<p id="info-data"><b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health steps. Refreshes every 30 minutes.</p>
-  </div>
-  </div>
-
-  <div class="toggle" role="tablist">
-    <button id="tab-daily" class="active" role="tab" aria-selected="true">Daily</button>
-    <button id="tab-weekly" role="tab" aria-selected="false">Weekly</button>
-    <button id="tab-monthly" role="tab" aria-selected="false">Monthly</button>
-    <button id="tab-season" role="tab" aria-selected="false">Lifetime</button>
-    <button id="tab-versus" role="tab" aria-selected="false">Versus</button>
-  </div>
-
-  <div id="daily-view">
-    <div class="daytoggle">
-      <button id="day-yesterday">Yesterday &middot; Oct 24</button>
-      <button id="day-today" class="active">Today &middot; Oct 25</button>
+  <header class="hero">
+    <div class="hero-top">
+      <p class="hero-eyebrow">Descendants of the Great Great Grandma</p>
+      <button type="button" id="theme-toggle-btn" class="theme-icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 0 0 11.1 11.1z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+      </button>
     </div>
+    <h1 class="hero-dynamic" id="hero-dynamic">Leaderboard</h1>
+    <p class="hero-updated" id="hero-updated" hidden></p>
+    <div class="period-picker">
+      <button type="button" id="period-chip" class="period-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="period-menu"><span id="period-chip-label">Today</span><span class="chip-caret" aria-hidden="true">&#9662;</span></button>
+      <div id="period-menu" class="period-menu" role="menu" aria-label="Time period" hidden>
+        <button type="button" data-period="today" class="active" role="menuitemradio" aria-checked="true">Today</button>
+        <button type="button" data-period="yesterday" role="menuitemradio" aria-checked="false">Yesterday</button>
+        <button type="button" data-period="week" role="menuitemradio" aria-checked="false">Week</button>
+        <button type="button" data-period="month" role="menuitemradio" aria-checked="false">Month</button>
+        <button type="button" data-period="all-time" role="menuitemradio" aria-checked="false">All time</button>
+        <div class="period-menu-divider" role="separator" aria-hidden="true"></div>
+        <button type="button" data-period="versus" role="menuitemradio" aria-checked="false">Versus</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="view-tree" class="app-view" aria-label="Tree">
+    <div class="metric-toggle" role="group" aria-label="Metric shown in the family tree">
+      <button type="button" data-metric="steps" aria-pressed="true">Steps</button>
+      <button type="button" data-metric="sleep" aria-pressed="false">Sleep</button>
+      <button type="button" data-metric="recovery" aria-pressed="false">Recovery</button>
+      <button type="button" data-metric="strain" aria-pressed="false">Strain</button>
+    </div>
+    <div class="tree" aria-label="Family tree: Great Great Grandma, then uncles Jadon and Jordan, then siblings Austin, Jacob and Ella, and their cousin Ethan">
+      <svg class="tree-svg" viewBox="0 0 720 346" preserveAspectRatio="none" aria-hidden="true"><path class="branch" d="M360,32 L360,44"/><path class="branch" d="M238,44 L482,44"/><path class="branch" d="M238,44 L238,62"/><path class="branch" d="M482,44 L482,62"/><path class="branch" d="M360,44 L360,188"/><path class="branch" d="M130,188 L605,188"/><path class="branch" d="M130,188 L130,204"/><path class="branch" d="M274,188 L274,204"/><path class="branch" d="M418,188 L418,204"/><path class="branch" d="M605,188 L605,204"/></svg>
+      <span class="gg-label">Great Great Grandma</span>
+      <div class="tree-person uncle" style="left:33%;top:62px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jadon" aria-label="View Jadon&rsquo;s stats"><img class="tree-photo" src="assets/jadon-photo.jpg" alt="Jadon" loading="eager"><span class="tree-name">Jadon</span><span class="tree-value" data-hero-person="Jadon"></span></button></div><div class="tree-person uncle" style="left:67%;top:62px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jordan" aria-label="View Jordan&rsquo;s stats"><img class="tree-photo" src="assets/jordan.jpg" alt="Jordan" loading="eager"><span class="tree-name">Jordan</span><span class="tree-value" data-hero-person="Jordan"></span></button></div>
+      <div class="tree-person" style="left:18%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Austin" aria-label="View Austin&rsquo;s stats"><img class="tree-photo" src="assets/austin.jpg" alt="Austin" loading="eager"><span class="tree-name">Austin</span><span class="tree-value" data-hero-person="Austin"></span></button></div><div class="tree-person" style="left:38%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jacob" aria-label="View Jacob&rsquo;s stats"><img class="tree-photo" src="assets/jacob-photo.jpg" alt="Jacob" loading="eager"><span class="tree-name">Jacob</span><span class="tree-value" data-hero-person="Jacob"></span></button></div><div class="tree-person" style="left:58%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ella" aria-label="View Ella&rsquo;s stats"><img class="tree-photo" src="assets/ella-photo.jpg" alt="Ella" loading="eager"><span class="tree-name">Ella</span><span class="tree-value" data-hero-person="Ella"></span></button><span class="tree-guest">Guest</span></div><div class="tree-person" style="left:84%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ethan" aria-label="View Ethan&rsquo;s stats"><img class="tree-photo" src="assets/ethan.jpg" alt="Ethan" loading="eager"><span class="tree-name">Ethan</span><span class="tree-value" data-hero-person="Ethan"></span></button></div>
+    </div>
+    <div class="hero-stats" id="hero-stats" hidden>
+      <div class="hs-big">
+        <div class="hs-lab" id="hs-label">Family steps this week</div>
+        <div class="hs-val" id="hs-steps">&mdash;</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-rankings" class="app-view hidden" aria-label="Rankings">
+    <div id="points-slot"></div>
+  <div id="daily-view">
     <p class="daylabel" id="daylabel">Full day</p>
     <div id="daily-boards"></div>
-    <div class="board"><h2>Heart rate</h2><div id="hr-chart"></div></div>
-    <div class="board"><h2>Body Battery</h2><div id="battery-chart"></div></div>
-    <div class="board" id="body-battery-board"><h2>Right Now</h2>
-      <div class="stage" id="stage">
-        <div class="sprite-row" id="sprite-row"></div>
-        <div class="ground"></div>
-        <div class="label-row" id="label-row"></div>
-      </div>
-      <p class="bb-legend">75+ Locked in &middot; 40&ndash;74 Steady &middot; 15&ndash;39 Drained &middot; &lt;15 Wiped out</p>
-    </div>
-    <div class="board"><h2>Sleep schedule</h2><div id="sleep-chart"></div></div>
   </div>
-
   <div id="weekly-view" class="hidden">
     <div id="weekly-boards"></div>
     <div class="summary">
       <h2>The week so far</h2>
       <div id="summary-body"></div>
     </div>
-    <div class="board"><h2>Week trends</h2><div id="trend-buttons" class="daytoggle"></div><div id="trend-chart"></div><div id="trend-tooltip" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
   </div>
-
   <div id="monthly-view" class="hidden">
     <div id="monthly-boards"></div>
     <div class="summary">
       <h2>The month so far</h2>
       <div id="summary-body-monthly"></div>
     </div>
-    <div class="board"><h2>Month trends</h2><div id="trend-buttons-monthly" class="daytoggle"></div><div id="trend-chart-monthly"></div><div id="trend-tooltip-monthly" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
   </div>
-
   <div id="season-view" class="hidden">
     <div id="season-boards"></div>
   </div>
@@ -234,7 +529,65 @@
     </div>
     <div id="versus-boards"></div>
   </div>
+  </section>
 
+  <section id="view-charts" class="app-view hidden" aria-label="Charts">
+    <div id="charts-daily">
+    <div class="board"><h2>Heart rate</h2><div id="hr-chart"></div></div>
+    <div class="board"><h2>Body Battery</h2><div id="battery-chart"></div></div>
+    <div class="board" id="body-battery-board"><h2>Right Now</h2>
+      <div class="stage" id="stage">
+        <div class="sprite-row" id="sprite-row"></div>
+        <div class="ground"></div>
+        <div class="label-row" id="label-row"></div>
+      </div>
+      <p class="bb-legend">75+ Locked in &middot; 40&ndash;74 Steady &middot; 15&ndash;39 Drained &middot; &lt;15 Wiped out</p>
+    </div>
+    <div class="board"><h2>Sleep schedule</h2><div id="sleep-chart"></div></div>
+    </div>
+    <div id="charts-weekly" class="hidden">
+    <div class="board"><h2>Week trends</h2><div id="trend-buttons" class="daytoggle"></div><div id="trend-chart"></div><div id="trend-tooltip" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
+    </div>
+    <div id="charts-monthly" class="hidden">
+    <div class="board"><h2>Month trends</h2><div id="trend-buttons-monthly" class="daytoggle"></div><div id="trend-chart-monthly"></div><div id="trend-tooltip-monthly" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
+    </div>
+    <div id="charts-season" class="hidden"><div id="season-chart"></div></div>
+  </section>
+
+  <p class="sub" id="sub-line" hidden>Oct 29&ndash;Nov 4, 2026</p>
+  <button id="info-btn" class="info-btn" hidden aria-expanded="false" aria-controls="info-panel" title="How the numbers are computed">How it works</button>
+
+  <div id="info-backdrop" class="info-backdrop hidden">
+  <div id="info-panel" class="info-sheet" role="dialog" aria-modal="true" aria-label="How the numbers are computed">
+    <div class="info-sheet-head"><h3>How the numbers are computed</h3><button id="info-close" class="info-close" aria-label="Close">×</button></div>
+    <p><b>Recovery (Est.)</b> = 50% sleep + 30% HRV + 20% Body Battery charged. HRV = 50 + (last night's HRV &minus; 30-day avg) &times; 2, clamped to 0&ndash;100.</p>
+<p><b>Strain (Est.)</b> = min(21, HR load + min(5, steps &divide; 2000)). HR load = min(15, &Sigma; max(0, HR &minus; resting) &times; min &divide; 3000).</p>
+<p><b>Jadon (Whoop):</b> recovery = 62.5% sleep + 37.5% HRV &mdash; Whoop has no Body Battery, so that term is left out and the other two are rescaled. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score.</p>
+<p><b>Jacob (Whoop):</b> same formulas as Jadon &mdash; recovery = 62.5% sleep + 37.5% HRV, no Body Battery term. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score. Data from Dec 11, 2026 onward.</p>
+<p><b>Ella &mdash; Apple Health (iPhone), guest:</b> steps + distance only, ranked on the Today/Yesterday/Week/Month steps boards. She is a true guest &mdash; no overall or Lifetime points, and her steps placement does not take points from anyone else.</p>
+<p><b>Rankings:</b> higher wins, #1 is green. <b>Overall:</b> 3/2/1 pts per board, ties share, max 12 &mdash; except Lifetime, where the strip shows total points. <b>Streaks:</b> consecutive solo wins only; a tie week breaks it.</p>
+<p>~ = partial day. &mdash; = nothing recorded, not zero. Averages use recorded days only. (Est.) = modeled, not a Garmin or Whoop score.</p>
+<p id="info-daily-weekly"><b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.</p>
+<p id="info-data"><b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health (iPhone) steps. Refreshes every 30 minutes.</p>
+  </div>
+  </div>
+
+</div>
+
+
+<nav class="bottom-tabbar view-switcher" role="tablist" aria-label="View">
+  <button type="button" data-view="tree" class="active" role="tab" aria-selected="true">Tree</button>
+  <button type="button" data-view="rankings" role="tab" aria-selected="false">Rankings</button>
+  <button type="button" data-view="charts" role="tab" aria-selected="false">Charts</button>
+</nav>
+
+<div id="person-backdrop" class="person-backdrop hidden">
+  <div id="person-sheet" class="person-sheet" role="dialog" aria-modal="true" aria-labelledby="person-name" tabindex="-1">
+    <div class="person-inner">
+      <button type="button" id="person-close" class="person-close" aria-label="Close">&times;</button>
+      <div id="person-content"></div>
+    </div>
+  </div>
 </div>
 
 <script src="data.js"></script>
@@ -253,12 +606,41 @@ const PEOPLE = BOARD.people;
 // are calculated among MEMBERS only, so a guest cannot displace anyone.
 const MEMBERS = PEOPLE.filter((p) => !p.guest);
 const META = BOARD.meta;
+let activePeriodKey = "daily"; // daily|weekly|monthly|season|versus
+let activeView = "tree"; // tree|rankings|charts
 const fmt = (n) => n.toLocaleString("en-US");
 const show = (v) => (v === null || v === undefined ? "\u2014" : v);
+// HRV always renders as a whole number (data carries long decimals).
+const showHrv = (v) => (v === null || v === undefined ? "\u2014" : String(Math.round(v)));
+const roundHrvText = (t) => (t == null ? t : String(t).replace(/\d+\.\d+/g, (m) => String(Math.round(parseFloat(m)))));
 
 const AVATARS = { "Ethan": "assets/ethan.jpg", "Austin": "assets/austin.jpg", "Jordan": "assets/jordan.jpg", "Jadon": "assets/jadon-photo.jpg", "Jacob": "assets/jacob-photo.jpg", "Ella": "assets/ella-photo.jpg" };
-const CHART_COLORS = {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#a78bfa", "Jadon": "#f472b6", "Jacob": "#2dd4bf", "Ella": "#f5c542"};
- function avatarHtml(name) { if (AVATARS[name]) { return '<img class="avatar" src="' + AVATARS[name] + '" alt="">'; } return '<span class="avatar-fallback" style="color:' + (CHART_COLORS[name] || "#ccc") + '">' + name.charAt(0) + '</span>'; }
+// Chart/person colours follow the selected theme (data-theme, set
+// pre-paint in <head>: saved choice, else system setting), not the
+// system setting directly, so the manual toggle can override it.
+let DARK_SCHEME, ACCENT, CHART_COLORS, CHART_GRID, CHART_GRID_SOFT,
+    CHART_TEXT, CHART_BG, RING_TRACK, RING_TEXT;
+function setThemeColors() {
+  DARK_SCHEME = document.documentElement.getAttribute("data-theme") === "dark";
+  ACCENT = DARK_SCHEME ? "#8296ff" : "#2438e6";
+  CHART_COLORS = DARK_SCHEME
+    ? {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#b79cff", "Jadon": "#f472b6", "Jacob": "#2dd4bf", "Ella": "#f5c542"}
+    : {"Austin": "#2563eb", "Jordan": "#ea580c", "Ethan": "#7c3aed", "Jadon": "#db2777", "Jacob": "#0f766e", "Ella": "#b8860b"};
+  CHART_GRID = DARK_SCHEME ? "rgba(242,242,239,0.10)" : "rgba(20,20,20,0.08)";
+  CHART_GRID_SOFT = DARK_SCHEME ? "rgba(242,242,239,0.08)" : "rgba(20,20,20,0.07)";
+  CHART_TEXT = DARK_SCHEME ? "#a9a9a2" : "#8a8a84";
+  CHART_BG = DARK_SCHEME ? "#111214" : "#fbfbfa";
+  RING_TRACK = DARK_SCHEME ? "#2c2d30" : "#e3e3de";
+  RING_TEXT = DARK_SCHEME ? "#f2f2ef" : "#151515";
+}
+setThemeColors();
+ function avatarHtml(name) { if (AVATARS[name]) { return '<img class="avatar" src="' + AVATARS[name] + '" alt="">'; } return '<span class="avatar-fallback" style="color:' + (CHART_COLORS[name] || ACCENT) + '">' + name.charAt(0) + '</span>'; }
+ // Photo + name as one real button that opens the person's detail screen.
+ function personButtonHtml(name, nameCls) {
+   return '<button type="button" class="person-photo-btn" data-person="' + name + '" aria-label="View ' + name + '&rsquo;s stats">'
+     + avatarHtml(name)
+     + '<span class="race-name' + (nameCls ? ' ' + nameCls : '') + '">' + name + '</span></button>';
+ }
  function expandableRow(rank, name, valHtml, panelHtml, subline, delta) {
   const btn = document.createElement("button");
   btn.className = "row";
@@ -279,7 +661,7 @@ const CHART_COLORS = {"Austin": "#5aa2ff", "Jordan": "#ff8a5c", "Ethan": "#a78bf
 function recoveryPanel(p, i) {
   const bat = p.battery[i] || [null, null, null];
   return "<div><b>Sleep score:</b> " + show(p.sleep[i]) + "</div>"
-    + "<div><b>HRV last night:</b> " + show(p.hrv[i]) + "</div>"
+    + "<div><b>HRV last night:</b> " + showHrv(p.hrv[i]) + "</div>"
     + "<div><b>Body Battery charged:</b> " + show(bat[1]) + "</div>";
 }
 
@@ -354,28 +736,44 @@ function ringHtml(value, max, hueFn, display) {
   const frac = Math.max(0, Math.min(1, value / max));
   const col = hueFn(frac);
   const off = (1 - frac) * C;
-  return '<span class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3.5"/><circle cx="26" cy="26" r="20" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">' + display + '</text></svg></span>';
+  return '<span class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="' + RING_TRACK + '" stroke-width="3.5"/><circle cx="26" cy="26" r="20" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" fill="' + RING_TEXT + '" font-size="13" font-weight="600">' + display + '</text></svg></span>';
 }
-const recoveryColor = (frac) => { const v = frac * 100; if (v < 34) return "#e5484d"; if (v <= 66) return "#eab308"; return "#00C805"; };
-const strainColor = (frac) => 'hsl(' + Math.round(215 + frac * 65) + ', 80%, 62%)';
+const recoveryColor = (frac) => { const v = frac * 100; if (v < 34) return DARK_SCHEME ? "#f87171" : "#e5484d"; if (v <= 66) return DARK_SCHEME ? "#f0a832" : "#b45309"; return DARK_SCHEME ? "#4ade80" : "#1c7c3c"; };
+const strainColor = (frac) => 'hsl(' + Math.round(215 + frac * 65) + ', ' + (DARK_SCHEME ? '80%, 68%' : '75%, 42%') + ')';
+function joinNames(names) {
+  if (names.length <= 1) return names.join("");
+  if (names.length === 2) return names[0] + " and " + names[1];
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
+function noDataLine(names) {
+  const div = document.createElement("div");
+  div.className = "no-data-row";
+  div.textContent = joinNames(names) + " \u2014 no data";
+  return div;
+}
 function renderBoard(container, title, ranked) {
   const sec = document.createElement("div");
   sec.className = "board";
   const h = document.createElement("h2");
   h.textContent = title;
   sec.appendChild(h);
-  ranked.forEach((entry, idx) => {
+  // Anyone with no data in this board collapses into one plain line
+  // at the bottom instead of a full ranked row each.
+  const withData = ranked.filter((entry) => entry.hasData !== false);
+  const noData = ranked.filter((entry) => entry.hasData === false);
+  withData.forEach((entry, idx) => {
     const [btn, panel] = expandableRow(idx + 1, entry.person.name, entry.valHtml, entry.panelHtml, entry.subline, entry.delta);
     btn.style.animationDelay = (idx * 50) + "ms";
     if (idx === 0) {
       const valEl = btn.querySelector(".val");
       if (valEl) valEl.classList.add("green");
       const ringText = btn.querySelector(".ring text");
-      if (ringText && ringText.setAttribute) ringText.setAttribute("fill", "#00C805");
+      if (ringText && ringText.setAttribute) ringText.setAttribute("fill", ACCENT);
     }
     sec.appendChild(btn);
     sec.appendChild(panel);
   });
+  if (noData.length) sec.appendChild(noDataLine(noData.map((entry) => entry.person.name)));
   container.appendChild(sec);
 }
 
@@ -403,7 +801,7 @@ function placeEndLabels(items, H, withDot) {
   }
   let out = "";
   sorted.forEach((l) => {
-    if (withDot) out += '<circle cx="' + l.x + '" cy="' + l.py + '" r="4" fill="' + l.col + '" stroke="#000" stroke-width="1"/>';
+    if (withDot) out += '<circle cx="' + l.x + '" cy="' + l.py + '" r="4" fill="' + l.col + '" stroke="' + CHART_BG + '" stroke-width="1.5"/>';
     if (l.ly !== l.py + 4) out += '<line x1="' + (l.x + 4) + '" y1="' + l.py + '" x2="' + (l.x + 6) + '" y2="' + (l.ly - 4) + '" stroke="' + l.col + '" stroke-opacity="0.5" stroke-width="1"/>';
     out += '<text x="' + (l.x + 6) + '" y="' + l.ly + '" fill="' + l.col + '" font-size="12">' + l.name + '</text>';
   });
@@ -418,24 +816,24 @@ function renderHRChart(dayIdx) {
   const y = (v) => PT + (1 - (v - yMin) / (yMax - yMin)) * (H - PT - PB);
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
   [["12am", 0], ["6am", 360], ["12pm", 720], ["6pm", 1080], ["12am", 1440]].forEach(([label, m]) => {
-    svg += '<line x1="' + x(m) + '" y1="' + PT + '" x2="' + x(m) + '" y2="' + (H - PB) + '" stroke="rgba(255,255,255,0.07)"/>';
-    svg += '<text x="' + x(m) + '" y="' + (H - 6) + '" fill="#888" font-size="11" text-anchor="middle">' + label + '</text>';
+    svg += '<line x1="' + x(m) + '" y1="' + PT + '" x2="' + x(m) + '" y2="' + (H - PB) + '" stroke="' + CHART_GRID + '"/>';
+    svg += '<text x="' + x(m) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + label + '</text>';
   });
   [40, 80, 120, 160].forEach((v) => {
-    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,0.05)"/>';
-    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="#888" font-size="11" text-anchor="end">' + v + '</text>';
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + v + '</text>';
   });
   PEOPLE.forEach((p) => {
     const r = p.rhr ? p.rhr[dayIdx] : null;
     if (r == null) return;
-    const col = CHART_COLORS[p.name] || "#fff";
+    const col = CHART_COLORS[p.name] || ACCENT;
     svg += '<line x1="' + PL + '" y1="' + y(r) + '" x2="' + (W - PR) + '" y2="' + y(r) + '" stroke="' + col + '" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1"/>';
   });
   const hrLabels = [];
   PEOPLE.forEach((p) => {
     const series = p.hrSeries ? p.hrSeries[dayIdx] : null;
     if (!series) return;
-    const col = CHART_COLORS[p.name] || "#fff";
+    const col = CHART_COLORS[p.name] || ACCENT;
     let seg = [];
     let lastX = null, lastY = null;
     const flush = () => {
@@ -464,18 +862,18 @@ function renderBatteryChart(dayIdx) {
   const y = (v) => PT + (1 - (v - yMin) / (yMax - yMin)) * (H - PT - PB);
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
   [["12am", 0], ["6am", 360], ["12pm", 720], ["6pm", 1080], ["12am", 1440]].forEach(([label, m]) => {
-    svg += '<line x1="' + x(m) + '" y1="' + PT + '" x2="' + x(m) + '" y2="' + (H - PB) + '" stroke="rgba(255,255,255,0.07)"/>';
-    svg += '<text x="' + x(m) + '" y="' + (H - 6) + '" fill="#888" font-size="11" text-anchor="middle">' + label + '</text>';
+    svg += '<line x1="' + x(m) + '" y1="' + PT + '" x2="' + x(m) + '" y2="' + (H - PB) + '" stroke="' + CHART_GRID + '"/>';
+    svg += '<text x="' + x(m) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + label + '</text>';
   });
   [0, 25, 50, 75, 100].forEach((v) => {
-    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,0.05)"/>';
-    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="#888" font-size="11" text-anchor="end">' + v + '</text>';
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + v + '</text>';
   });
   const battLabels = [];
   PEOPLE.forEach((p) => {
     const series = p.batterySeries ? p.batterySeries[dayIdx] : null;
     if (!series) return;
-    const col = CHART_COLORS[p.name] || "#fff";
+    const col = CHART_COLORS[p.name] || ACCENT;
     let seg = [];
     let lastX = null, lastY = null;
     const flush = () => {
@@ -523,22 +921,22 @@ function renderSleepChart(dayIdx) {
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
   for (let v = Math.ceil(winStart / 180) * 180; v <= winEnd; v += 180) {
     const m = (axisStart + v) % 1440;
-    svg += '<line x1="' + x(v) + '" y1="' + PT + '" x2="' + x(v) + '" y2="' + (PT + MEMBERS.length * rowH) + '" stroke="rgba(255,255,255,0.07)"/>';
-    svg += '<text x="' + x(v) + '" y="' + (H - 6) + '" fill="#888" font-size="11" text-anchor="middle">' + fmtClock(m) + '</text>';
+    svg += '<line x1="' + x(v) + '" y1="' + PT + '" x2="' + x(v) + '" y2="' + (PT + MEMBERS.length * rowH) + '" stroke="' + CHART_GRID + '"/>';
+    svg += '<text x="' + x(v) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + fmtClock(m) + '</text>';
   }
   MEMBERS.forEach((p, idx) => {
     const yTop = PT + idx * rowH + 8;
     const ss = p.sleepStart ? p.sleepStart[dayIdx] : null;
     const se = p.sleepEnd ? p.sleepEnd[dayIdx] : null;
-    const col = CHART_COLORS[p.name] || "#fff";
+    const col = CHART_COLORS[p.name] || ACCENT;
     if (ss == null || se == null) {
-      svg += '<text x="' + PL + '" y="' + (yTop + 14) + '" font-size="12"><tspan fill="' + col + '">' + p.name + '</tspan><tspan fill="#888"> \u00b7 no sleep data yet</tspan></text>';
+      svg += '<text x="' + PL + '" y="' + (yTop + 14) + '" font-size="12"><tspan fill="' + col + '">' + p.name + '</tspan><tspan fill="' + CHART_TEXT + '"> \u00b7 no sleep data yet</tspan></text>';
       return;
     }
     const span = spans[idx];
     svg += '<rect x="' + x(span[0]) + '" y="' + yTop + '" width="' + (x(span[1]) - x(span[0])) + '" height="20" rx="10" fill="' + col + '" opacity="0.85"/>';
     const endX = x(span[1]);
-    svg += '<text x="' + (endX + 8) + '" y="' + (yTop + 14) + '" font-size="12"><tspan fill="' + col + '">' + p.name + '</tspan><tspan fill="#888"> ' + fmtClock(ss) + ' \u2013 ' + fmtClock(se) + '</tspan></text>';
+    svg += '<text x="' + (endX + 8) + '" y="' + (yTop + 14) + '" font-size="12"><tspan fill="' + col + '">' + p.name + '</tspan><tspan fill="' + CHART_TEXT + '"> ' + fmtClock(ss) + ' \u2013 ' + fmtClock(se) + '</tspan></text>';
   });
   svg += '</svg>';
   el.innerHTML = svg;
@@ -581,17 +979,17 @@ function renderTrendChart(metric, view) {
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
   for (let k = 0; k <= 4; k++) {
     const v = yMin + k * (yMax - yMin) / 4;
-    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,0.05)"/>';
-    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="#888" font-size="11" text-anchor="end">' + (metric === "steps" ? Math.round(v).toLocaleString("en-US") : Math.round(v)) + '</text>';
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + (metric === "steps" ? Math.round(v).toLocaleString("en-US") : Math.round(v)) + '</text>';
   }
   idxs.forEach((di, pos) => {
-    svg += '<line x1="' + x(pos) + '" y1="' + PT + '" x2="' + x(pos) + '" y2="' + (H - PB) + '" stroke="rgba(255,255,255,0.05)"/>';
-    if (view === "weekly" || pos % 5 === 0 || pos === n - 1) svg += '<text x="' + x(pos) + '" y="' + (H - 6) + '" fill="#888" font-size="11" text-anchor="middle">' + DAYS[di] + '</text>';
+    svg += '<line x1="' + x(pos) + '" y1="' + PT + '" x2="' + x(pos) + '" y2="' + (H - PB) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    if (view === "weekly" || pos % 5 === 0 || pos === n - 1) svg += '<text x="' + x(pos) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + DAYS[di] + '</text>';
   });
-  svg += '<line id="trend-guide" x1="' + x(0) + '" y1="' + PT + '" x2="' + x(0) + '" y2="' + (H - PB) + '" stroke="rgba(255,255,255,0.25)" stroke-dasharray="3 3" style="display:none"/>';
+  svg += '<line id="trend-guide" x1="' + x(0) + '" y1="' + PT + '" x2="' + x(0) + '" y2="' + (H - PB) + '" stroke="' + ACCENT + '" stroke-opacity="0.5" stroke-dasharray="3 3" style="display:none"/>';
   const trendLabels = [];
   PEOPLE.forEach((p) => {
-    const col = CHART_COLORS[p.name] || "#fff";
+    const col = CHART_COLORS[p.name] || ACCENT;
     let seg = [];
     let lastX = null, lastY = null;
     const flush = () => {
@@ -618,7 +1016,7 @@ function renderTrendChart(metric, view) {
     trendLabels.forEach((l) => { l.ly = Math.max(12, Math.min(H - 6, l.ly)); });
   }
   trendLabels.forEach((l) => {
-    svg += '<circle cx="' + l.x + '" cy="' + l.py + '" r="4" fill="' + l.col + '" stroke="#000" stroke-width="1"/>';
+    svg += '<circle cx="' + l.x + '" cy="' + l.py + '" r="4" fill="' + l.col + '" stroke="' + CHART_BG + '" stroke-width="1.5"/>';
     if (l.ly !== l.py + 4) svg += '<line x1="' + (l.x + 4) + '" y1="' + l.py + '" x2="' + (l.x + 6) + '" y2="' + (l.ly - 4) + '" stroke="' + l.col + '" stroke-opacity="0.5" stroke-width="1"/>';
     svg += '<text x="' + (l.x + 6) + '" y="' + l.ly + '" fill="' + l.col + '" font-size="12">' + l.name + '</text>';
   });
@@ -627,7 +1025,7 @@ function renderTrendChart(metric, view) {
   const svgEl = el.querySelector("svg");
   const tip = document.getElementById(view === "monthly" ? "trend-tooltip-monthly" : "trend-tooltip");
   if (svgEl && tip) {
-    const fmtTrend = (v) => (v == null ? "\u2014" : (metric === "steps" ? fmt(v) : String(v)));
+    const fmtTrend = (v) => (v == null ? "\u2014" : (metric === "steps" ? fmt(v) : metric === "hrv" ? showHrv(v) : String(v)));
     const scrub = (e) => {
       const rect = svgEl.getBoundingClientRect();
       const svgX = (e.clientX - rect.left) / rect.width * W;
@@ -637,7 +1035,7 @@ function renderTrendChart(metric, view) {
       const guide = svgEl.querySelector("#trend-guide");
       if (guide) { guide.setAttribute("x1", x(pos)); guide.setAttribute("x2", x(pos)); guide.style.display = "block"; }
       tip.innerHTML = "<b>" + DAYS[di] + "</b> &nbsp; " + PEOPLE.map((p) => {
-        const col = CHART_COLORS[p.name] || "#fff";
+        const col = CHART_COLORS[p.name] || ACCENT;
         return '<span style="color:' + col + '">\u25cf</span> ' + p.name + ' ' + fmtTrend(cfg.get(p, di));
       }).join(" &nbsp; ");
     };
@@ -676,32 +1074,32 @@ function renderDaily(dayIdx) {
     return desc ? bv - av : av - bv;
   });
 
-  renderBoard(box, "Recovery (Est.)", byVal("recovery", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.recovery[dayIdx], 100, recoveryColor, show(p.recovery[dayIdx])),
-    delta: deltaHtml(p.recovery[dayIdx], p.recovery[dayIdx - 1], deltaLabel, fmtDiff),
-    panelHtml: recoveryPanel(p, dayIdx),
-    subline: isToday ? p.hrvVsOwnToday : p.hrvVsOwnYesterday
-  })));
-
-  renderBoard(box, "Sleep", byVal("sleep", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.sleep[dayIdx], 100, recoveryColor, show(p.sleep[dayIdx])),
-    delta: deltaHtml(p.sleep[dayIdx], p.sleep[dayIdx - 1], deltaLabel, fmtDiff),
-    panelHtml: sleepPanel(p, dayIdx)
-  })));
-
   renderBoard(box, "Steps", byVal("steps", true, PEOPLE).map((p) => ({
-    person: p,
+    person: p, hasData: p.steps[dayIdx] != null,
     valHtml: '<span class="val">' + (p.steps[dayIdx] == null ? "—" : fmt(p.steps[dayIdx])) + "</span>",
     delta: deltaHtml(p.steps[dayIdx], p.steps[dayIdx - 1], deltaLabel, fmt),
     panelHtml: stepsPanel(p, dayIdx)
   })));
 
+  renderBoard(box, "Sleep", byVal("sleep", true).map((p) => ({
+    person: p, hasData: p.sleep[dayIdx] != null,
+    valHtml: ringHtml(p.sleep[dayIdx], 100, recoveryColor, show(p.sleep[dayIdx])),
+    delta: deltaHtml(p.sleep[dayIdx], p.sleep[dayIdx - 1], deltaLabel, fmtDiff),
+    panelHtml: sleepPanel(p, dayIdx)
+  })));
+
+  renderBoard(box, "Recovery (Est.)", byVal("recovery", true).map((p) => ({
+    person: p, hasData: p.recovery[dayIdx] != null,
+    valHtml: ringHtml(p.recovery[dayIdx], 100, recoveryColor, show(p.recovery[dayIdx])),
+    delta: deltaHtml(p.recovery[dayIdx], p.recovery[dayIdx - 1], deltaLabel, fmtDiff),
+    panelHtml: recoveryPanel(p, dayIdx),
+    subline: roundHrvText(isToday ? p.hrvVsOwnToday : p.hrvVsOwnYesterday)
+  })));
+
   const strainKey = isToday ? "strainToday" : "strainYesterday";
   renderBoard(box, isToday ? "Strain (Est., in progress)" : "Strain (Est.)",
     [...MEMBERS].sort((a, b) => (b[strainKey] == null ? -1 : b[strainKey]) - (a[strainKey] == null ? -1 : a[strainKey])).map((p) => ({
-      person: p,
+      person: p, hasData: p[strainKey] != null,
       valHtml: ringHtml(p[strainKey], 21, strainColor, (p[strainKey] == null ? "—" : "~" + p[strainKey])),
       delta: deltaHtml(p[strainKey], isToday ? p.strainYesterday : p.strain[dayIdx - 1], deltaLabel, fmtDiff),
       panelHtml: strainPanel(p, dayIdx)
@@ -760,9 +1158,9 @@ function renderSeason() {
   box.innerHTML = "";
   const weeks = SEASON ? SEASON.weeks : [];
   const CATS = [
-    { key: "recovery", label: "Recovery" },
-    { key: "sleep", label: "Sleep" },
     { key: "steps", label: "Steps" },
+    { key: "sleep", label: "Sleep" },
+    { key: "recovery", label: "Recovery" },
     { key: "strain", label: "Strain" },
     { key: "overall", label: "Overall" },
   ];
@@ -824,9 +1222,9 @@ function renderSeason() {
   }
   html += '</div>';
   // Points by week: trend chart, one line per person (0-12 pts).
-  html += '<div class="board"><h2>Points by week</h2>';
+  let chartHtml = '<div class="board"><h2>Points by week</h2>';
   if (weeks.length < 2) {
-    html += '<p class="delta">Needs at least two completed weeks to draw the trend.</p>';
+    chartHtml += '<p class="delta">Needs at least two completed weeks to draw the trend.</p>';
   } else {
     const W = 520, H = 200, padL = 28, padR = 10, padT = 12, padB = 26;
     const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -835,25 +1233,25 @@ function renderSeason() {
     const ys = (p) => padT + (1 - p / 12) * plotH;
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
     [0, 6, 12].forEach((g) => {
-      svg += '<line x1="' + padL + '" y1="' + ys(g) + '" x2="' + (W - padR) + '" y2="' + ys(g) + '" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>';
-      svg += '<text x="' + (padL - 6) + '" y="' + (ys(g) + 4) + '" fill="#888" font-size="11" text-anchor="end">' + g + '</text>';
+      svg += '<line x1="' + padL + '" y1="' + ys(g) + '" x2="' + (W - padR) + '" y2="' + ys(g) + '" stroke="' + RING_TRACK + '" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 6) + '" y="' + (ys(g) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + g + '</text>';
     });
     MEMBERS.forEach((p) => {
       const pts = weeks.map((w, i) => xs[i] + "," + ys(w.points[p.name] || 0)).join(" ");
-      const color = CHART_COLORS[p.name] || "#fff";
+      const color = CHART_COLORS[p.name] || ACCENT;
       svg += '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
       weeks.forEach((w, i) => {
         svg += '<circle cx="' + xs[i] + '" cy="' + ys(w.points[p.name] || 0) + '" r="3.5" fill="' + color + '"/>';
       });
     });
     weeks.forEach((w, i) => {
-      svg += '<text x="' + xs[i] + '" y="' + (H - 8) + '" fill="#888" font-size="11" text-anchor="middle">' + seasonWeekLabel(w.start) + '</text>';
+      svg += '<text x="' + xs[i] + '" y="' + (H - 8) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + seasonWeekLabel(w.start) + '</text>';
     });
     svg += '</svg>';
-    html += '<div class="delta" style="margin-bottom:8px">' + MEMBERS.map((p) => '<span style="color:' + (CHART_COLORS[p.name] || "#fff") + '">&#9679;</span> ' + p.name).join(" &nbsp; ") + '</div>';
-    html += svg;
+    chartHtml += '<div class="delta" style="margin-bottom:8px">' + MEMBERS.map((p) => '<span style="color:' + (CHART_COLORS[p.name] || ACCENT) + '">&#9679;</span> ' + p.name).join(" &nbsp; ") + '</div>';
+    chartHtml += svg;
   }
-  html += '</div>';
+  chartHtml += '</div>';
   html += '<div class="board"><h2>Week by week</h2>';
   if (!weeks.length) {
     html += '<p class="delta">No completed weeks yet.</p>';
@@ -875,13 +1273,15 @@ function renderSeason() {
   }
   html += '</div>';
   box.innerHTML = html;
+  const chartBox = document.getElementById("season-chart");
+  if (chartBox) chartBox.innerHTML = chartHtml;
 }
 
 let vsDays = 30;
 const VS_METRICS = [
-  { key: "recovery", agg: "avgRecovery", label: "Recovery", fmt: (v) => String(v), max: 100 },
-  { key: "sleep", agg: "avgSleep", label: "Sleep", fmt: (v) => v.toFixed(1), max: 100 },
   { key: "steps", agg: "steps", label: "Steps", fmt: (v) => fmt(v), max: null },
+  { key: "sleep", agg: "avgSleep", label: "Sleep", fmt: (v) => v.toFixed(1), max: 100 },
+  { key: "recovery", agg: "avgRecovery", label: "Recovery", fmt: (v) => String(v), max: 100 },
   { key: "strain", agg: "avgStrain", label: "Strain", fmt: (v) => v.toFixed(1), max: 21 },
 ];
 function versusScore() {
@@ -924,14 +1324,19 @@ function renderVersus() {
     const max = m.max || Math.max(r.av, r.bv);
     const row = (person, v, isWin) => {
       const w = (v == null || !max) ? 0 : v / max * 100;
-      return '<div class="race-row">' + avatarHtml(person.name) + '<span class="race-name' + (isWin ? ' vs-win' : '') + '">' + person.name + '</span><div class="race-track"><div class="race-fill" style="width:' + w + '%;background:' + (CHART_COLORS[person.name] || "#fff") + '"></div></div><span class="race-pts' + (isWin ? ' vs-win' : '') + '">' + (v == null ? "—" : m.fmt(v)) + '</span></div>';
+      return '<div class="race-row">' + personButtonHtml(person.name, isWin ? 'vs-win' : '') + '<div class="race-track"><div class="race-fill" style="width:' + w + '%;background:' + (CHART_COLORS[person.name] || ACCENT) + '"></div></div><span class="race-pts' + (isWin ? ' vs-win' : '') + '">' + (v == null ? "—" : m.fmt(v)) + '</span></div>';
     };
+    const vsNoData = [];
+    if (r.av == null) vsNoData.push(p1.name);
+    if (r.bv == null) vsNoData.push(p2.name);
     html += '<div class="board"><h2>' + m.label + '</h2><div class="points-race">'
-      + row(p1, r.av, r.av > r.bv) + row(p2, r.bv, r.bv > r.av) + '</div>'
+      + (r.av == null ? '' : row(p1, r.av, r.av > r.bv))
+      + (r.bv == null ? '' : row(p2, r.bv, r.bv > r.av)) + '</div>'
+      + (vsNoData.length ? '<div class="no-data-row">' + joinNames(vsNoData) + ' &mdash; no data</div>' : '')
       + '<p class="delta">' + p1.name + ' ' + r.w1 + ' &middot; ' + p2.name + ' ' + r.w2 + (r.tied ? ' &middot; ' + r.tied + ' tied' : '') + '</p></div>';
   });
   box.innerHTML = html;
-  if (!document.getElementById("versus-view").classList.contains("hidden")) renderPeopleStrip("versus", currentDay);
+  if (activePeriodKey === "versus") renderPeopleStrip("versus", currentDay);
 }
 function setupVersus() {
   const s1 = document.getElementById("vs-p1");
@@ -971,26 +1376,26 @@ function renderWeekly() {
     return desc ? bv - av : av - bv;
   });
 
-  renderBoard(box, "Avg recovery (Est.)", byWeekly("avgRecovery", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.weekly.avgRecovery, 100, recoveryColor, p.weekly.avgRecovery),
-    panelHtml: weeklyRecoveryPanel(p)
-  })));
-
-  renderBoard(box, "Avg sleep", byWeekly("avgSleep", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.weekly.avgSleep, 100, recoveryColor, (p.weekly.avgSleep == null ? "—" : p.weekly.avgSleep.toFixed(1))),
-    panelHtml: weeklySleepPanel(p)
-  })));
-
   renderBoard(box, "Steps", byWeekly("steps", true, PEOPLE).map((p) => ({
-    person: p,
+    person: p, hasData: p.weekly.steps != null,
     valHtml: '<span class="val">' + (p.weekly.steps == null ? "—" : fmt(p.weekly.steps)) + "</span>",
     panelHtml: weeklyStepsPanel(p)
   })));
 
+  renderBoard(box, "Avg sleep", byWeekly("avgSleep", true).map((p) => ({
+    person: p, hasData: p.weekly.avgSleep != null,
+    valHtml: ringHtml(p.weekly.avgSleep, 100, recoveryColor, (p.weekly.avgSleep == null ? "—" : p.weekly.avgSleep.toFixed(1))),
+    panelHtml: weeklySleepPanel(p)
+  })));
+
+  renderBoard(box, "Avg recovery (Est.)", byWeekly("avgRecovery", true).map((p) => ({
+    person: p, hasData: p.weekly.avgRecovery != null,
+    valHtml: ringHtml(p.weekly.avgRecovery, 100, recoveryColor, p.weekly.avgRecovery),
+    panelHtml: weeklyRecoveryPanel(p)
+  })));
+
   renderBoard(box, "Avg strain (Est.)", [...MEMBERS].sort((a, b) => (b.weekly.avgStrain || 0) - (a.weekly.avgStrain || 0)).map((p) => ({
-    person: p,
+    person: p, hasData: p.weekly.avgStrain != null,
     valHtml: ringHtml(p.weekly.avgStrain, 21, strainColor, (p.weekly.avgStrain == null ? "—" : String(Math.round(p.weekly.avgStrain)))),
     panelHtml: weeklyStrainPanel(p)
   })));
@@ -1027,26 +1432,26 @@ function renderMonthly() {
     return desc ? bv - av : av - bv;
   });
 
-  renderBoard(box, "Avg recovery (Est.)", byMonthly("avgRecovery", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.monthly.avgRecovery, 100, recoveryColor, p.monthly.avgRecovery),
-    panelHtml: monthlyRecoveryPanel(p)
-  })));
-
-  renderBoard(box, "Avg sleep", byMonthly("avgSleep", true).map((p) => ({
-    person: p,
-    valHtml: ringHtml(p.monthly.avgSleep, 100, recoveryColor, (p.monthly.avgSleep == null ? "—" : p.monthly.avgSleep.toFixed(1))),
-    panelHtml: monthlySleepPanel(p)
-  })));
-
   renderBoard(box, "Steps", byMonthly("steps", true, PEOPLE).map((p) => ({
-    person: p,
+    person: p, hasData: p.steps.some((s) => s != null),
     valHtml: '<span class="val">' + (p.steps.some((s) => s != null) ? fmt(p.monthly.steps) : "—") + "</span>",
     panelHtml: monthlyStepsPanel(p)
   })));
 
+  renderBoard(box, "Avg sleep", byMonthly("avgSleep", true).map((p) => ({
+    person: p, hasData: p.monthly.avgSleep != null,
+    valHtml: ringHtml(p.monthly.avgSleep, 100, recoveryColor, (p.monthly.avgSleep == null ? "—" : p.monthly.avgSleep.toFixed(1))),
+    panelHtml: monthlySleepPanel(p)
+  })));
+
+  renderBoard(box, "Avg recovery (Est.)", byMonthly("avgRecovery", true).map((p) => ({
+    person: p, hasData: p.monthly.avgRecovery != null,
+    valHtml: ringHtml(p.monthly.avgRecovery, 100, recoveryColor, p.monthly.avgRecovery),
+    panelHtml: monthlyRecoveryPanel(p)
+  })));
+
   renderBoard(box, "Avg strain (Est.)", [...MEMBERS].sort((a, b) => (b.monthly.avgStrain || 0) - (a.monthly.avgStrain || 0)).map((p) => ({
-    person: p,
+    person: p, hasData: p.monthly.avgStrain != null,
     valHtml: ringHtml(p.monthly.avgStrain, 21, strainColor, (p.monthly.avgStrain == null ? "—" : String(Math.round(p.monthly.avgStrain)))),
     panelHtml: monthlyStrainPanel(p)
   })));
@@ -1071,16 +1476,15 @@ function renderMonthly() {
     + '<div class="summary-row"><span class="summary-label">Overall</span><span class="summary-leader">' + overallLeaders.join(" & ") + " " + topPts + "/12</span></div>";
 }
 
-document.getElementById("day-yesterday").innerHTML = "Yesterday &middot; " + DAYS[PREV];
-document.getElementById("day-today").innerHTML = "Today &middot; " + DAYS[LAST];
-document.getElementById("info-daily-weekly").innerHTML = "<b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.";
+document.getElementById("info-daily-weekly").innerHTML = "<b>Periods:</b> Today (partial) or Yesterday (last full day). Week = this week (Mon&ndash;Sun). Month = last 30 days. All time = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them (Tree/Rankings only; selectors in Rankings). <b>Views:</b> Tree = family tree and big stat. Rankings = points, then the full boards. Charts = heart rate, Body Battery, Right Now, sleep schedule and trends.";
 if (META.live) {
-  document.getElementById("sub-line").textContent = DAYS[LAST] + ", " + META.endDate.slice(0, 4) + " · Updated " + META.updatedTimePT;
-  document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health steps. Refreshes every 30 minutes.";
+  document.getElementById("sub-line").textContent = DAYS[LAST] + ", " + META.endDate.slice(0, 4);
+  document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health (iPhone) steps. Refreshes every 30 minutes.";
 }
 const peopleStrip = document.createElement("div");
 peopleStrip.className = "people-strip";
-  document.querySelector(".toggle").before(peopleStrip);
+  // Points strip sits at the top of Rankings, above the boards.
+  document.getElementById("points-slot").appendChild(peopleStrip);
 function overallScores(view, dayIdx) {
   if (view === "versus") {
     const vs = versusScore();
@@ -1129,7 +1533,29 @@ function overallScores(view, dayIdx) {
   return MEMBERS.map((p) => ({ person: p, points: points[p.name] })).sort((a, b) => b.points - a.points);
 }
 function renderPeopleStrip(view, dayIdx) {
+  // Date + How-it-works live in the heading row; detach them before
+  // the wipe so re-renders move the same nodes (listeners intact)
+  // instead of destroying them.
+  const preservedMeta = ["sub-line", "info-btn"]
+    .map((id) => document.getElementById(id)).filter(Boolean);
+  preservedMeta.forEach((n) => n.remove());
   peopleStrip.innerHTML = "";
+  const pointsHeading = document.createElement("h2");
+  pointsHeading.className = "points-heading";
+  pointsHeading.textContent =
+    view === "weekly" ? "This week's points" :
+    view === "monthly" ? "Last 30 days' points" :
+    view === "season" ? "All-time points" :
+    view === "versus" ? "Head-to-head points" :
+    dayIdx === LAST ? "Today's points" : "Yesterday's points";
+  const pointsHeadRow = document.createElement("div");
+  pointsHeadRow.className = "points-head-row";
+  pointsHeadRow.appendChild(pointsHeading);
+  const pointsMeta = document.createElement("div");
+  pointsMeta.className = "points-meta";
+  preservedMeta.forEach((n) => { n.hidden = false; pointsMeta.appendChild(n); });
+  pointsHeadRow.appendChild(pointsMeta);
+  peopleStrip.appendChild(pointsHeadRow);
     const scored = overallScores(view, dayIdx);
    let lastPoints = null;
    let lastRank = 0;
@@ -1147,12 +1573,12 @@ function renderPeopleStrip(view, dayIdx) {
   race.className = "points-race";
   race.innerHTML = ranked.map((entry) => {
     const isLeader = vsLeader && entry.rank === 1;
-    return '<div class="race-row"><span class="race-rank">' + entry.rank + '</span>' + avatarHtml(entry.person.name) + '<span class="race-name' + (isLeader ? ' vs-win' : '') + '">' + entry.person.name + '</span><div class="race-track"><div class="race-fill" style="width:' + (maxPts ? entry.points / maxPts * 100 : 0) + '%;background:' + (CHART_COLORS[entry.person.name] || "#fff") + '"></div></div><span class="race-pts' + (isLeader ? ' vs-win' : '') + '">' + (isSeason ? entry.points + " pts" : isVersus ? entry.points + "/4" : entry.points + "/12") + '</span></div>';
+    return '<div class="race-row"><span class="race-rank">' + entry.rank + '</span>' + personButtonHtml(entry.person.name, isLeader ? 'vs-win' : '') + '<div class="race-track"><div class="race-fill" style="width:' + (maxPts ? entry.points / maxPts * 100 : 0) + '%;background:' + ACCENT + '"></div></div><span class="race-pts' + (isLeader ? ' vs-win' : '') + '">' + (isSeason ? entry.points + " pts" : isVersus ? entry.points + "/4" : entry.points + "/12") + '</span></div>';
   }).join("")
   // True guest (Ella) gets a row in the top strip too, so she has a
   // profile-pic slot like everyone else, but no rank, bar, or points.
   + (isVersus ? "" : PEOPLE.filter((p) => p.guest).map((p) =>
-    '<div class="race-row"><span class="race-rank">—</span>' + avatarHtml(p.name) + '<span class="race-name">' + p.name + '</span><div class="race-track"></div><span class="race-pts">guest</span></div>'
+    '<div class="race-row"><span class="race-rank">—</span>' + personButtonHtml(p.name) + '<div class="race-track"></div><span class="race-pts">not scored</span></div>'
   ).join(""));
   peopleStrip.appendChild(race);
 }
@@ -1234,7 +1660,7 @@ function renderAvatars() {
     const battPct = (battery === null || battery === undefined) ? 0 : Math.max(0, Math.min(100, battery));
     label.innerHTML = '<span class="name"><span class="dot" style="background:' + color + '"></span>' + p.name + '</span>'
       + (p.guest
-        ? '<span class="batt">steps guest</span>'
+        ? '<span class="batt">Apple Health (iPhone)</span>'
         : '<span class="batt">' + show(battery) + '%</span>'
           + '<span class="battbar"><span class="battfill" style="width:' + battPct + '%;background:' + color + '"></span></span>');
     labelRow.appendChild(label);
@@ -1296,8 +1722,7 @@ LANDSCAPE_SHORT.addEventListener("change", () => {
   const now = shortLandscape();
   if (now === lastShortLandscape) return;
   lastShortLandscape = now;
-  const activeTab = document.querySelector(".toggle button.active");
-  const view = activeTab ? activeTab.id.replace("tab-", "") : "daily";
+  const view = activePeriodKey;
   if (view === "daily") { renderHRChart(currentDay); renderBatteryChart(currentDay); renderSleepChart(currentDay); }
   else if (view === "weekly") renderTrendChart(currentTrend.weekly, "weekly");
   else renderTrendChart(currentTrend.monthly, "monthly");
@@ -1325,52 +1750,509 @@ function countUpVals() {
 }
 countUpVals();
 
-document.getElementById("day-yesterday").addEventListener("click", () => {
-  currentDay = PREV;
-  document.getElementById("day-yesterday").classList.add("active");
-  document.getElementById("day-today").classList.remove("active");
-  renderDaily(currentDay);
-  renderPeopleStrip("daily", currentDay);
-});
-document.getElementById("day-today").addEventListener("click", () => {
-  currentDay = LAST;
-  document.getElementById("day-today").classList.add("active");
-  document.getElementById("day-yesterday").classList.remove("active");
-  renderDaily(currentDay);
-  renderPeopleStrip("daily", currentDay);
-});
-const TABS = ["daily", "weekly", "monthly", "season", "versus"];
-function tabFromHash() {
-  const h = (location.hash || "").slice(1);
-  if (h === "avatars") { history.replaceState(null, "", "#daily"); return "daily"; }
-  return TABS.includes(h) ? h : "daily";
+// Page-level period dropdown (Today/Yesterday/Week/Month/All time/
+// Versus) plus the Tree/Rankings/Charts bottom tab bar. Internal period
+// keys stay daily/weekly/monthly/season/versus so every existing
+// renderer and the hero keep working unchanged.
+const PERIOD_UI_TO_KEY = { "today": "daily", "yesterday": "daily", "week": "weekly", "month": "monthly", "all-time": "season", "versus": "versus" };
+function periodUiKey() {
+  if (activePeriodKey === "daily") return currentDay === LAST ? "today" : "yesterday";
+  if (activePeriodKey === "weekly") return "week";
+  if (activePeriodKey === "monthly") return "month";
+  if (activePeriodKey === "season") return "all-time";
+  return "versus";
 }
-function setTab(view, push) {
-  TABS.forEach((v) => {
-    document.getElementById("tab-" + v).classList.toggle("active", v === view);
-    document.getElementById("tab-" + v).setAttribute("aria-selected", v === view ? "true" : "false");
-    document.getElementById(v + "-view").classList.toggle("hidden", v !== view);
+function writeHash(push) {
+  const h = "#" + activeView + "/" + periodUiKey();
+  if (location.hash === h) return;
+  if (push) history.pushState(null, "", h);
+  else history.replaceState(null, "", h);
+}
+const PERIOD_LABELS = { "today": "Today", "yesterday": "Yesterday", "week": "Week", "month": "Month", "all-time": "All time", "versus": "Versus" };
+function syncPeriodPicker() {
+  const ui = periodUiKey();
+  const label = document.getElementById("period-chip-label");
+  if (label) label.textContent = PERIOD_LABELS[ui] || "Today";
+  // Versus only applies to Tree/Rankings; Charts omits it (and its
+  // divider) from the period menu entirely.
+  const hideVersus = activeView === "charts";
+  document.querySelectorAll(".period-menu button").forEach((btn) => {
+    const on = btn.dataset.period === ui;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+    if (btn.dataset.period === "versus") btn.hidden = hideVersus;
   });
-  // Sub-line follows the active tab: where you are, not the data span.
+  const divider = document.querySelector(".period-menu-divider");
+  if (divider) divider.hidden = hideVersus;
+}
+function syncChartPanels() {
+  const showDaily = activePeriodKey === "daily" || activePeriodKey === "versus";
+  document.getElementById("charts-daily").classList.toggle("hidden", !showDaily);
+  document.getElementById("charts-weekly").classList.toggle("hidden", activePeriodKey !== "weekly");
+  document.getElementById("charts-monthly").classList.toggle("hidden", activePeriodKey !== "monthly");
+  document.getElementById("charts-season").classList.toggle("hidden", activePeriodKey !== "season");
+}
+function renderChartsForPeriod() {
+  // Re-render on entering Charts / changing period so SVG sizing and
+  // the selected day are always right after being hidden.
+  if (activePeriodKey === "weekly") renderTrendChart(currentTrend.weekly, "weekly");
+  else if (activePeriodKey === "monthly") renderTrendChart(currentTrend.monthly, "monthly");
+  else if (activePeriodKey === "season") renderSeason();
+  else { renderHRChart(currentDay); renderBatteryChart(currentDay); renderSleepChart(currentDay); }
+}
+function setPeriod(ui, push) {
+  if (!PERIOD_UI_TO_KEY[ui]) ui = "today";
+  // Versus has no Charts meaning; fall back to Today there.
+  if (activeView === "charts" && ui === "versus") ui = "today";
+  if (ui === "today") currentDay = LAST;
+  if (ui === "yesterday") currentDay = PREV;
+  activePeriodKey = PERIOD_UI_TO_KEY[ui];
+  ["daily", "weekly", "monthly", "season", "versus"].forEach((v) => {
+    document.getElementById(v + "-view").classList.toggle("hidden", v !== activePeriodKey);
+  });
+  syncPeriodPicker();
+  syncChartPanels();
   if (META.live) {
     let label;
-    if (view === "season" && SEASON) label = "Since " + seasonWeekLabel(SEASON.seasonStart) + ", " + META.endDate.slice(0, 4);
-    else if (view === "weekly") label = currentWeekLabel();
-    else if (view === "monthly") label = "Last 30 days";
-    else if (view === "versus") label = "Head-to-head";
-    else label = DAYS[LAST] + ", " + META.endDate.slice(0, 4);
-    document.getElementById("sub-line").textContent = label + " · Updated " + META.updatedTimePT;
+    if (activePeriodKey === "season" && SEASON) label = "Since " + seasonWeekLabel(SEASON.seasonStart) + ", " + META.endDate.slice(0, 4);
+    else if (activePeriodKey === "weekly") label = currentWeekLabel();
+    else if (activePeriodKey === "monthly") label = "Last 30 days";
+    else if (activePeriodKey === "versus") label = "Head-to-head";
+    else label = DAYS[currentDay] + ", " + META.endDate.slice(0, 4);
+    document.getElementById("sub-line").textContent = label;
   }
-  renderPeopleStrip(view, currentDay);
-  if (push) history.pushState(null, "", "#" + view);
+  if (activePeriodKey === "daily") renderDaily(currentDay);
+  renderPeopleStrip(activePeriodKey, currentDay);
+  if (activeView === "charts") renderChartsForPeriod();
+  writeHash(push);
 }
-document.getElementById("tab-daily").addEventListener("click", () => setTab("daily", true));
-document.getElementById("tab-weekly").addEventListener("click", () => setTab("weekly", true));
-document.getElementById("tab-monthly").addEventListener("click", () => setTab("monthly", true));
-document.getElementById("tab-season").addEventListener("click", () => setTab("season", true));
-document.getElementById("tab-versus").addEventListener("click", () => setTab("versus", true));
-window.addEventListener("hashchange", () => setTab(tabFromHash(), false));
-setTab(tabFromHash(), false);
+function setView(view, push) {
+  if (!["tree", "rankings", "charts"].includes(view)) view = "tree";
+  activeView = view;
+  ["tree", "rankings", "charts"].forEach((v) => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+  });
+  document.querySelectorAll(".view-switcher button").forEach((btn) => {
+    const on = btn.dataset.view === view;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  // Entering Charts from Versus falls back to Today (and stays Today
+  // when switching back — Versus is not remembered).
+  if (view === "charts" && activePeriodKey === "versus") setPeriod("today", push);
+  syncPeriodPicker();
+  if (view === "charts") requestAnimationFrame(renderChartsForPeriod);
+  writeHash(push);
+}
+function stateFromHash() {
+  // New: #tree/today, #rankings/week, #charts/all-time, ...
+  // Old view names (#overview/* -> Tree, #details/* -> Rankings) and
+  // old period-only hashes (#daily #weekly #monthly #season #versus)
+  // still work, landing on Tree with that period.
+  const parts = (location.hash || "").slice(1).split("/").filter(Boolean);
+  let view = "tree", ui = "today";
+  const oldMap = { daily: "today", weekly: "week", monthly: "month", season: "all-time", versus: "versus", avatars: "today" };
+  const oldViews = { overview: "tree", details: "rankings" };
+  parts.forEach((part) => {
+    if (["tree", "rankings", "charts"].includes(part)) view = part;
+    else if (oldViews[part]) view = oldViews[part];
+    else if (PERIOD_UI_TO_KEY[part]) ui = part;
+    else if (oldMap[part]) ui = oldMap[part];
+  });
+  // #charts/versus falls back to #charts/today.
+  if (view === "charts" && ui === "versus") ui = "today";
+  return { view, ui };
+}
+(function periodPicker() {
+  const chip = document.getElementById("period-chip");
+  const menu = document.getElementById("period-menu");
+  if (!chip || !menu) return;
+  const items = Array.from(menu.querySelectorAll("button"));
+  // Versus is hidden in Charts, so keyboard navigation only cycles
+  // through the items currently shown.
+  const visibleItems = () => items.filter((btn) => !btn.hidden);
+  function closeMenu(refocus) {
+    menu.hidden = true;
+    chip.setAttribute("aria-expanded", "false");
+    if (refocus) chip.focus();
+  }
+  function openMenu(focusItem) {
+    menu.hidden = false;
+    chip.setAttribute("aria-expanded", "true");
+    if (focusItem) {
+      const visible = visibleItems();
+      const target = visible.find((btn) => btn.classList.contains("active")) || visible[0];
+      if (target) target.focus();
+    }
+  }
+  chip.addEventListener("click", () => {
+    if (menu.hidden) openMenu(false); else closeMenu(false);
+  });
+  chip.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      openMenu(true);
+    }
+  });
+  items.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setPeriod(btn.dataset.period, true);
+      closeMenu(true);
+    });
+  });
+  menu.addEventListener("keydown", (e) => {
+    const visible = visibleItems();
+    const i = visible.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); visible[(i + 1) % visible.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); visible[(i - 1 + visible.length) % visible.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); visible[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); visible[visible.length - 1].focus(); }
+    else if (e.key === "Tab") { closeMenu(false); }
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !e.target.closest(".period-picker")) closeMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) closeMenu(true);
+  });
+})();
+document.querySelectorAll(".view-switcher button").forEach((btn) => {
+  btn.addEventListener("click", () => setView(btn.dataset.view, true));
+});
+window.addEventListener("hashchange", () => {
+  const st = stateFromHash();
+  setView(st.view, false);
+  setPeriod(st.ui, false);
+});
+(function initFromHash() {
+  const st = stateFromHash();
+  setView(st.view, false);
+  setPeriod(st.ui, false);
+})();
+
+// Manual sun/moon theme toggle. First visit follows the system setting
+// (head script); a manual choice is saved and wins on return visits.
+// Switching re-renders the boards/charts/strip in place with the new
+// theme's colours — no reload, so no flash and tab/day/metric state
+// is kept. (Expanded board rows collapse on re-render.)
+function syncThemeToggle() {
+  const t = document.documentElement.getAttribute("data-theme");
+  const btn = document.getElementById("theme-toggle-btn");
+  if (btn) {
+    const label = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+}
+function applyTheme(theme, save) {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (save) { try { localStorage.setItem("descendants-theme", theme); } catch (e) {} }
+  const meta = document.getElementById("theme-color");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#111214" : "#fbfbfa");
+  setThemeColors();
+  syncThemeToggle();
+  renderDaily(currentDay);
+  renderWeekly();
+  renderMonthly();
+  renderSeason();
+  renderVersus();
+  // Right Now labels: recolour in place instead of re-rendering the
+  // sprites (which would reload/flicker them).
+  document.querySelectorAll("#label-row .label").forEach((label, i) => {
+    const color = CHART_COLORS[PEOPLE[i].name] || "#888";
+    const dot = label.querySelector(".dot");
+    if (dot) dot.style.background = color;
+    const fill = label.querySelector(".battfill");
+    if (fill) fill.style.background = color;
+  });
+  document.querySelectorAll(".sprite-fallback span").forEach((span) => {
+    const col = span.closest(".col");
+    const idx = col ? Array.prototype.indexOf.call(col.parentNode.children, col) : -1;
+    if (idx >= 0 && PEOPLE[idx]) span.style.color = CHART_COLORS[PEOPLE[idx].name] || "#888";
+  });
+  renderPeopleStrip(activePeriodKey, currentDay);
+  if (activeView === "charts") renderChartsForPeriod();
+  if (openPersonName) refreshPersonDetail();
+}
+document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+  const t = document.documentElement.getAttribute("data-theme");
+  applyTheme(t === "dark" ? "light" : "dark", true);
+});
+syncThemeToggle();
+// No saved choice yet: keep following the system if it changes live.
+const SYSTEM_DARK = window.matchMedia("(prefers-color-scheme: dark)");
+if (SYSTEM_DARK.addEventListener) {
+  SYSTEM_DARK.addEventListener("change", (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem("descendants-theme"); } catch (err) {}
+    if (saved !== "dark" && saved !== "light") applyTheme(e.matches ? "dark" : "light", false);
+  });
+}
+// ---------- person detail screen ----------
+// Tapping a photo (tree, points strip, Versus) opens a full-screen
+// sheet of that person's stats. Everything is read from BOARD_DATA /
+// SEASON_DATA and the aggregates the tabs already computed; the only
+// recomputation is the per-board points split, which mirrors
+// overallScores()' distinct-rank 3/2/1 among MEMBERS so the parts
+// always sum to the strip total.
+var openPersonName = null;
+var personReturnFocus = null;
+var personPrevOverflow = "";
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][Math.min(n % 10, 4)] || "th");
+const recordedVals = (arr, idxs) => (idxs || arr.map((_, i) => i)).map((i) => arr[i]).filter((v) => v !== null && v !== undefined);
+const meanOf = (vals) => vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+const fmt1 = (v) => (v === null || v === undefined ? null : (Math.round(v * 10) / 10).toFixed(1));
+const cleanBest = (s) => (s && s !== "—" ? String(s).replace(/(\d+)\.0(?=\))/g, "$1") : null);
+
+function personPointsToday(p) {
+  const metrics = [
+    { label: "Steps", get: (q) => q.steps[LAST], fmt: (v) => fmt(v) },
+    { label: "Sleep", get: (q) => q.sleep[LAST], fmt: (v) => String(Math.round(v)) },
+    { label: "Recovery", get: (q) => q.recovery[LAST], fmt: (v) => String(Math.round(v)) },
+    { label: "Strain", get: (q) => q.strainToday, fmt: (v) => "~" + v },
+  ];
+  let total = 0;
+  const rows = metrics.map((m) => {
+    const v = m.get(p);
+    const ranked = MEMBERS.map((q) => ({ name: q.name, v: m.get(q) }))
+      .filter((e) => e.v !== null && e.v !== undefined)
+      .sort((a, b) => b.v - a.v);
+    let pts = 0, rank = null;
+    if (v !== null && v !== undefined) {
+      rank = 1 + ranked.filter((e) => e.v > v).length;
+      let lastV = null, lastPts = 0, distinct = 0;
+      ranked.forEach((e) => {
+        if (lastV === null || e.v !== lastV) {
+          distinct += 1;
+          lastPts = distinct === 1 ? 3 : distinct === 2 ? 2 : 1;
+          lastV = e.v;
+        }
+        if (e.name === p.name) pts = lastPts;
+      });
+    }
+    total += pts;
+    return { label: m.label, value: v === null || v === undefined ? null : m.fmt(v), rank: rank, pts: pts };
+  });
+  return { rows: rows, total: total };
+}
+
+function personSparkline(p) {
+  const vals = recordedVals(p.steps);
+  if (vals.length < 2) return "";
+  const W = 640, H = 170, PL = 8, PR = 8, PT = 14, PB = 10;
+  const max = Math.max.apply(null, vals);
+  const avg = meanOf(vals);
+  const n = p.steps.length;
+  const x = (i) => PL + (i / (n - 1)) * (W - PL - PR);
+  const y = (v) => PT + (1 - v / max) * (H - PT - PB);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Steps per day, last ' + n + ' days">';
+  svg += '<line x1="' + PL + '" y1="' + y(avg) + '" x2="' + (W - PR) + '" y2="' + y(avg)
+    + '" stroke="' + CHART_TEXT + '" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>';
+  let seg = [];
+  const flush = () => {
+    if (seg.length > 1) svg += '<polyline points="' + seg.join(" ") + '" fill="none" stroke="' + ACCENT
+      + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    seg = [];
+  };
+  let lastPt = null;
+  p.steps.forEach((v, i) => {
+    if (v === null || v === undefined) { flush(); return; }
+    seg.push(x(i).toFixed(1) + "," + y(v).toFixed(1));
+    lastPt = [x(i), y(v)];
+  });
+  flush();
+  if (lastPt) svg += '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="4" fill="' + ACCENT
+    + '" stroke="' + CHART_BG + '" stroke-width="1.5"/>';
+  svg += '</svg>';
+  return '<div class="person-spark">' + svg
+    + '<div class="person-spark-meta"><span>' + DAYS[0] + '</span>'
+    + '<span>avg ' + fmt(Math.round(avg)) + '/day &middot; best ' + fmt(max) + '</span>'
+    + '<span>' + DAYS[LAST] + '</span></div></div>';
+}
+
+function renderPersonDetail(p) {
+  const row = (label, value) => (value === null || value === undefined || value === "")
+    ? "" : '<div class="person-row"><span class="pr-label">' + label + '</span><span class="pr-value">' + value + '</span></div>';
+  const section = (title, rowsHtml) => rowsHtml
+    ? '<section class="person-section"><h3>' + title + '</h3>' + rowsHtml + '</section>' : "";
+  const sub = (s) => ' <span class="pr-sub">' + s + '</span>';
+
+  // Header context: today's points rank for members; guest line for Ella.
+  let context;
+  if (p.guest) {
+    context = "Apple Health (iPhone)";
+  } else {
+    const scored = overallScores("daily", LAST);
+    const mine = scored.find((e) => e.person.name === p.name);
+    const rank = mine ? 1 + scored.filter((e) => e.points > mine.points).length : null;
+    const source = (p.name === "Jadon" || p.name === "Jacob") ? "Whoop" : "Garmin";
+    context = (rank ? ordinal(rank) + " today &middot; " + mine.points + "/12 points &middot; " : "") + source;
+  }
+
+  // Today
+  const bat = (p.battery && p.battery[LAST]) || [null, null, null];
+  const stages = p.stages ? p.stages[LAST] : null;
+  const ss = p.sleepStart ? p.sleepStart[LAST] : null;
+  const se = p.sleepEnd ? p.sleepEnd[LAST] : null;
+  let sleepSpan = null;
+  if (ss !== null && ss !== undefined && se !== null && se !== undefined) {
+    let dur = se - ss; if (dur <= 0) dur += 1440;
+    sleepSpan = fmtClock(ss) + " – " + fmtClock(se) + sub("(" + Math.floor(dur / 60) + "h " + String(dur % 60).padStart(2, "0") + "m)");
+  }
+  const todayRows =
+      row("Steps", p.steps[LAST] == null ? null : fmt(p.steps[LAST]))
+    + row("Distance", p.dist[LAST] == null ? null : p.dist[LAST].toFixed(2) + " mi")
+    + row("Sleep score", p.sleep[LAST] == null ? null : String(Math.round(p.sleep[LAST])))
+    + row("Sleep", sleepSpan)
+    + row("Sleep stages", stages ? "Deep " + stages[0] + "% &middot; Light " + stages[1] + "% &middot; REM " + stages[2] + "%" : null)
+    + row("Recovery", p.recovery[LAST] == null ? null : String(Math.round(p.recovery[LAST])))
+    + row("Strain", p.strainToday == null ? null : "~" + p.strainToday)
+    + row("HR load", !p.hrload || p.hrload[LAST] == null ? null : p.hrload[LAST].toFixed(2))
+    + row("HRV", p.hrv[LAST] == null ? null
+        : showHrv(p.hrv[LAST]) + (p.hrvBaseline30 == null ? "" : sub("vs own avg " + Math.round(p.hrvBaseline30))))
+    + row("Resting heart rate", p.rhr[LAST] == null ? null : Math.round(p.rhr[LAST]) + " bpm")
+    + row("Max heart rate", !p.maxhr || p.maxhr[LAST] == null ? null : Math.round(p.maxhr[LAST]) + " bpm")
+    + row("Body Battery", bat[0] == null ? null
+        : Math.round(bat[0]) + "%" + sub("now"
+          + (bat[1] == null ? "" : " &middot; +" + Math.round(bat[1]) + " charged")
+          + (bat[2] == null ? "" : " &middot; −" + Math.round(bat[2]) + " drained")))
+    + row("Stress", !p.stress || p.stress[LAST] == null ? null : String(Math.round(p.stress[LAST])));
+
+  // Points breakdown today (members only)
+  let pointsSection = "";
+  if (!p.guest) {
+    const pp = personPointsToday(p);
+    const rows = pp.rows.map((r) => row(r.label,
+      r.value === null ? "—" : r.value + sub("&middot; " + ordinal(r.rank) + " &middot; " + r.pts + "/3 pts"))).join("")
+      + row("Total", pp.total + "/12 points");
+    pointsSection = section("Points today", rows);
+  }
+
+  // This week (calendar week aggregates, same as the Weekly tab)
+  const w = p.weekly || {};
+  const wStepDays = recordedVals(p.steps, WEEK_IDXS).length;
+  const wDistDays = recordedVals(p.dist, WEEK_IDXS).length;
+  const wHrv = meanOf(recordedVals(p.hrv, WEEK_IDXS));
+  const wRhr = recordedVals(p.rhr, WEEK_IDXS);
+  const wBest = (arr) => {
+    let best = null;
+    WEEK_IDXS.forEach((i) => { if (arr[i] != null && (best === null || arr[i] > arr[best])) best = i; });
+    return best === null ? null : DAYS[best] + " (" + Math.round(arr[best]) + ")";
+  };
+  const weekRows =
+      row("Total steps", w.steps == null ? null : fmt(w.steps)
+        + (wStepDays ? sub("&middot; avg " + fmt(Math.round(w.steps / wStepDays)) + "/day") : ""))
+    + row("Total distance", !wDistDays || !w.dist ? null : w.dist.toFixed(2) + " mi"
+        + sub("&middot; avg " + (w.dist / wDistDays).toFixed(2) + "/day"))
+    + row("Average sleep", fmt1(w.avgSleep))
+    + row("Average recovery", w.avgRecovery == null ? null : String(Math.round(w.avgRecovery)))
+    + row("Average strain", fmt1(w.avgStrain))
+    + row("Total strain", w.totalStrain == null || (!p.guest && !w.totalStrain) ? null : String(Math.round(w.totalStrain)))
+    + row("Average HRV", wHrv === null ? null : String(Math.round(wHrv)))
+    + row("Lowest resting heart rate", wRhr.length ? Math.round(Math.min.apply(null, wRhr)) + " bpm" : null)
+    + row("Best sleep", p.guest ? null : wBest(p.sleep))
+    + row("Best recovery", p.guest ? null : wBest(p.recovery));
+
+  // Last 30 days
+  const mo = p.monthly || {};
+  const mStepDays = recordedVals(p.steps).length;
+  const mDistDays = recordedVals(p.dist).length;
+  const monthRows =
+      row("Total steps", mo.steps == null || !mStepDays ? null : fmt(mo.steps)
+        + sub("&middot; avg " + fmt(Math.round(mo.steps / mStepDays)) + "/day"))
+    + row("Total distance", !mDistDays || !mo.dist ? null : mo.dist.toFixed(2) + " mi"
+        + sub("&middot; avg " + (mo.dist / mDistDays).toFixed(2) + "/day"))
+    + row("Average sleep", fmt1(mo.avgSleep))
+    + row("Average recovery", mo.avgRecovery == null ? null : String(Math.round(mo.avgRecovery)))
+    + row("Average strain", fmt1(mo.avgStrain))
+    + row("Total strain", mo.totalStrain == null || !mo.totalStrain ? null : String(Math.round(mo.totalStrain)))
+    + row("Average HRV", mo.avgHrv == null ? null : String(Math.round(mo.avgHrv)))
+    + row("Lowest resting heart rate", mo.lowRhr == null || mo.lowRhr >= 999 ? null : Math.round(mo.lowRhr) + " bpm")
+    + row("Best sleep", cleanBest(mo.bestSleep))
+    + row("Best recovery", cleanBest(mo.bestRec));
+
+  // Lifetime (season weeks won; members only)
+  let lifetimeSection = "";
+  if (!p.guest && SEASON && SEASON.weeks && SEASON.weeks.length) {
+    const cats = [["steps", "Steps"], ["sleep", "Sleep"], ["recovery", "Recovery"],
+                  ["strain", "Strain"], ["overall", "Overall"]];
+    const wins = {}; cats.forEach(([k]) => { wins[k] = 0; });
+    let played = 0, lifetimePts = 0;
+    SEASON.weeks.forEach((wk) => {
+      if ((wk.played || Object.keys(wk.values || {})).includes(p.name)) played += 1;
+      cats.forEach(([k]) => { if ((wk.winners[k] || []).includes(p.name)) wins[k] += 1; });
+      lifetimePts += (wk.points || {})[p.name] || 0;
+    });
+    const rows = cats.map(([k, label]) => row(label + " weeks won", String(wins[k]))).join("")
+      + row("Weeks played", String(played))
+      + row("Lifetime points", String(lifetimePts));
+    lifetimeSection = section("Lifetime", rows);
+  }
+
+  const spark = personSparkline(p);
+  return '<div class="person-head">'
+    + (AVATARS[p.name] ? '<img class="person-photo" src="' + AVATARS[p.name] + '" alt="">' : '')
+    + '<div><h2 id="person-name">' + p.name + '</h2>'
+    + '<p class="person-context">' + context + '</p></div></div>'
+    + section("Today", todayRows)
+    + pointsSection
+    + section("This week", weekRows)
+    + section("Last 30 days", monthRows)
+    + (spark ? '<section class="person-section"><h3>Steps, last ' + DAYS.length + ' days</h3>' + spark + '</section>' : '')
+    + lifetimeSection;
+}
+
+function refreshPersonDetail() {
+  const p = PEOPLE.find((q) => q.name === openPersonName);
+  if (p) document.getElementById("person-content").innerHTML = renderPersonDetail(p);
+}
+function openPerson(name, trigger) {
+  const p = PEOPLE.find((q) => q.name === name);
+  if (!p) return;
+  openPersonName = name;
+  personReturnFocus = trigger || document.activeElement;
+  refreshPersonDetail();
+  const bd = document.getElementById("person-backdrop");
+  bd.classList.remove("hidden");
+  document.getElementById("person-sheet").scrollTop = 0;
+  personPrevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  // Focus the sheet, not the close button: opening via Enter on a
+  // photo must not let the same keypress land on Close.
+  document.getElementById("person-sheet").focus();
+}
+function closePerson() {
+  const bd = document.getElementById("person-backdrop");
+  if (bd.classList.contains("hidden")) return;
+  bd.classList.add("hidden");
+  openPersonName = null;
+  document.body.style.overflow = personPrevOverflow;
+  if (personReturnFocus && personReturnFocus.focus) personReturnFocus.focus();
+  personReturnFocus = null;
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest ? e.target.closest("[data-person]") : null;
+  if (btn) openPerson(btn.dataset.person, btn);
+});
+document.getElementById("person-close").addEventListener("click", closePerson);
+document.getElementById("person-backdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closePerson();
+});
+document.addEventListener("keydown", (e) => {
+  const bd = document.getElementById("person-backdrop");
+  if (bd.classList.contains("hidden")) return;
+  if (e.key === "Escape") { closePerson(); return; }
+  if (e.key === "Tab") {
+    // Keep focus inside the sheet while it is open.
+    const focusables = bd.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    if (!focusables.length) return;
+    const first = focusables[0], lastEl = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+  }
+});
+
 const infoBackdrop = document.getElementById("info-backdrop");
 const infoBtn = document.getElementById("info-btn");
 function openInfo() {
@@ -1419,7 +2301,7 @@ function a2hsMaybeShow() {
   if (a2hsShown || a2hsIsDismissed()) return;
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) return;
   if (a2hsIsIOS) {
-    const shareSvg = '<svg class="a2hs-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5aa2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/></svg>';
+    const shareSvg = '<svg class="a2hs-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=ACCENT stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/></svg>';
     a2hsShow('<span class="a2hs-text">Add to Home Screen: tap ' + shareSvg + ' Share, then Add to Home Screen.</span>');
   } else if (a2hsIsAndroid && a2hsDeferredPrompt) {
     const card = a2hsShow('<span class="a2hs-text">Add this leaderboard to your home screen.</span><button class="a2hs-install">Install</button>');
@@ -1439,6 +2321,661 @@ window.addEventListener("beforeinstallprompt", (e) => {
 function a2hsStart() { setTimeout(() => { a2hsReady = true; a2hsMaybeShow(); }, 4000); }
 if (document.readyState === "complete") a2hsStart();
 else window.addEventListener("load", a2hsStart);
+</script>
+<script>
+/* Hero stats: read-only glance at window.BOARD_DATA (loaded from the
+   original board). Runs after the main board script, so p.weekly is the
+   calendar-week aggregate the Weekly tab uses. Any shape change just
+   hides the strip — the boards below are unaffected. */
+(function () {
+  try {
+    var B = window.BOARD_DATA;
+    if (!B || !Array.isArray(B.people) || !B.people.length) return;
+    var last = (B.days ? B.days.length : 0) - 1;
+    if (last < 0) return;
+    // Header headline + Updated line are period/view-aware; they are
+    // rendered by renderHeadline() below (called from renderHero and
+    // on view switches) so they always match the selected period
+    // and view. If data fails, the fallback "Leaderboard" headline
+    // in the markup stays.
+    var fmtN = function (n) { return Math.round(n).toLocaleString("en-US"); };
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var countToken = 0;
+    function countUp(el, target, fmt) {
+      if (!el || target == null) return;
+      fmt = fmt || fmtN;
+      var token = ++countToken;
+      if (reduced || !window.requestAnimationFrame) { el.textContent = fmt(target); return; }
+      var t0 = performance.now(), dur = 1000;
+      var step = function (t) {
+        if (token !== countToken) return; // superseded by a metric switch
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * e);
+        if (p < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    }
+    // Period-aware hero: tree numbers, leader highlight and the big
+    // stat all follow BOTH the metric toggle (Steps/Sleep/Recovery/
+    // Strain) and the period tab (Daily/Weekly/Monthly/Lifetime/
+    // Versus), reading the active tab/day/Versus state from the DOM
+    // so this script never owns a second copy of that state.
+    //
+    // Daily    today (or yesterday when that day is selected); strain
+    //          is the board's in-progress strainToday/strainYesterday.
+    // Weekly   calendar-week aggregates in p.weekly (recomputed by
+    //          the main script for the Weekly tab).
+    // Monthly  last-30-days aggregates in p.monthly.
+    // Lifetime weeks won in the selected category from SEASON_DATA;
+    //          Ella has none and shows a dash.
+    // Versus   the same last-7/30-day aggregates versusScore()
+    //          compares, for the two selected people only; the other
+    //          four are dimmed and show a dash.
+    //
+    // Steps totals include Ella; sleep/recovery/strain averages are
+    // the mean of the five members (Ella has no such data). Missing
+    // values are skipped, never treated as zero.
+    var strip = document.getElementById("hero-stats");
+    var hsLabel = document.getElementById("hs-label");
+    var hsValue = document.getElementById("hs-steps");
+    var currentMetric = "steps";
+    var AGG_FIELD = {
+      steps: "steps", sleep: "avgSleep",
+      recovery: "avgRecovery", strain: "avgStrain"
+    };
+    var METRIC_NOUN = {
+      steps: "steps", sleep: "sleep",
+      recovery: "recovery", strain: "strain"
+    };
+
+    function activePeriod() {
+      var btn = document.querySelector(".period-menu button.active");
+      var ui = btn ? btn.dataset.period : "today";
+      return { today: "daily", yesterday: "daily", week: "weekly", month: "monthly", "all-time": "season", versus: "versus" }[ui] || "daily";
+    }
+    function yesterdaySelected() {
+      var btn = document.querySelector(".period-menu button.active");
+      return !!(btn && btn.dataset.period === "yesterday");
+    }
+    function meanOf(values) {
+      var sum = 0, n = 0;
+      values.forEach(function (v) {
+        if (v == null) return;
+        sum += v; n += 1;
+      });
+      return n ? sum / n : null;
+    }
+    function totalOf(values) {
+      var sum = 0, n = 0;
+      values.forEach(function (v) {
+        if (v == null) return;
+        sum += v; n += 1;
+      });
+      return n ? sum : null;
+    }
+    function fmtWhole(v) { return String(Math.round(v)); }
+    function fmtOne(v) { return v.toFixed(1); }
+    function fmtBig(metric, v) {
+      if (metric === "steps") return fmtN(v);
+      if (metric === "strain") return fmtOne(v);
+      return fmtWhole(v);
+    }
+    function fmtTree(metric, period, v) {
+      if (period === "season") return fmtWhole(v) + (Math.round(v) === 1 ? " win" : " wins");
+      if (metric === "steps") return fmtN(v);
+      if (metric === "strain") {
+        return period === "daily" ? "~" + v : fmtOne(v);
+      }
+      return fmtWhole(v);
+    }
+
+    // Lifetime tallies from the same SEASON_DATA the Lifetime tab and
+    // person detail use: category weeks won per member, plus total
+    // lifetime points per member for the big stat.
+    var seasonWeeks = (window.SEASON_DATA && window.SEASON_DATA.weeks) || [];
+    var lifetimeWins = {};
+    var lifetimePoints = {};
+    B.people.forEach(function (p) {
+      lifetimeWins[p.name] = { steps: 0, sleep: 0, recovery: 0, strain: 0 };
+      lifetimePoints[p.name] = 0;
+    });
+    seasonWeeks.forEach(function (wk) {
+      Object.keys(lifetimeWins).forEach(function (name) {
+        ["steps", "sleep", "recovery", "strain"].forEach(function (cat) {
+          if (wk.winners && (wk.winners[cat] || []).indexOf(name) >= 0) {
+            lifetimeWins[name][cat] += 1;
+          }
+        });
+        lifetimePoints[name] += (wk.points || {})[name] || 0;
+      });
+    });
+
+    function versusState() {
+      if (typeof versusScore !== "function") return null;
+      try { return versusScore(); } catch (e) { return null; }
+    }
+    function versusDays() {
+      var btn = document.querySelector("#vs-window button.active");
+      var days = btn ? parseInt(btn.dataset.days, 10) : 30;
+      return days === 7 ? 7 : 30;
+    }
+
+    function personValue(p, metric, period, vs) {
+      if (period === "daily") {
+        var idx = yesterdaySelected() ? last - 1 : last;
+        if (idx < 0) return null;
+        if (metric === "strain") {
+          return idx === last ? p.strainToday : p.strainYesterday;
+        }
+        return p[metric] ? p[metric][idx] : null;
+      }
+      if (period === "weekly" || period === "monthly") {
+        var agg = period === "weekly" ? p.weekly : p.monthly;
+        return agg ? agg[AGG_FIELD[metric]] : null;
+      }
+      if (period === "season") {
+        if (p.guest || !seasonWeeks.length) return null;
+        return lifetimeWins[p.name] ? lifetimeWins[p.name][metric] : null;
+      }
+      if (period === "versus") {
+        if (!vs) return null;
+        var result = null;
+        vs.results.forEach(function (r) { if (r.m.key === metric) result = r; });
+        if (!result) return null;
+        if (p.name === vs.p1.name) return result.av;
+        if (p.name === vs.p2.name) return result.bv;
+        return null;
+      }
+      return null;
+    }
+
+    function bigStat(metric, period, vs) {
+      var noun = METRIC_NOUN[metric];
+      if (period === "season") {
+        // The leader's lifetime-points tally: a family total would
+        // be an arbitrary sum, the leader's number is the one the
+        // Lifetime points strip is ranked by.
+        if (!seasonWeeks.length) return { label: "Most lifetime points", value: null };
+        var bestPts = null;
+        B.people.forEach(function (p) {
+          if (p.guest) return;
+          var pts = lifetimePoints[p.name] || 0;
+          if (bestPts === null || pts > bestPts) bestPts = pts;
+        });
+        var leaders = B.people.filter(function (p) {
+          return !p.guest && (lifetimePoints[p.name] || 0) === bestPts;
+        }).map(function (p) { return p.name; });
+        return {
+          label: "Most lifetime points" + (leaders.length ? " \u00b7 " + leaders.join(" and ") : ""),
+          value: bestPts
+        };
+      }
+      if (period === "versus") {
+        var days = versusDays();
+        if (!vs) return { label: "Head-to-head " + noun + ", last " + days + " days", value: null };
+        var a = personValue(vs.p1, metric, period, vs);
+        var b = personValue(vs.p2, metric, period, vs);
+        if (a == null && b == null) {
+          return { label: "Head-to-head " + noun + ", last " + days + " days", value: null };
+        }
+        if (a != null && b != null && a === b) {
+          return { label: "Tied on " + noun + ", last " + days + " days", value: a };
+        }
+        var leader = (b == null || (a != null && a > b)) ? vs.p1 : vs.p2;
+        return {
+          label: leader.name + " leads " + noun + ", last " + days + " days",
+          value: leader === vs.p1 ? a : b
+        };
+      }
+      var when;
+      if (period === "daily") {
+        when = yesterdaySelected() ? "yesterday" : "today";
+      } else if (period === "weekly") {
+        when = "this week";
+      } else {
+        when = "last 30 days";
+      }
+      var values = B.people.map(function (p) { return personValue(p, metric, period, vs); });
+      if (metric === "steps") {
+        return {
+          label: period === "monthly" ? "Family steps, last 30 days"
+            : "Family steps " + when,
+          value: totalOf(values)
+        };
+      }
+      var memberValues = B.people.filter(function (p) { return !p.guest; })
+        .map(function (p) { return personValue(p, metric, period, vs); });
+      var label;
+      if (period === "daily" && metric === "sleep" && !yesterdaySelected()) {
+        label = "Average sleep last night";
+      } else if (period === "monthly") {
+        label = "Average " + noun + ", last 30 days";
+      } else {
+        label = "Average " + noun + " " + when;
+      }
+      return { label: label, value: meanOf(memberValues) };
+    }
+
+    // Headline always matches the selected period and view.
+    // Tree/Rankings: a dry summary sentence generated from that
+    // period's overall points via the board's own overallScores()
+    // (members only, Ella excluded), so it cannot disagree with the
+    // points strip. Versus: head-to-head sentence from versusScore()
+    // categories + window. Charts: a short period title. The
+    // Updated line carries the period label too.
+    var PERIOD_UI_LABEL = {
+      today: "Today", yesterday: "Yesterday", week: "Week",
+      month: "Month", "all-time": "All time", versus: "Versus"
+    };
+    // Headline sentence variety: template pools per case, picked
+    // deterministically (FNV-1a hash of data date + period + names)
+    // so the same day/period/standings always render the same
+    // sentence on reload, while different days and periods rotate
+    // through the pool. No Math.random. A couple of slang variants
+    // ("67", "swag", "bruh", "cooked", ...) sit in each pool so
+    // they land occasionally, not every time.
+    function headlineSeed(parts) {
+      var s = parts.join("|"), h = 0x811c9dc5;
+      for (var i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return h;
+    }
+    function pickVariant(pool, seedParts) {
+      return pool[headlineSeed(seedParts) % pool.length];
+    }
+    function fillTemplate(tpl, ctx) {
+      return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+        return ctx[k] != null ? String(ctx[k]) : m;
+      });
+    }
+    function headlineDate() {
+      return (B.meta && B.meta.endDate)
+        || (B.days && B.days[last]) || "undated";
+    }
+    var CHARTS_TITLES = {
+      today: [
+        "Today, in charts.",
+        "Today, charted.",
+        "The day in charts.",
+        "Today, but make it graphs."
+      ],
+      yesterday: [
+        "Yesterday, in charts.",
+        "Yesterday, charted.",
+        "The day that was, in charts.",
+        "Yesterday, but make it graphs."
+      ],
+      week: [
+        "The week in charts.",
+        "The week, charted.",
+        "This week in charts.",
+        "The week, but graphs."
+      ],
+      month: [
+        "The month in charts.",
+        "The month, charted.",
+        "Thirty days, charted.",
+        "This month in charts."
+      ],
+      "all-time": [
+        "All time, in charts.",
+        "All time, charted.",
+        "The whole saga, charted.",
+        "Every week, charted."
+      ]
+    };
+    // Leader clause pools per period; the period is named in the
+    // clause (today's original wording is kept as one variant).
+    var LEADER_POOLS = {
+      today: [
+        "{L} leads with {P}.",
+        "{L} leads today with {P}.",
+        "{L} is on top today with {P}.",
+        "{L} is running today with {P}.",
+        "{L} has the day so far with {P}.",
+        "{L} leads today with {P}. Swag."
+      ],
+      yesterday: [
+        "{L} led yesterday with {P}.",
+        "{L} took yesterday with {P}.",
+        "{L} was on top yesterday with {P}.",
+        "{L} ran yesterday with {P}.",
+        "{L} won the day yesterday with {P}.",
+        "{L} led yesterday with {P}. Swag."
+      ],
+      week: [
+        "{L} leads the week with {P}.",
+        "{L} is running the week with {P}.",
+        "{L} sits on top of the week with {P}.",
+        "{L} has the week so far with {P}.",
+        "{L} is ahead this week with {P}.",
+        "{L} leads the week with {P}. Swag."
+      ],
+      month: [
+        "{L} leads the month with {P}.",
+        "{L} is running the month with {P}.",
+        "{L} sits on top of the month with {P}.",
+        "{L} has the month so far with {P}.",
+        "{L} is ahead this month with {P}.",
+        "{L} leads the month with {P}. Swag."
+      ],
+      "all-time": [
+        "{L} leads all time with {P}.",
+        "{L} sits on top all time with {P}.",
+        "{L} has the all-time lead with {P}.",
+        "{L} is the all-time leader with {P}.",
+        "{L} leads the lifetime board with {P}.",
+        "{L} leads all time with {P}. Swag."
+      ]
+    };
+    var TIED_FIRST_POOLS = {
+      today: [
+        "{L} are tied for first today with {P}.",
+        "{L} share the lead today on {P}.",
+        "{L} are level at the top today with {P}.",
+        "{L} are tied for first today with {P}. Bruh."
+      ],
+      yesterday: [
+        "{L} tied for first yesterday with {P}.",
+        "{L} shared the lead yesterday on {P}.",
+        "{L} were level at the top yesterday with {P}.",
+        "{L} tied for first yesterday with {P}. Bruh."
+      ],
+      week: [
+        "{L} are tied for first this week with {P}.",
+        "{L} share the lead this week on {P}.",
+        "{L} are level at the top this week with {P}.",
+        "{L} are tied for first this week with {P}. Bruh."
+      ],
+      month: [
+        "{L} are tied for first this month with {P}.",
+        "{L} share the lead this month on {P}.",
+        "{L} are level at the top this month with {P}.",
+        "{L} are tied for first this month with {P}. Bruh."
+      ],
+      "all-time": [
+        "{L} are tied for first all time with {P}.",
+        "{L} share the all-time lead on {P}.",
+        "{L} are level at the top all time with {P}.",
+        "{L} are tied for first all time with {P}. Bruh."
+      ]
+    };
+    // Last-place clause pools by gap case. {has} = has/have/had,
+    // {is} = is/are/was/were, {be} = is/was, so yesterday reuses
+    // the same pools in past tense.
+    var LAST_POOLS = {
+      zero: [
+        "{Y} {has} none, which {be} one way to do it.",
+        "{Y} {has} none. A clean slate, technically.",
+        "{Y} {has} zero. Room to grow.",
+        "{Y} {has} no points. Minimalist.",
+        "{Y} {has} none. 67.",
+        "{Y} {has} none. Bruh."
+      ],
+      close: [
+        "{Y} {is} {lastWord} with {B}, {G} behind first. No panic yet.",
+        "{Y} {is} {lastWord} with {B}, only {GP} back.",
+        "{Y} {is} bringing up the rear with {B}, {G} behind first.",
+        "{Y} {is} {lastWord} with {B}. {closeTail}",
+        "{Y} {is} {lastWord} with {B}, {G} back. No cap, it's close.",
+        "{Y} {is} {lastWord} with {B}. Comeback loading."
+      ],
+      moderate: [
+        "{Y} {is} {lastWord} with {B}. In case anyone wondered.",
+        "{Y} {is} bringing up the rear with {B}.",
+        "{Y} {is} {lastWord} with {B}, for the record.",
+        "{Y} {is} {lastWord} with {B}, but consistently.",
+        "{Y} {is} {lastWord} with {B}. It's giving last place.",
+        "{Y} {is} {lastWord} with {B}. Bruh."
+      ],
+      severe: [
+        "{Y} {is} {lastWord} with {B}. Technically participating.",
+        "{Y} {has} {BP}. Which is a number.",
+        "{Y} {is} {lastWord} with {B}. Bold strategy.",
+        "{Y} {is} {lastWord} with {B}. The gap is doing cardio.",
+        "{Y} {is} {lastWord} with {B}. Cooked.",
+        "{Y} {has} {B}. 67."
+      ]
+    };
+    var ALL_TIED_POOL = [
+      "Everyone {be} tied on {P} {when}. Nobody {winBe} winning, technically.",
+      "Dead even {when} on {P}. Very diplomatic.",
+      "Everyone {be} level on {P} {when}. {blinkTail}",
+      "A {count}-way tie {when} on {P}. Efficient.",
+      "Everyone {be} tied on {P} {when}. Bruh."
+    ];
+    var ALL_ZERO_POOL = [
+      "Nobody {scoredHas} {when}. Impressive, in its own way.",
+      "Zero points across the board {when}. Historic.",
+      "Nobody {scoredHas} {when}. A group project.",
+      "Everyone {be} on zero {when}. Equality.",
+      "Nobody {scoredHas} {when}. 67.",
+      "Nobody {scoredHas} {when}. Cooked."
+    ];
+    var VERSUS_POOLS = {
+      tie: [
+        "{X} and {Y} are tied {S} over the last {D} days. Someone has to blink.",
+        "{X} and {Y} are level at {S} over the last {D} days. Nobody blink.",
+        "{X} and {Y} are dead even at {S} over the last {D} days. Very diplomatic.",
+        "{X} and {Y} are tied {S} over the last {D} days. The family waits.",
+        "{X} and {Y} are tied {S} over the last {D} days. Bruh.",
+        "{X} and {Y} are level at {S} over the last {D} days. It's giving stalemate."
+      ],
+      one: [
+        "{lead} leads {trail} {S} over the last {D} days. {trail} will be hearing about it.",
+        "{lead} edges {trail} {S} over the last {D} days.",
+        "{lead} leads {trail} {S} over the last {D} days. By a whisker.",
+        "{lead} is up {S} on {trail} over the last {D} days. Still close.",
+        "{lead} leads {trail} {S} over the last {D} days. No cap, it's close.",
+        "{lead} leads {trail} {S} over the last {D} days. Swag."
+      ],
+      comfortable: [
+        "{lead} leads {trail} {S} over the last {D} days. Comfortably, too.",
+        "{lead} is pulling away from {trail}, {S} over the last {D} days.",
+        "{lead} leads {trail} {S} over the last {D} days. The gap has a gap.",
+        "{lead} is up {S} on {trail} over the last {D} days. {trail} needs a meeting.",
+        "{lead} leads {trail} {S} over the last {D} days. {trail} is cooked.",
+        "{lead} leads {trail} {S} over the last {D} days. It's giving runaway."
+      ],
+      sweep: [
+        "{lead} leads {trail} {S} over the last {D} days. A clean sweep, so far.",
+        "{lead} leads {trail} {S} over the last {D} days. Every category. Ouch.",
+        "{lead} leads {trail} {S} over the last {D} days. {trail} has none of them.",
+        "{lead} leads {trail} {S} over the last {D} days. A sweep is brewing.",
+        "{lead} leads {trail} {S} over the last {D} days. {trail} is cooked.",
+        "{lead} leads {trail} {S} over the last {D} days. 67."
+      ]
+    };
+    function activePeriodUi() {
+      var btn = document.querySelector(".period-menu button.active");
+      return btn ? btn.dataset.period : "today";
+    }
+    function activeViewUi() {
+      var btn = document.querySelector(".view-switcher button.active");
+      return btn ? btn.dataset.view : "tree";
+    }
+    function joinEntryNames(list) {
+      var n = list.map(function (e) { return e.person.name; });
+      if (n.length === 1) return n[0];
+      return n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+    }
+    function ptsWord(n) { return n === 1 ? "1 point" : n + " points"; }
+    function periodSentence(ui) {
+      var scored;
+      if (ui === "today") scored = overallScores("daily", last);
+      else if (ui === "yesterday") scored = overallScores("daily", last - 1);
+      else if (ui === "week") scored = overallScores("weekly", null);
+      else if (ui === "month") scored = overallScores("monthly", null);
+      else if (ui === "all-time") scored = overallScores("season", null);
+      else return null;
+      if (!scored || scored.length < 2) return null;
+      var top = scored[0].points, bottom = scored[scored.length - 1].points;
+      var leaders = scored.filter(function (e) { return e.points === top; });
+      var lasters = scored.filter(function (e) { return e.points === bottom; });
+      var gap = top - bottom;
+      var past = ui === "yesterday";
+      var many = lasters.length > 1;
+      var when = {
+        today: "today", yesterday: "yesterday", week: "this week",
+        month: "this month", "all-time": "all time"
+      }[ui];
+      var ctx = {
+        L: joinEntryNames(leaders), Y: joinEntryNames(lasters),
+        P: ptsWord(top), B: bottom, BP: ptsWord(bottom),
+        G: gap, GP: ptsWord(gap), when: when, count: scored.length,
+        has: past ? "had" : (many ? "have" : "has"),
+        is: past ? (many ? "were" : "was") : (many ? "are" : "is"),
+        be: past ? "was" : "is",
+        lastWord: many ? "tied for last" : "last",
+        winBe: past ? "was" : "is",
+        blinkTail: past ? "Nobody blinked." : "Nobody blink.",
+        closeTail: past ? "It was close." : "Still anyone's game.",
+        scoredHas: past ? "scored" : "has a point"
+      };
+      var seedBase = [headlineDate(), ui, ctx.L, ctx.Y];
+      if (top === bottom) {
+        var pool = top === 0 ? ALL_ZERO_POOL : ALL_TIED_POOL;
+        return fillTemplate(
+          pickVariant(pool, seedBase.concat(top === 0 ? "all-zero" : "all-tied")),
+          ctx);
+      }
+      var firstPool = leaders.length > 1 ? TIED_FIRST_POOLS[ui] : LEADER_POOLS[ui];
+      var first = fillTemplate(
+        pickVariant(firstPool, seedBase.concat("leader")), ctx);
+      var lastCase;
+      if (bottom === 0) lastCase = "zero";
+      else if (ui === "all-time" ? bottom < top * 0.25 : gap >= 6) lastCase = "severe";
+      else if (ui === "all-time" ? gap > Math.max(2, top * 0.05) : gap >= 3) lastCase = "moderate";
+      else lastCase = "close";
+      var lastPart = fillTemplate(
+        pickVariant(LAST_POOLS[lastCase], seedBase.concat("last-" + lastCase)),
+        ctx);
+      return first + " " + lastPart;
+    }
+    function versusSentence() {
+      var vs = versusState();
+      if (!vs) return null;
+      var days = versusDays();
+      var a = vs.cats1, b = vs.cats2;
+      var leader = a > b ? vs.p1 : vs.p2;
+      var trailer = a > b ? vs.p2 : vs.p1;
+      var diff = Math.abs(a - b);
+      var vsCase = a === b ? "tie"
+        : (Math.min(a, b) === 0 && diff >= 2) ? "sweep"
+        : diff >= 2 ? "comfortable" : "one";
+      var ctx = {
+        X: vs.p1.name, Y: vs.p2.name,
+        lead: leader.name, trail: trailer.name,
+        S: Math.max(a, b) + "\u2013" + Math.min(a, b), D: days
+      };
+      return fillTemplate(
+        pickVariant(VERSUS_POOLS[vsCase],
+          [headlineDate(), "versus", vs.p1.name, vs.p2.name, days, "vs-" + vsCase]),
+        ctx);
+    }
+    function chartsTitle(ui) {
+      var pool = CHARTS_TITLES[ui] || CHARTS_TITLES.today;
+      return pickVariant(pool, [headlineDate(), "charts", ui]);
+    }
+    function renderHeadline() {
+      try {
+        var ui = activePeriodUi();
+        var view = activeViewUi();
+        var line = null;
+        if (view === "charts") line = chartsTitle(ui);
+        else if (ui === "versus") line = versusSentence();
+        else line = periodSentence(ui);
+        var dyn = document.getElementById("hero-dynamic");
+        if (dyn && line) {
+          dyn.textContent = line;
+          dyn.classList.toggle("headline-long", line.length > 90 && line.length <= 108);
+          dyn.classList.toggle("headline-xlong", line.length > 108);
+        }
+        var upd = document.getElementById("hero-updated");
+        if (upd && B.meta && B.meta.updatedTimePT) {
+          upd.textContent = "Updated " + B.meta.updatedTimePT
+            + " \u00b7 " + (PERIOD_UI_LABEL[ui] || "Today");
+          upd.hidden = false;
+        }
+      } catch (e) { /* fallback headline stays; board unaffected */ }
+    }
+
+    function renderHero() {
+      renderHeadline();
+      var period = activePeriod();
+      var metric = currentMetric;
+      var vs = period === "versus" ? versusState() : null;
+      var selected = vs ? [vs.p1.name, vs.p2.name] : null;
+
+      var best = null;
+      B.people.forEach(function (p) {
+        if (selected && selected.indexOf(p.name) < 0) return;
+        var v = personValue(p, metric, period, vs);
+        if (v != null && (best === null || v > best)) best = v;
+      });
+      // Nobody highlighted for a lifetime category nobody has won yet.
+      if (period === "season" && best === 0) best = null;
+
+      B.people.forEach(function (p) {
+        var slot = document.querySelector('[data-hero-person="' + p.name + '"]');
+        if (!slot) return;
+        var inMatchup = !selected || selected.indexOf(p.name) >= 0;
+        var v = inMatchup ? personValue(p, metric, period, vs) : null;
+        slot.textContent = v == null ? "\u2014" : fmtTree(metric, period, v);
+        var person = slot.closest(".tree-person");
+        if (person) {
+          person.classList.toggle("leader", inMatchup && v != null && best !== null && v === best);
+          person.classList.toggle("dimmed", !!selected && !inMatchup);
+        }
+      });
+      document.querySelectorAll(".metric-toggle button").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.dataset.metric === metric ? "true" : "false");
+      });
+
+      if (strip) strip.hidden = false;
+      var stat = bigStat(metric, period, vs);
+      if (hsLabel) hsLabel.textContent = stat.label;
+      if (hsValue) {
+        if (stat.value == null) {
+          countToken += 1;
+          hsValue.textContent = "\u2014";
+        } else if (period === "season") {
+          countUp(hsValue, stat.value, fmtWhole);
+        } else {
+          countUp(hsValue, stat.value, function (v) { return fmtBig(metric, v); });
+        }
+      }
+    }
+
+    document.querySelectorAll(".metric-toggle button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentMetric = btn.dataset.metric;
+        renderHero();
+      });
+    });
+    // Main-script handlers were registered first, so by the time
+    // these run the tab/day/Versus state has already changed.
+    document.querySelectorAll(".period-menu button").forEach(function (btn) {
+      btn.addEventListener("click", renderHero);
+    });
+    // View switches change the headline (Charts title vs sentence);
+    // main-script handler runs first and updates the active tab.
+    document.querySelectorAll(".view-switcher button").forEach(function (btn) {
+      btn.addEventListener("click", renderHeadline);
+    });
+    ["vs-p1", "vs-p2"].forEach(function (id) {
+      var select = document.getElementById(id);
+      if (select) select.addEventListener("change", renderHero);
+    });
+    document.querySelectorAll("#vs-window button").forEach(function (btn) {
+      btn.addEventListener("click", renderHero);
+    });
+    window.addEventListener("hashchange", renderHero);
+    renderHero();
+  } catch (e) { /* hero is decorative; never break the board */ }
+})();
 </script>
 </body>
 </html>
