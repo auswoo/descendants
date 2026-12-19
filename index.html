@@ -945,17 +945,17 @@ function renderSleepChart(dayIdx) {
   el.innerHTML = svg;
 }
 
-let currentTrend = { weekly: "recovery", monthly: "recovery" };
+let currentTrend = { weekly: "steps", monthly: "steps" };
 function trendIdxs(view) {
   const n = DAYS.length;
   if (view === "monthly") return Array.from({ length: n }, (_, i) => i);
   return WEEK_IDXS.slice();
 }
 const TRENDS = {
-  recovery: {label: "Recovery", get: (p, i) => p.recovery[i], yMin: 0, yMax: 100},
-  sleep: {label: "Sleep", get: (p, i) => p.sleep[i], yMin: 0, yMax: 100},
-  strain: {label: "Strain", get: (p, i) => p.strain[i], yMin: 0, yMax: 21},
   steps: {label: "Steps", get: (p, i) => p.steps[i], yMin: 0, yMax: null},
+  sleep: {label: "Sleep", get: (p, i) => p.sleep[i], yMin: 0, yMax: 100},
+  recovery: {label: "Recovery", get: (p, i) => p.recovery[i], yMin: 0, yMax: 100},
+  strain: {label: "Strain", get: (p, i) => p.strain[i], yMin: 0, yMax: 21},
   hrv: {label: "HRV", get: (p, i) => p.hrv[i], yMin: null, yMax: null}
 };
 function setTrend(metric, view) { view = view || "weekly"; currentTrend[view] = metric; renderTrendChart(metric, view); }
