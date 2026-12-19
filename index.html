@@ -2355,13 +2355,16 @@ function renderRecords() {
     }
     MEMBERS.forEach((pp) => {
       const has = ["steps", "sleep", "recovery", "strain"].some((k) => pp[k] && pp[k][d] != null);
-      zeroRun[pp.name] = has && ptsDay[pp.name] === 0 ? (zeroRun[pp.name] || 0) + 1 : 0;
+      const isLast = has && withData.length >= 2 &&
+        ptsDay[pp.name] === Math.min(...withData.map((q) => ptsDay[q.name])) &&
+        ptsDay[pp.name] < Math.max(...withData.map((q) => ptsDay[q.name]));
+      zeroRun[pp.name] = isLast ? (zeroRun[pp.name] || 0) + 1 : 0;
       if (zeroRun[pp.name] && (!bestZero || zeroRun[pp.name] > bestZero.v ||
           (zeroRun[pp.name] === bestZero.v && d - zeroRun[pp.name] < bestZero.d - bestZero.v)))
         bestZero = { v: zeroRun[pp.name], name: pp.name, d };
     });
   }
-  if (bestZero) rows.push({ label: "Longest zero streak", name: bestZero.name,
+  if (bestZero) rows.push({ label: "Longest last-place streak", name: bestZero.name,
     names: [bestZero.name], d: bestZero.d,
     sub: bestZero.name + " \u00b7 ended " + DAYS[bestZero.d],
     val: bestZero.v + (bestZero.v === 1 ? " day" : " days") });
