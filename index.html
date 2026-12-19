@@ -1184,6 +1184,9 @@ function renderHeatmap() {
   el.querySelectorAll(".heat-cell").forEach((c) => {
     c.addEventListener("click", () => { if (tip) tip.textContent = c.dataset.label; });
   });
+  document.addEventListener("pointerdown", (e) => {
+    if (!el.contains(e.target) && tip) tip.textContent = "Darker = more points that day. Tap a square.";
+  });
 }
 function deltaHtml(curr, prev, label, format) {
   if (curr == null || prev == null) return "";
