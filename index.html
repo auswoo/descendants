@@ -2136,10 +2136,9 @@ function setPeriod(ui, push) {
 function renderWeekRecap() {
   const el = document.getElementById("week-recap");
   if (!el) return;
-  // Show only Mon/Tue (board date) for the just-finished Mon-Sun week.
-  const dow = new Date(META.endDate + "T12:00:00").getDay(); // 1=Mon 2=Tue
+  // Always show the last finished Mon-Sun week.
   const end = WEEK_START - 1, start = end - 6;
-  if ((dow !== 1 && dow !== 2) || start < 0) { el.classList.add("hidden"); return; }
+  if (start < 0) { el.classList.add("hidden"); return; }
   const idxs = Array.from({ length: 7 }, (_, i) => start + i);
   const agg = (pp, key, mode) => {
     const vals = idxs.map((d) => pp[key] ? pp[key][d] : null).filter((v) => v != null);
