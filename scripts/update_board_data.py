@@ -1,7 +1,7 @@
 """Fetch Austin's, Jordan Hemus's, and Ethan's Garmin Personal API data,
 Jadon Sun's and Jacob Woo's Whoop data, and Ella's Apple Health steps, and
 rebuild data.js for the public leaderboard
-(auswoo.github.io/garmin-leaderboard/).
+(auswoo.github.io/descendants/).
 
 Runs on GitHub Actions, where the API keys live as repository secrets
 (GARMIN_API_KEY_AUSTIN, GARMIN_API_KEY_JORDAN, GARMIN_API_KEY_ETHAN) and
@@ -136,7 +136,7 @@ PEOPLE = [
 
 WHOOP_BASE = "https://api.prod.whoop.com/developer/v2"
 WHOOP_TOKEN_URL = "https://api.prod.whoop.com/oauth/oauth2/token"
-WHOOP_REPO = "auswoo/garmin-leaderboard"
+WHOOP_REPO = "auswoo/descendants"
 # Each Whoop user has their own refresh-token secret (the same string
 # is both the env var the workflow passes and the secret name the
 # write-back updates). The client ID/secret are shared: one Whoop app.
