@@ -294,6 +294,9 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
   transform:translateX(-50%);width:30px;height:2px;background:var(--accent)}
 .bottom-tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .app-view .board:first-child{margin-top:26px}
+.recap{margin:26px 0 8px;border-top:1px solid var(--ink);padding-top:14px}
+.recap h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.recap-line{font-size:15px;color:var(--muted);margin-top:4px}
 .record-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .record-label{font-size:15px;font-weight:600;color:var(--ink)}
 .record-sub{font-size:13px;color:var(--muted);margin-top:2px}
@@ -503,6 +506,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
   </section>
 
   <section id="view-rankings" class="app-view hidden" aria-label="Rankings">
+    <div id="week-recap" class="hidden"></div>
     <div id="points-slot"></div>
   <div id="daily-view">
     <p class="daylabel" id="daylabel">Full day</p>
@@ -2129,6 +2133,64 @@ function setPeriod(ui, push) {
   if (activeView === "charts") renderChartsForPeriod();
   writeHash(push);
 }
+function renderWeekRecap() {
+  const el = document.getElementById("week-recap");
+  if (!el) return;
+  // Show only Mon/Tue (board date) for the just-finished Mon-Sun week.
+  const dow = new Date(META.endDate + "T12:00:00").getDay(); // 1=Mon 2=Tue
+  const end = WEEK_START - 1, start = end - 6;
+  if ((dow !== 1 && dow !== 2) || start < 0) { el.classList.add("hidden"); return; }
+  const idxs = Array.from({ length: 7 }, (_, i) => start + i);
+  const agg = (pp, key, mode) => {
+    const vals = idxs.map((d) => pp[key] ? pp[key][d] : null).filter((v) => v != null);
+    if (!vals.length) return null;
+    const sum = vals.reduce((a, b) => a + b, 0);
+    return mode === "sum" ? sum : sum / vals.length;
+  };
+  const cats = [["steps", "sum", "Steps"], ["sleep", "avg", "Sleep"],
+    ["recovery", "avg", "Recovery"], ["strain", "avg", "Strain"]];
+  const pts = {}; MEMBERS.forEach((pp) => { pts[pp.name] = 0; });
+  const crowns = [];
+  cats.forEach(([key, mode, label]) => {
+    const people = key === "steps" ? PEOPLE : MEMBERS;
+    const ranked = people.map((pp) => ({ name: pp.name, v: agg(pp, key, mode) }))
+      .filter((e) => e.v != null).sort((a, b) => b.v - a.v);
+    if (ranked.length) crowns.push({ label, ...ranked[0] });
+    let lastV = null, lastPts = 0, distinct = 0;
+    ranked.filter((e) => MEMBERS.some((m) => m.name === e.name)).forEach((e) => {
+      if (lastV === null || e.v !== lastV) {
+        distinct += 1; lastPts = distinct === 1 ? 3 : distinct === 2 ? 2 : 1; lastV = e.v;
+      }
+      pts[e.name] += lastPts;
+    });
+  });
+  const standings = MEMBERS.map((pp) => ({ name: pp.name, pts: pts[pp.name] }))
+    .sort((a, b) => b.pts - a.pts);
+  const winner = standings[0], last = standings[standings.length - 1];
+  let bestDay = null;
+  idxs.forEach((d) => {
+    const dp = dailyPointsFor(d);
+    MEMBERS.forEach((pp) => {
+      if (!bestDay || dp[pp.name] > bestDay.v) bestDay = { name: pp.name, v: dp[pp.name], d };
+    });
+  });
+  const famSteps = PEOPLE.reduce((sum, pp) => sum + (agg(pp, "steps", "sum") || 0), 0);
+  const num = (v) => Math.round(v).toLocaleString("en-US");
+  const rows = [
+    ["Winner", winner.name + " \u00b7 " + winner.pts + " pts"],
+    ["Best day", bestDay.name + " \u00b7 " + bestDay.v + " pts, " + DAYS[bestDay.d]],
+    ["Family steps", num(famSteps)],
+    ...crowns.map((c) => [c.label + " crown", c.name + " \u00b7 " +
+      (c.label === "Steps" ? num(c.v) : c.label === "Strain" ? c.v.toFixed(1) : Math.round(c.v))])
+  ];
+  el.innerHTML = '<div class="recap"><h2>The week, wrapped</h2>' +
+    '<p class="recap-line">' + winner.name + " takes the week with " + winner.pts +
+    " points. " + last.name + " brought up the rear with " + last.pts + ".</p>" +
+    rows.map((r) => '<div class="record-row"><div class="record-label">' + r[0] +
+      '</div><div class="record-sub">' + r[1] + "</div></div>").join("") + "</div>";
+  el.classList.remove("hidden");
+}
+
 function renderRecords() {
   const el = document.getElementById("records-list");
   if (!el) return;
@@ -2286,6 +2348,7 @@ function setView(view, push) {
   syncPeriodPicker();
   if (view === "charts") requestAnimationFrame(renderChartsForPeriod);
   if (view === "records") renderRecords();
+  if (view === "rankings") renderWeekRecap();
   if (window.__renderHero) window.__renderHero();
   writeHash(push);
 }
