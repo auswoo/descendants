@@ -2750,6 +2750,61 @@ else window.addEventListener("load", a2hsStart);
       return n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
     }
     function ptsWord(n) { return n === 1 ? "1 point" : n + " points"; }
+    // Daily points from the raw arrays (overallScores daily uses
+    // strainToday/Yesterday, so it cannot rank older days).
+    function headlineDailyPoints(dayIdx) {
+      var pts = {};
+      MEMBERS.forEach(function (pp) { pts[pp.name] = 0; });
+      ["recovery", "sleep", "steps", "strain"].forEach(function (key) {
+        var ranked = MEMBERS.map(function (pp) {
+          return { name: pp.name, v: pp[key] ? pp[key][dayIdx] : null };
+        }).filter(function (e) { return e.v != null; })
+          .sort(function (a, b) { return b.v - a.v; });
+        var lastV = null, lastPts = 0, distinct = 0;
+        ranked.forEach(function (e) {
+          if (lastV === null || e.v !== lastV) {
+            distinct += 1;
+            lastPts = distinct === 1 ? 3 : distinct === 2 ? 2 : 1;
+            lastV = e.v;
+          }
+          pts[e.name] += lastPts;
+        });
+      });
+      return MEMBERS.map(function (pp) {
+        return { person: pp, points: pts[pp.name] };
+      }).sort(function (a, b) { return b.points - a.points; });
+    }
+    function headlineRankOn(dayIdx, name) {
+      var scored = headlineDailyPoints(dayIdx);
+      for (var i = 0; i < scored.length; i++) {
+        if (scored[i].person.name === name) return i + 1;
+      }
+      return null;
+    }
+    function headlineStreak(dayIdx, name, wantFirst) {
+      var streak = 0;
+      for (var d = dayIdx; d >= 0; d--) {
+        var scored = headlineDailyPoints(d);
+        var top = scored[0].points;
+        var bottom = scored[scored.length - 1].points;
+        var mine = null;
+        scored.forEach(function (e) {
+          if (e.person.name === name) mine = e.points;
+        });
+        if (mine == null || top === bottom) break;
+        if (wantFirst ? mine === top : mine === bottom) streak += 1;
+        else break;
+      }
+      return streak;
+    }
+    function stepsAverage(pp, dayIdx) {
+      var vals = [];
+      for (var d = Math.max(0, dayIdx - 14); d < dayIdx; d++) {
+        if (pp.steps && pp.steps[d] != null) vals.push(pp.steps[d]);
+      }
+      if (vals.length < 5) return null;
+      return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    }
     function periodSentence(ui) {
       var scored;
       if (ui === "today") scored = overallScores("daily", last);
@@ -2841,7 +2896,100 @@ else window.addEventListener("load", a2hsStart);
       var lastPart = fillTemplate(
         pickVariant(lastPool, seedBase.concat("last-" + lastCase)),
         ctx);
-      return first + " " + lastPart;
+      var normal = first + " " + lastPart;
+      // History-driven specials (daily periods only): streaks,
+      // rank movement, unusual combos, steps vs own average,
+      // late-night starts. One joke max; specials replace the
+      // normal headline about a third of the time when present.
+      if (dayIdx != null && dayIdx > 0) {
+        var specials = [];
+        var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+        if (leaders.length === 1) {
+          var ln = leaders[0].person.name;
+          var lstreak = headlineStreak(dayIdx, ln, true);
+          if (lstreak >= 3) specials.push(
+            ln + " leads with " + ctx.P + ". Day " + lstreak + " in a row on top.");
+          var lprev = headlineRankOn(dayIdx - 1, ln);
+          if (lprev != null && lprev >= 4) specials.push(
+            ln + " leads with " + ctx.P + ", up from " + lprev + "th yesterday. Quietly.");
+          var lavg = stepsAverage(leaders[0].person, dayIdx);
+          if (leaderSteps != null && lavg && leaderSteps > lavg * 1.6) specials.push(
+            ln + " has " + fmt(leaderSteps) + " steps, against a usual "
+            + fmt(lavg) + ". Something is being chased.");
+        }
+        if (lasters.length === 1) {
+          var yn = lasters[0].person.name;
+          var ystreak = headlineStreak(dayIdx, yn, false);
+          if (ystreak >= 3) specials.push(
+            yn + " is last with " + ctx.BP + ". Day " + ystreak
+            + " in a row at the bottom.");
+          var yprev = headlineRankOn(dayIdx - 1, yn);
+          if (yprev != null && yprev <= 2) specials.push(
+            yn + " is last with " + ctx.BP + ", down from "
+            + (yprev === 1 ? "first" : "second") + " yesterday. A plot twist.");
+          var yavg = stepsAverage(lasters[0].person, dayIdx);
+          if (lastSteps != null && yavg && lastSteps < yavg * 0.4) specials.push(
+            yn + " has " + fmt(lastSteps) + " steps today, against a usual "
+            + fmt(yavg) + ". Somebody check on " + yn + ".");
+        }
+        // Steps vs own average for anyone drastically off their
+        // usual, not just leader/last.
+        MEMBERS.forEach(function (pp) {
+          var st = pp.steps ? pp.steps[dayIdx] : null;
+          var avg = stepsAverage(pp, dayIdx);
+          if (st == null || !avg) return;
+          if (st < avg * 0.4 && st < 2000) specials.push(
+            pp.name + " has " + fmt(st) + " steps today, against a usual "
+            + fmt(avg) + ". Somebody check on " + pp.name + ".");
+          else if (st > avg * 1.8 && st >= 15000) specials.push(
+            pp.name + " has " + fmt(st) + " steps today, against a usual "
+            + fmt(avg) + ". A personal subplot.");
+        });
+        // Unusual combo: best sleep, worst steps (members, same day).
+        var withSleep = MEMBERS.filter(function (pp) {
+          return pp.sleep && pp.sleep[dayIdx] != null
+            && pp.steps && pp.steps[dayIdx] != null;
+        });
+        if (withSleep.length >= 3) {
+          var bestSleep = withSleep.slice().sort(function (a, b) {
+            return b.sleep[dayIdx] - a.sleep[dayIdx];
+          })[0];
+          var worstSteps = withSleep.slice().sort(function (a, b) {
+            return a.steps[dayIdx] - b.steps[dayIdx];
+          })[0];
+          if (bestSleep === worstSteps) specials.push(
+            bestSleep.name + " had the best sleep (" + Math.round(bestSleep.sleep[dayIdx])
+            + ") and the fewest steps (" + fmt(bestSleep.steps[dayIdx])
+            + "). Rested, allegedly.");
+          var bestSteps = withSleep.slice().sort(function (a, b) {
+            return b.steps[dayIdx] - a.steps[dayIdx];
+          })[0];
+          var worstSleep = withSleep.slice().sort(function (a, b) {
+            return a.sleep[dayIdx] - b.sleep[dayIdx];
+          })[0];
+          if (bestSteps === worstSleep && bestSteps !== bestSleep) specials.push(
+            bestSteps.name + " has the most steps (" + fmt(bestSteps.steps[dayIdx])
+            + ") on the worst sleep (" + Math.round(bestSteps.sleep[dayIdx])
+            + "). Running on fumes.");
+        }
+        // Late-night start: sleep began between 2am and 5am.
+        MEMBERS.forEach(function (pp) {
+          var ss = pp.sleepStart ? pp.sleepStart[dayIdx] : null;
+          if (ss != null && ss >= 120 && ss <= 300) {
+            var hh = Math.floor(ss / 60), mm = ss % 60;
+            specials.push(pp.name + " went to sleep at " + hh + ":"
+              + (mm < 10 ? "0" : "") + mm + "am. The leaderboard has questions.");
+          }
+        });
+        specials = specials.filter(function (v, i) {
+          return specials.indexOf(v) === i;
+        });
+        if (specials.length
+            && headlineSeed(seedBase.concat("special")) % 3 === 0) {
+          return pickVariant(specials, seedBase.concat("special-pick"));
+        }
+      }
+      return normal;
     }
     function versusSentence() {
       var vs = versusState();
