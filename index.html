@@ -2431,7 +2431,7 @@ function renderRecords() {
     val: bestZero.v + (bestZero.v === 1 ? " day" : " days") });
   const mostLast = Object.entries(lastCount).sort((a, b) => b[1] - a[1])[0];
   if (mostLast) rows.push({ label: "Most last places", name: mostLast[0],
-    names: [mostLast[0]], d: Math.max(0, RLAST - 30), sub: mostLast[0] + " \u00b7 last 30 days",
+    names: [mostLast[0]], d: Math.max(0, RLAST - 30), sub: mostLast[0] + " \u00b7 all time",
     val: mostLast[1] + (mostLast[1] === 1 ? " day" : " days") });
   let recDrop = null;
   RMEMBERS.forEach((pp) => {
