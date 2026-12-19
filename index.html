@@ -1044,9 +1044,14 @@ function renderTrendChart(metric, view) {
     };
     svgEl.addEventListener("pointerdown", scrub);
     svgEl.addEventListener("pointermove", scrub);
-    svgEl.addEventListener("pointerleave", () => {
+    const clearTip = () => {
       const guide = svgEl.querySelector("#trend-guide");
       if (guide) guide.style.display = "none";
+      tip.textContent = "Tap or drag the chart to compare a day.";
+    };
+    svgEl.addEventListener("pointerleave", clearTip);
+    document.addEventListener("pointerdown", (e) => {
+      if (!svgEl.contains(e.target)) clearTip();
     });
   }
 }
