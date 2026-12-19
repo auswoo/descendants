@@ -2223,7 +2223,6 @@ function renderRecords() {
   add("Best sleep", best(MEMBERS, "sleep"), num);
   add("Best recovery", best(MEMBERS, "recovery"), num);
   add("Highest strain", best(MEMBERS, "strain"), (v) => v.toFixed(1));
-  add("Highest HRV", best(MEMBERS, "hrv"), num);
   // Most points in a day + longest solo-win streak (members, data days only)
   let bestPts = null; const streak = {}; const bestStreak = {};
   for (let d = 0; d <= LAST; d++) {
@@ -2301,8 +2300,7 @@ function renderRecords() {
   // the best other person, across the raw metrics.
   let closest = null;
   [["steps", PEOPLE, "steps"], ["sleep", MEMBERS, "sleep"],
-   ["recovery", MEMBERS, "recovery"], ["strain", MEMBERS, "strain"],
-   ["hrv", MEMBERS, "HRV"]].forEach(([key, people, label]) => {
+   ["recovery", MEMBERS, "recovery"], ["strain", MEMBERS, "strain"]].forEach(([key, people, label]) => {
     const bestBy = people.map((pp) => ({
       name: pp.name,
       v: Math.max(...(pp[key] || []).filter((v) => v != null), -Infinity)
