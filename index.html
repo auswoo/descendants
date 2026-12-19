@@ -2608,27 +2608,32 @@ else window.addEventListener("load", a2hsStart);
       today: [
         "{L} leads today with {P}.",
         "{L} is running today with {P}.",
-        "{L} has the day so far with {P}."
+        "{L} has the day so far with {P}.",
+        "{L} leads today with {P}. Batman-level preparation."
       ],
       yesterday: [
         "{L} led yesterday with {P}.",
         "{L} took yesterday with {P}.",
-        "{L} ran yesterday with {P}."
+        "{L} ran yesterday with {P}.",
+        "{L} led yesterday with {P}. Batman-level preparation."
       ],
       week: [
         "{L} leads the week with {P}.",
         "{L} is running the week with {P}.",
-        "{L} has the week so far with {P}."
+        "{L} has the week so far with {P}.",
+        "{L} leads the week with {P}. Batman-level preparation."
       ],
       month: [
         "{L} leads the month with {P}.",
         "{L} is running the month with {P}.",
-        "{L} has the month so far with {P}."
+        "{L} has the month so far with {P}.",
+        "{L} leads the month with {P}. Batman-level preparation."
       ],
       "all-time": [
         "{L} leads all time with {P}.",
         "{L} has the all-time lead with {P}.",
-        "{L} leads the lifetime board with {P}."
+        "{L} leads the lifetime board with {P}.",
+        "{L} leads all time with {P}. Batman-level preparation."
       ]
     };
     var TIED_FIRST_POOLS = {
@@ -2663,13 +2668,15 @@ else window.addEventListener("load", a2hsStart);
         "{Y} {has} no points. Minimalist.",
         "{Y} {has} none. Still on character select.",
         "{Y} {has} none. The training montage has not started.",
-        "{Y} {has} none. Jim would've had {P} by now."
+        "{Y} {has} none. Jim would've had {P} by now.",
+        "{Y} {has} none. Aquaman of the leaderboard."
       ],
       close: [
         "{Y} {is} {lastWord} with {B}, only {GP} back.",
         "{Y} {is} {lastWord} with {B}. Still anyone's game.",
         "{Y} {is} {lastWord} with {B}, {G} back. {Y} needs to lock in.",
-        "{Y} {is} {lastWord} with {B}, {G} back. Last stock, high percent."
+        "{Y} {is} {lastWord} with {B}, {G} back. Last stock, high percent.",
+        "{Y} {is} {lastWord} with {B}, {G} back. A Flash comeback is still available."
       ],
       moderate: [
         "{Y} {is} {lastWord} with {B}. In case anyone wondered.",
@@ -2683,26 +2690,30 @@ else window.addEventListener("load", a2hsStart);
         "{Y} {is} {lastWord} with {B}. The gap is doing cardio.",
         "{Y} {is} {lastWord} with {B}. Cooked.",
         "{Y} {is} {lastWord} with {B}. Down to the last stock.",
-        "{Y} {is} {lastWord} with {B}. Jim could close this gap in one set."
+        "{Y} {is} {lastWord} with {B}. Jim could close this gap in one set.",
+        "{Y} {is} {lastWord} with {B}. Justice League intervention may be required."
       ]
     };
     var ALL_TIED_POOL = [
       "Everyone {be} tied on {P} {when}. Nobody {winBe} winning, technically.",
       "Dead even {when} on {P}. Very diplomatic.",
-      "Everyone {be} tied on {P} {when}. Sudden death rules apply."
+      "Everyone {be} tied on {P} {when}. Sudden death rules apply.",
+      "Everyone {be} tied on {P} {when}. Batman v Superman, unresolved."
     ];
     var ALL_ZERO_POOL = [
       "Nobody {scoredHas} {when}. Impressive, in its own way.",
       "Zero points across the board {when}. Historic.",
       "Nobody {scoredHas} {when}. Bruh.",
       "Everyone {be} on zero {when}. The ship is sinking and nobody has moved.",
-      "Nobody {scoredHas} {when}. Jim is not available to carry."
+      "Nobody {scoredHas} {when}. Jim is not available to carry.",
+      "Everyone {be} on zero {when}. Gotham, basically."
     ];
     var VERSUS_POOLS = {
       tie: [
         "{X} and {Y} are tied {S} over the last {D} days. Someone has to blink.",
         "{X} and {Y} are dead even at {S} over the last {D} days. Very diplomatic.",
-        "{X} and {Y} are tied {S} over the last {D} days. Sudden death."
+        "{X} and {Y} are tied {S} over the last {D} days. Sudden death.",
+        "{X} and {Y} are tied {S} over the last {D} days. Batman v Superman energy."
       ],
       one: [
         "{lead} leads {trail} {S} over the last {D} days. {trail} will be hearing about it.",
@@ -2721,7 +2732,8 @@ else window.addEventListener("load", a2hsStart);
         "{lead} leads {trail} {S} over the last {D} days. {trail} is cooked.",
         "{lead} leads {trail} {S} over the last {D} days. A 3-stock, basically.",
         "{lead} leads {trail} {S} over the last {D} days. {trail} got snapped out of existence.",
-        "{lead} leads {trail} {S} over the last {D} days. Jim-style domination."
+        "{lead} leads {trail} {S} over the last {D} days. Jim-style domination.",
+        "{lead} leads {trail} {S} over the last {D} days. Superman stuff."
       ]
     };
     function activePeriodUi() {
@@ -2790,7 +2802,8 @@ else window.addEventListener("load", a2hsStart);
       if (leaders.length === 1 && leaderSteps != null && leaderSteps >= 20000) {
         firstPool = firstPool.concat([
           "{L} leads with {P} and {Lsteps} steps. Training montage complete.",
-          "{L} leads with {P} and {Lsteps} steps. Jim mode."
+          "{L} leads with {P} and {Lsteps} steps. Jim mode.",
+          "{L} leads with {P} and {Lsteps} steps. Flash numbers."
         ]);
       }
       var first = fillTemplate(
@@ -2807,11 +2820,23 @@ else window.addEventListener("load", a2hsStart);
           "{Y} {has} {Ysteps} steps. The couch is winning.",
           "{Y} {has} {Ysteps} steps. A self-destruct, statistically."
         ]);
+        if (lasters[0].person.name === "Jordan") {
+          lastPool = lastPool.concat([
+            "{Y} {has} {Ysteps} steps. Slowest speedster alive."
+          ]);
+        }
       } else if (lasters.length === 1 && lastSteps != null && lastSteps >= 20000
           && lastCase !== "zero") {
         lastPool = lastPool.concat([
           "{Y} {is} {lastWord} with {B} despite {Ysteps} steps. A bigger boat may be required."
         ]);
+      }
+      // At most one reference/slang per headline: if the leader
+      // clause used one, the last clause stays plain.
+      if (/Batman|Jim|Flash|training montage/i.test(first)) {
+        lastPool = lastPool.filter(function (t) {
+          return !/Jim|Batman|Aquaman|Justice League|Flash|Gotham|Superman|stock|character select|training montage|ledge|cooked|lock in|couch|self-destruct|bigger boat|speedster/i.test(t);
+        });
       }
       var lastPart = fillTemplate(
         pickVariant(lastPool, seedBase.concat("last-" + lastCase)),
