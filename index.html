@@ -277,6 +277,8 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
   font-family:var(--sans);font-size:15px;font-weight:500;text-align:left;
   padding:9px 10px;cursor:pointer}
 .period-menu button:hover,.period-menu button:focus-visible{background:var(--track);outline:none}
+.daytoggle button{border-color:var(--border);color:var(--muted)}
+.daytoggle button.active{color:var(--ink);border-color:var(--ink);font-weight:700}
 .period-menu button.active{font-weight:700}
 .period-menu button.active::after{content:"\2713";color:var(--accent);font-weight:700}
 .period-menu button[hidden]{display:none}
@@ -1006,7 +1008,7 @@ function renderTrendChart(metric, view) {
   });
   trendLabels.sort((a, b) => a.ly - b.ly);
   for (let i = 1; i < trendLabels.length; i++) {
-    if (trendLabels[i].ly - trendLabels[i - 1].ly < 12) trendLabels[i].ly = trendLabels[i - 1].ly + 12;
+    if (trendLabels[i].ly - trendLabels[i - 1].ly < 14) trendLabels[i].ly = trendLabels[i - 1].ly + 14;
   }
   if (trendLabels.length) {
     const over = trendLabels[trendLabels.length - 1].ly - (H - 6);
@@ -1213,10 +1215,10 @@ function renderSleepDebt() {
   }).filter((r) => r.nights > 0).sort((a, b) => b.debt - a.debt);
   const max = rows.length ? Math.max(1, ...rows.map((r) => r.debt)) : 1;
   el.innerHTML = rows.map((r) =>
-    '<div style="display:grid;grid-template-columns:52px 1fr 86px;gap:8px;align-items:center;margin:6px 0">'
+    '<div style="display:grid;grid-template-columns:52px 1fr 104px;gap:8px;align-items:center;margin:6px 0">'
     + '<div style="font-size:12px;color:var(--muted)">' + r.name + '</div>'
     + '<div style="height:16px;border-radius:3px;background:var(--surface-muted,rgba(128,128,128,.15))"><div style="height:100%;border-radius:3px;width:' + (r.debt / max * 100) + '%;background:' + r.col + '"></div></div>'
-    + '<div style="font-size:12px;text-align:right">' + r.debt.toFixed(1) + 'h \u00b7 ' + r.nights + ' nights</div></div>').join("");
+    + '<div style="font-size:12px;text-align:right;white-space:nowrap">' + r.debt.toFixed(1) + 'h \u00b7 ' + r.nights + ' nights</div></div>').join("");
 }
 function renderBedtimeDrift() {
   const el = document.getElementById("bedtime-chart");
@@ -1265,7 +1267,7 @@ function renderStepsDist() {
     const max = Math.max(1, ...counts);
     html += '<div style="font-size:12px;color:var(--muted)">' + p.name + '</div>';
     counts.forEach((c) => {
-      html += '<div title="' + p.name + ": " + c + ' days" style="height:' + (6 + c / max * 34) + 'px;border-radius:3px 3px 0 0;background:' + (CHART_COLORS[p.name] || ACCENT) + ';opacity:' + (c ? 0.9 : 0.15) + ';display:flex;align-items:flex-start;justify-content:center"><span style="font-size:11px;color:var(--text)">' + (c || "") + '</span></div>';
+      html += '<div title="' + p.name + ": " + c + (c === 1 ? " day" : " days") + '" style="height:' + (6 + c / max * 34) + 'px;border-radius:3px 3px 0 0;background:' + (CHART_COLORS[p.name] || ACCENT) + ';opacity:' + (c ? 0.9 : 0.15) + ';display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text)">' + (c || "") + '</span></div>';
     });
   });
   html += '</div>';
@@ -2114,6 +2116,10 @@ function setPeriod(ui, push) {
 }
 function setView(view, push) {
   if (!["tree", "rankings", "charts"].includes(view)) view = "tree";
+  if (typeof closePerson === "function" && openPersonName) closePerson();
+  const pm = document.getElementById("period-menu");
+  if (pm) pm.classList.add("hidden");
+  window.scrollTo(0, 0);
   activeView = view;
   ["tree", "rankings", "charts"].forEach((v) => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
