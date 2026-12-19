@@ -2195,23 +2195,53 @@ function renderRecords() {
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
       '</span></div></div><div class="record-val">' + r.val + '</div></div>';
   }).join("");
-  // Dynamic headline: freshest record, else who holds the most.
+  // Dynamic headline: five template types, rotating by day
+  // (seeded, so reloads don't shuffle). One reference max.
   const personal = rows.filter((r) => PHOTOS[r.name]);
-  const recent = personal.filter((r) => LAST - r.d < 7)
-    .sort((a, b) => b.d - a.d)[0];
-  if (recent) {
-    window.__recordsHeadline = recent.name + " set the " +
-      recent.label.toLowerCase() + " record on " + DAYS[recent.d] +
-      ". The rest of you, take notes.";
-  } else {
-    const counts = {};
-    personal.forEach((r) => { counts[r.name] = (counts[r.name] || 0) + 1; });
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-    window.__recordsHeadline = top
-      ? top[0] + " holds " + top[1] + " of " + personal.length +
-        " records. Everyone else is chasing."
-      : "The record book.";
-  }
+  const seedStr = DAYS[LAST] + personal.map((r) => r.name + r.d).join("|");
+  let seed = 0;
+  for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+  const pick = (arr, salt) => arr[(seed + salt) % arr.length];
+  const candidates = [];
+  const recent = personal.filter((r) => LAST - r.d < 7).sort((a, b) => b.d - a.d)[0];
+  if (recent) candidates.push(recent.name + " set the " + recent.label.toLowerCase() +
+    " record on " + DAYS[recent.d] + ". " + pick([
+      "The rest of you, take notes.",
+      "Jim would've done it twice.",
+      "Superman stuff."], 1));
+  const counts = {};
+  personal.forEach((r) => { counts[r.name] = (counts[r.name] || 0) + 1; });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  if (top) candidates.push(top[0] + " holds " + top[1] + " of " + personal.length +
+    " records. " + pick(["Everyone else is chasing.", "Jim-level hoarding."], 2));
+  const oldest = personal.slice().sort((a, b) => a.d - b.d)[0];
+  if (oldest) candidates.push("The " + oldest.label.toLowerCase() +
+    " record has stood since " + DAYS[oldest.d] + ". " + oldest.name + ", unbothered.");
+  // Closest to falling: smallest relative gap between holder and
+  // the best other person, across the raw metrics.
+  let closest = null;
+  [["steps", PEOPLE, "steps"], ["sleep", MEMBERS, "sleep"],
+   ["recovery", MEMBERS, "recovery"], ["strain", MEMBERS, "strain"],
+   ["hrv", MEMBERS, "HRV"]].forEach(([key, people, label]) => {
+    const bestBy = people.map((pp) => ({
+      name: pp.name,
+      v: Math.max(...(pp[key] || []).filter((v) => v != null), -Infinity)
+    })).filter((e) => isFinite(e.v)).sort((a, b) => b.v - a.v);
+    if (bestBy.length >= 2 && bestBy[0].v > 0) {
+      const gap = bestBy[0].v - bestBy[1].v;
+      const rel = gap / bestBy[0].v;
+      if (!closest || rel < closest.rel)
+        closest = { rel, gap, label, holder: bestBy[0].name, chaser: bestBy[1].name };
+    }
+  });
+  if (closest) candidates.push(closest.chaser + " is " +
+    Math.round(closest.gap).toLocaleString("en-US") + " off " + closest.holder +
+    "'s " + closest.label + " record. So close it's rude.");
+  const zeroHolders = PEOPLE.filter((pp) => !counts[pp.name]).map((pp) => pp.name);
+  if (zeroHolders.length) candidates.push(pick(zeroHolders, 3) +
+    " holds zero records. A minimalist.");
+  window.__recordsHeadline = candidates.length
+    ? candidates[seed % candidates.length] : "The record book.";
 }
 
 function setView(view, push) {
