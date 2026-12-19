@@ -2868,12 +2868,13 @@ else window.addEventListener("load", a2hsStart);
       var seedBase = [headlineDate(), ui, ctx.L, ctx.Y];
       var earlyDay = ui === "today" && pacificHourNow() < 12;
       if (top === bottom) {
-        if (top === 0 && (earlyDay || ui === "today")) {
-          // Before noon Pacific (or everyone still zero today):
-          // early variants instead of zero-point jokes. After noon
-          // with everyone still zero, late-day pool applies only
-          // once someone could reasonably have scored.
-          if (earlyDay) {
+        var nobodySynced = ui === "today" && MEMBERS.every(function (pp) {
+          return (!pp.sleep || pp.sleep[last] == null)
+            && (!pp.recovery || pp.recovery[last] == null)
+            && (!pp.steps || pp.steps[last] == null);
+        });
+        if (top === 0 && ui === "today") {
+          if (earlyDay || nobodySynced) {
             return pickVariant([
               "New day. Nobody has scored yet.",
               "The day has barely started. Nobody has scored.",
@@ -2937,9 +2938,18 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
       var lastPart = fillTemplate(
         pickVariant(lastPool, seedBase.concat("last-" + lastCase)),
         ctx);
-      if (earlyDay && bottom === 0) {
-        lastPart = ctx.Y + " " + (lasters.length > 1 ? "have" : "has")
-          + " none yet. Plenty of day left.";
+      var lastersUnsynced = ui === "today" && lasters.every(function (e) {
+        var pp = e.person;
+        return (!pp.sleep || pp.sleep[last] == null)
+          && (!pp.recovery || pp.recovery[last] == null)
+          && (!pp.steps || pp.steps[last] == null);
+      });
+      if (bottom === 0 && (earlyDay || lastersUnsynced)) {
+        lastPart = lastersUnsynced && !earlyDay
+          ? ctx.Y + " " + (lasters.length > 1 ? "haven't" : "hasn't")
+            + " synced yet. Plenty of day left."
+          : ctx.Y + " " + (lasters.length > 1 ? "have" : "has")
+            + " none yet. Plenty of day left.";
       }
       var normal = first + " " + lastPart;
       // History-driven specials (daily periods only): streaks,
