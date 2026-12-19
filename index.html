@@ -2263,6 +2263,54 @@ function renderRecords() {
       if (!fam || total > fam.v) fam = { name: vals.length + " people", v: total, d };
     }
   }
+
+  // Most steps in a calendar week (Mon-Sun), first setter on tie.
+  let bestWeek = null;
+  for (let ws = WEEK_START; ws >= 0; ws -= 7) {
+    PEOPLE.forEach((pp) => {
+      let total = 0, days = 0;
+      for (let d = ws; d < Math.min(ws + 7, DAYS.length); d++) {
+        if (pp.steps && pp.steps[d] != null) { total += pp.steps[d]; days += 1; }
+      }
+      if (days && (!bestWeek || total > bestWeek.v ||
+          (total === bestWeek.v && ws < bestWeek.d)))
+        bestWeek = { v: total, holders: [{ name: pp.name, d: ws }] };
+    });
+    if (ws === 0) break;
+  }
+  if (bestWeek) rows.push({ label: "Most steps in a week", name: bestWeek.holders[0].name,
+    names: [bestWeek.holders[0].name], d: bestWeek.holders[0].d,
+    sub: bestWeek.holders[0].name + " \u00b7 week of " + DAYS[bestWeek.holders[0].d],
+    val: num(bestWeek.v) });
+  // Longest 10k streak, first setter on tie.
+  let best10k = null;
+  PEOPLE.forEach((pp) => {
+    let run = 0;
+    for (let d = 0; d <= LAST; d++) {
+      run = pp.steps && pp.steps[d] != null && pp.steps[d] >= 10000 ? run + 1 : 0;
+      if (run && (!best10k || run > best10k.v ||
+          (run === best10k.v && d - run < best10k.d - best10k.v)))
+        best10k = { v: run, name: pp.name, d };
+    }
+  });
+  if (best10k) rows.push({ label: "Longest 10k streak", name: best10k.name,
+    names: [best10k.name], d: best10k.d,
+    sub: best10k.name + " \u00b7 ended " + DAYS[best10k.d],
+    val: best10k.v + (best10k.v === 1 ? " day" : " days") });
+  // Longest sleep, first setter on tie.
+  let bestSleepDur = null;
+  MEMBERS.forEach((pp) => {
+    for (let d = 0; d <= LAST; d++) {
+      const dur = sleepDurationMin(pp, d);
+      if (dur != null && (!bestSleepDur || dur > bestSleepDur.v ||
+          (dur === bestSleepDur.v && d < bestSleepDur.d)))
+        bestSleepDur = { v: dur, name: pp.name, d };
+    }
+  });
+  if (bestSleepDur) rows.push({ label: "Longest sleep", name: bestSleepDur.name,
+    names: [bestSleepDur.name], d: bestSleepDur.d,
+    sub: bestSleepDur.name + " \u00b7 " + DAYS[bestSleepDur.d],
+    val: Math.floor(bestSleepDur.v / 60) + "h " + String(bestSleepDur.v % 60).padStart(2, "0") + "m" });
   add("Biggest family steps day", fam, num);
   const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
