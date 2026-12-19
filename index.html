@@ -3259,7 +3259,9 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
       if (dayIdx != null && dayIdx > 0) {
         var specials = [];
         var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
-        if (leaders.length === 1) {
+        if (leaders.length === 1 && ["recovery", "sleep", "steps", "strain"].some(function (key) {
+            return leaders[0].person[key] && leaders[0].person[key][dayIdx] != null;
+          })) {
           var ln = leaders[0].person.name;
           var lstreak = headlineStreak(dayIdx, ln, true);
           if (lstreak >= 3) specials.push(
@@ -3272,7 +3274,12 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
             ln + " has " + fmt(leaderSteps) + " steps, against a usual "
             + fmt(lavg) + ". Something is being chased.");
         }
-        if (lasters.length === 1) {
+        var hasDayData = function (pp) {
+          return ["recovery", "sleep", "steps", "strain"].some(function (key) {
+            return pp[key] && pp[key][dayIdx] != null;
+          });
+        };
+        if (lasters.length === 1 && hasDayData(lasters[0].person)) {
           var yn = lasters[0].person.name;
           var ystreak = headlineStreak(dayIdx, yn, false);
           if (ystreak >= 3) specials.push(
