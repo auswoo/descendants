@@ -2595,197 +2595,128 @@ else window.addEventListener("load", a2hsStart);
         || (B.days && B.days[last]) || "undated";
     }
     var CHARTS_TITLES = {
-      today: [
-        "Today, in charts.",
-        "Today, charted.",
-        "The day in charts.",
-        "Today, but make it graphs."
-      ],
-      yesterday: [
-        "Yesterday, in charts.",
-        "Yesterday, charted.",
-        "The day that was, in charts.",
-        "Yesterday, but make it graphs."
-      ],
-      week: [
-        "The week in charts.",
-        "The week, charted.",
-        "This week in charts.",
-        "The week, but graphs."
-      ],
-      month: [
-        "The month in charts.",
-        "The month, charted.",
-        "Thirty days, charted.",
-        "This month in charts."
-      ],
-      "all-time": [
-        "All time, in charts.",
-        "All time, charted.",
-        "The whole saga, charted.",
-        "Every week, charted."
-      ]
+      today: ["Today, in charts.", "The day in charts."],
+      yesterday: ["Yesterday, in charts.", "The day that was, in charts."],
+      week: ["The week in charts.", "The week, charted."],
+      month: ["The month in charts.", "Thirty days, charted."],
+      "all-time": ["All time, in charts.", "The whole saga, charted."]
     };
-    // Leader clause pools per period; the period is named in the
-    // clause (today's original wording is kept as one variant).
+    // Leader clause pools per period. Plain and dry; any slang or
+    // reference lives in the last-place clause, at most one per
+    // headline.
     var LEADER_POOLS = {
       today: [
-        "{L} leads with {P}.",
         "{L} leads today with {P}.",
-        "{L} is on top today with {P}.",
         "{L} is running today with {P}.",
-        "{L} has the day so far with {P}.",
-        "{L} leads today with {P}. Swag."
+        "{L} has the day so far with {P}."
       ],
       yesterday: [
         "{L} led yesterday with {P}.",
         "{L} took yesterday with {P}.",
-        "{L} was on top yesterday with {P}.",
-        "{L} ran yesterday with {P}.",
-        "{L} won the day yesterday with {P}.",
-        "{L} led yesterday with {P}. Swag."
+        "{L} ran yesterday with {P}."
       ],
       week: [
         "{L} leads the week with {P}.",
         "{L} is running the week with {P}.",
-        "{L} sits on top of the week with {P}.",
-        "{L} has the week so far with {P}.",
-        "{L} is ahead this week with {P}.",
-        "{L} leads the week with {P}. Swag."
+        "{L} has the week so far with {P}."
       ],
       month: [
         "{L} leads the month with {P}.",
         "{L} is running the month with {P}.",
-        "{L} sits on top of the month with {P}.",
-        "{L} has the month so far with {P}.",
-        "{L} is ahead this month with {P}.",
-        "{L} leads the month with {P}. Swag."
+        "{L} has the month so far with {P}."
       ],
       "all-time": [
         "{L} leads all time with {P}.",
-        "{L} sits on top all time with {P}.",
         "{L} has the all-time lead with {P}.",
-        "{L} is the all-time leader with {P}.",
-        "{L} leads the lifetime board with {P}.",
-        "{L} leads all time with {P}. Swag."
+        "{L} leads the lifetime board with {P}."
       ]
     };
     var TIED_FIRST_POOLS = {
       today: [
         "{L} are tied for first today with {P}.",
-        "{L} share the lead today on {P}.",
-        "{L} are level at the top today with {P}.",
-        "{L} are tied for first today with {P}. Bruh."
+        "{L} share the lead today on {P}."
       ],
       yesterday: [
         "{L} tied for first yesterday with {P}.",
-        "{L} shared the lead yesterday on {P}.",
-        "{L} were level at the top yesterday with {P}.",
-        "{L} tied for first yesterday with {P}. Bruh."
+        "{L} shared the lead yesterday on {P}."
       ],
       week: [
         "{L} are tied for first this week with {P}.",
-        "{L} share the lead this week on {P}.",
-        "{L} are level at the top this week with {P}.",
-        "{L} are tied for first this week with {P}. Bruh."
+        "{L} share the lead this week on {P}."
       ],
       month: [
         "{L} are tied for first this month with {P}.",
-        "{L} share the lead this month on {P}.",
-        "{L} are level at the top this month with {P}.",
-        "{L} are tied for first this month with {P}. Bruh."
+        "{L} share the lead this month on {P}."
       ],
       "all-time": [
         "{L} are tied for first all time with {P}.",
-        "{L} share the all-time lead on {P}.",
-        "{L} are level at the top all time with {P}.",
-        "{L} are tied for first all time with {P}. Bruh."
+        "{L} share the all-time lead on {P}."
       ]
     };
     // Last-place clause pools by gap case. {has} = has/have/had,
     // {is} = is/are/was/were, {be} = is/was, so yesterday reuses
-    // the same pools in past tense.
+    // the same pools in past tense. Smash/movie lines are mixed in
+    // as occasional variants, one reference per headline.
     var LAST_POOLS = {
       zero: [
         "{Y} {has} none, which {be} one way to do it.",
-        "{Y} {has} none. A clean slate, technically.",
-        "{Y} {has} zero. Room to grow.",
         "{Y} {has} no points. Minimalist.",
-        "{Y} {has} none. 67.",
-        "{Y} {has} none. Bruh."
+        "{Y} {has} none. Still on character select.",
+        "{Y} {has} none. The training montage has not started."
       ],
       close: [
-        "{Y} {is} {lastWord} with {B}, {G} behind first. No panic yet.",
         "{Y} {is} {lastWord} with {B}, only {GP} back.",
-        "{Y} {is} bringing up the rear with {B}, {G} behind first.",
-        "{Y} {is} {lastWord} with {B}. {closeTail}",
-        "{Y} {is} {lastWord} with {B}, {G} back. No cap, it's close.",
-        "{Y} {is} {lastWord} with {B}. Comeback loading."
+        "{Y} {is} {lastWord} with {B}. Still anyone's game.",
+        "{Y} {is} {lastWord} with {B}, {G} back. {Y} needs to lock in.",
+        "{Y} {is} {lastWord} with {B}, {G} back. Last stock, high percent."
       ],
       moderate: [
         "{Y} {is} {lastWord} with {B}. In case anyone wondered.",
         "{Y} {is} bringing up the rear with {B}.",
-        "{Y} {is} {lastWord} with {B}, for the record.",
         "{Y} {is} {lastWord} with {B}, but consistently.",
-        "{Y} {is} {lastWord} with {B}. It's giving last place.",
-        "{Y} {is} {lastWord} with {B}. Bruh."
+        "{Y} {is} {lastWord} with {B}. Ledge-trapped, basically."
       ],
       severe: [
         "{Y} {is} {lastWord} with {B}. Technically participating.",
         "{Y} {has} {BP}. Which is a number.",
-        "{Y} {is} {lastWord} with {B}. Bold strategy.",
         "{Y} {is} {lastWord} with {B}. The gap is doing cardio.",
         "{Y} {is} {lastWord} with {B}. Cooked.",
-        "{Y} {has} {B}. 67."
+        "{Y} {is} {lastWord} with {B}. Down to the last stock."
       ]
     };
     var ALL_TIED_POOL = [
       "Everyone {be} tied on {P} {when}. Nobody {winBe} winning, technically.",
       "Dead even {when} on {P}. Very diplomatic.",
-      "Everyone {be} level on {P} {when}. {blinkTail}",
-      "A {count}-way tie {when} on {P}. Efficient.",
-      "Everyone {be} tied on {P} {when}. Bruh."
+      "Everyone {be} tied on {P} {when}. Sudden death rules apply."
     ];
     var ALL_ZERO_POOL = [
       "Nobody {scoredHas} {when}. Impressive, in its own way.",
       "Zero points across the board {when}. Historic.",
-      "Nobody {scoredHas} {when}. A group project.",
-      "Everyone {be} on zero {when}. Equality.",
-      "Nobody {scoredHas} {when}. 67.",
-      "Nobody {scoredHas} {when}. Cooked."
+      "Nobody {scoredHas} {when}. Bruh.",
+      "Everyone {be} on zero {when}. The ship is sinking and nobody has moved."
     ];
     var VERSUS_POOLS = {
       tie: [
         "{X} and {Y} are tied {S} over the last {D} days. Someone has to blink.",
-        "{X} and {Y} are level at {S} over the last {D} days. Nobody blink.",
         "{X} and {Y} are dead even at {S} over the last {D} days. Very diplomatic.",
-        "{X} and {Y} are tied {S} over the last {D} days. The family waits.",
-        "{X} and {Y} are tied {S} over the last {D} days. Bruh.",
-        "{X} and {Y} are level at {S} over the last {D} days. It's giving stalemate."
+        "{X} and {Y} are tied {S} over the last {D} days. Sudden death."
       ],
       one: [
         "{lead} leads {trail} {S} over the last {D} days. {trail} will be hearing about it.",
         "{lead} edges {trail} {S} over the last {D} days.",
-        "{lead} leads {trail} {S} over the last {D} days. By a whisker.",
-        "{lead} is up {S} on {trail} over the last {D} days. Still close.",
-        "{lead} leads {trail} {S} over the last {D} days. No cap, it's close.",
-        "{lead} leads {trail} {S} over the last {D} days. Swag."
+        "{lead} leads {trail} {S} over the last {D} days. {trail} needs to lock in."
       ],
       comfortable: [
         "{lead} leads {trail} {S} over the last {D} days. Comfortably, too.",
         "{lead} is pulling away from {trail}, {S} over the last {D} days.",
-        "{lead} leads {trail} {S} over the last {D} days. The gap has a gap.",
-        "{lead} is up {S} on {trail} over the last {D} days. {trail} needs a meeting.",
-        "{lead} leads {trail} {S} over the last {D} days. {trail} is cooked.",
-        "{lead} leads {trail} {S} over the last {D} days. It's giving runaway."
+        "{lead} leads {trail} {S} over the last {D} days. {trail} is ledge-trapped."
       ],
       sweep: [
         "{lead} leads {trail} {S} over the last {D} days. A clean sweep, so far.",
         "{lead} leads {trail} {S} over the last {D} days. Every category. Ouch.",
-        "{lead} leads {trail} {S} over the last {D} days. {trail} has none of them.",
-        "{lead} leads {trail} {S} over the last {D} days. A sweep is brewing.",
         "{lead} leads {trail} {S} over the last {D} days. {trail} is cooked.",
-        "{lead} leads {trail} {S} over the last {D} days. 67."
+        "{lead} leads {trail} {S} over the last {D} days. A 3-stock, basically.",
+        "{lead} leads {trail} {S} over the last {D} days. {trail} got snapped out of existence."
       ]
     };
     function activePeriodUi() {
@@ -2834,6 +2765,15 @@ else window.addEventListener("load", a2hsStart);
         closeTail: past ? "It was close." : "Still anyone's game.",
         scoredHas: past ? "scored" : "has a point"
       };
+      // Actual step counts for data-specific variants (daily only).
+      var dayIdx = ui === "today" ? last : ui === "yesterday" ? last - 1 : null;
+      var stepsOf = function (e) {
+        return dayIdx != null && e.person.steps ? e.person.steps[dayIdx] : null;
+      };
+      var leaderSteps = leaders.length === 1 ? stepsOf(leaders[0]) : null;
+      var lastSteps = lasters.length === 1 ? stepsOf(lasters[0]) : null;
+      ctx.Lsteps = leaderSteps != null ? leaderSteps.toLocaleString("en-US") : "";
+      ctx.Ysteps = lastSteps != null ? lastSteps.toLocaleString("en-US") : "";
       var seedBase = [headlineDate(), ui, ctx.L, ctx.Y];
       if (top === bottom) {
         var pool = top === 0 ? ALL_ZERO_POOL : ALL_TIED_POOL;
@@ -2842,6 +2782,11 @@ else window.addEventListener("load", a2hsStart);
           ctx);
       }
       var firstPool = leaders.length > 1 ? TIED_FIRST_POOLS[ui] : LEADER_POOLS[ui];
+      if (leaders.length === 1 && leaderSteps != null && leaderSteps >= 20000) {
+        firstPool = firstPool.concat([
+          "{L} leads with {P} and {Lsteps} steps. Training montage complete."
+        ]);
+      }
       var first = fillTemplate(
         pickVariant(firstPool, seedBase.concat("leader")), ctx);
       var lastCase;
@@ -2849,8 +2794,21 @@ else window.addEventListener("load", a2hsStart);
       else if (ui === "all-time" ? bottom < top * 0.25 : gap >= 6) lastCase = "severe";
       else if (ui === "all-time" ? gap > Math.max(2, top * 0.05) : gap >= 3) lastCase = "moderate";
       else lastCase = "close";
+      var lastPool = LAST_POOLS[lastCase];
+      if (lasters.length === 1 && lastSteps != null && lastSteps < 1500
+          && (lastCase === "zero" || lastCase === "severe")) {
+        lastPool = lastPool.concat([
+          "{Y} {has} {Ysteps} steps. The couch is winning.",
+          "{Y} {has} {Ysteps} steps. A self-destruct, statistically."
+        ]);
+      } else if (lasters.length === 1 && lastSteps != null && lastSteps >= 20000
+          && lastCase !== "zero") {
+        lastPool = lastPool.concat([
+          "{Y} {is} {lastWord} with {B} despite {Ysteps} steps. A bigger boat may be required."
+        ]);
+      }
       var lastPart = fillTemplate(
-        pickVariant(LAST_POOLS[lastCase], seedBase.concat("last-" + lastCase)),
+        pickVariant(lastPool, seedBase.concat("last-" + lastCase)),
         ctx);
       return first + " " + lastPart;
     }
