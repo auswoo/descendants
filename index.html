@@ -290,13 +290,16 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
   font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;
   padding:14px 0 13px;cursor:pointer}
 .bottom-tabbar button.active{color:var(--ink);font-weight:700}
-.bottom-tabbar button.active::before{content:"";position:absolute;top:-1px;left:50%;
+.bottom-tabbar button.active::before{content:"";position:absolute;top:0;left:50%;
   transform:translateX(-50%);width:30px;height:2px;background:var(--accent)}
 .bottom-tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .app-view .board:first-child{margin-top:26px}
 .record-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .record-label{font-size:15px;font-weight:600;color:var(--ink)}
 .record-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.record-holder{display:flex;align-items:center;gap:8px}
+.record-avatar{width:28px;height:28px;border-radius:3px;object-fit:cover;border:1px solid var(--photo-border);background:var(--photo-bg)}
+.record-new{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
 .record-val{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #view-rankings .daylabel{margin-top:20px}
 #view-rankings .vs-picker{margin-top:22px}
@@ -569,8 +572,8 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
   </section>
 
   <section id="view-records" class="app-view hidden" aria-label="Records">
-    <div class="board"><h2>Records</h2><div id="records-list"></div>
-    <p class="bb-legend">All-time bests since Oct 26, 2026. Ella counts for steps.</p></div>
+    <div class="board"><div id="records-list"></div>
+    <p class="bb-legend">All-time bests since Oct 26, 2026.</p></div>
   </section>
 
   <p class="sub" id="sub-line" hidden>Oct 29&ndash;Nov 4, 2026</p>
@@ -2140,7 +2143,7 @@ function renderRecords() {
   };
   const rows = [];
   const add = (label, b, fmtV) => {
-    if (b) rows.push({ label, sub: b.name + " \u00b7 " + DAYS[b.d], val: fmtV(b.v) });
+    if (b) rows.push({ label, name: b.name, d: b.d, sub: b.name + " \u00b7 " + DAYS[b.d], val: fmtV(b.v) });
   };
   const num = (v) => Math.round(v).toLocaleString("en-US");
   add("Most steps in a day", best(PEOPLE, "steps"), num);
@@ -2169,7 +2172,7 @@ function renderRecords() {
   }
   add("Most points in a day", bestPts, (v) => v + " / 12");
   const bs = Object.values(bestStreak).sort((a, b) => b.v - a.v)[0];
-  if (bs && bs.v > 0) rows.push({ label: "Longest win streak", sub: bs.name + " \u00b7 ended " + DAYS[bs.d], val: bs.v + (bs.v === 1 ? " day" : " days") });
+  if (bs && bs.v > 0) rows.push({ label: "Longest win streak", name: bs.name, d: bs.d, sub: bs.name + " \u00b7 ended " + DAYS[bs.d], val: bs.v + (bs.v === 1 ? " day" : " days") });
   // Biggest family steps day
   let fam = null;
   for (let d = 0; d <= LAST; d++) {
@@ -2180,10 +2183,35 @@ function renderRecords() {
     }
   }
   add("Biggest family steps day", fam, num);
-  el.innerHTML = rows.map((r) =>
-    '<div class="record-row"><div><div class="record-label">' + r.label +
-    '</div><div class="record-sub">' + r.sub + '</div></div>' +
-    '<div class="record-val">' + r.val + '</div></div>').join("");
+  const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
+    Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
+    Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
+  el.innerHTML = rows.map((r) => {
+    const isNew = LAST - r.d < 7;
+    const avatar = PHOTOS[r.name]
+      ? '<img class="record-avatar" src="' + PHOTOS[r.name] + '" alt="">' : "";
+    return '<div class="record-row"><div><div class="record-label">' + r.label +
+      (isNew ? ' <span class="record-new">New</span>' : "") +
+      '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
+      '</span></div></div><div class="record-val">' + r.val + '</div></div>';
+  }).join("");
+  // Dynamic headline: freshest record, else who holds the most.
+  const personal = rows.filter((r) => PHOTOS[r.name]);
+  const recent = personal.filter((r) => LAST - r.d < 7)
+    .sort((a, b) => b.d - a.d)[0];
+  if (recent) {
+    window.__recordsHeadline = recent.name + " set the " +
+      recent.label.toLowerCase() + " record on " + DAYS[recent.d] +
+      ". The bar moved.";
+  } else {
+    const counts = {};
+    personal.forEach((r) => { counts[r.name] = (counts[r.name] || 0) + 1; });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    window.__recordsHeadline = top
+      ? top[0] + " holds " + top[1] + " of " + personal.length +
+        " records. Everyone else is chasing."
+      : "The record book.";
+  }
 }
 
 function setView(view, push) {
@@ -3453,7 +3481,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         var view = activeViewUi();
         var line = null;
         window.__headlineLeaderNote = null;
-        if (view === "records") line = "The record book.";
+        if (view === "records") line = window.__recordsHeadline || "The record book.";
         else if (view === "charts") line = chartsTitle(ui);
         else if (ui === "versus") line = versusSentence();
         else line = periodSentence(ui);
