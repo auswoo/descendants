@@ -1395,6 +1395,66 @@ function renderSeason() {
     chartHtml += svg;
   }
   chartHtml += '</div>';
+  // Lifetime points race: cumulative points by week.
+  chartHtml += '<div class="board"><h2>Lifetime points race</h2>';
+  if (weeks.length < 2) {
+    chartHtml += '<p class="delta">Needs at least two completed weeks.</p>';
+  } else {
+    const cum = {};
+    MEMBERS.forEach((p) => { cum[p.name] = 0; });
+    const cumSeries = MEMBERS.map((p) => ({ name: p.name, col: CHART_COLORS[p.name] || ACCENT, pts: [] }));
+    weeks.forEach((w) => {
+      cumSeries.forEach((sr) => { cum[sr.name] += (w.points[sr.name] || 0); sr.pts.push(cum[sr.name]); });
+    });
+    const yMax = Math.ceil(Math.max(...cumSeries.map((sr) => sr.pts[sr.pts.length - 1])) / 20) * 20 || 20;
+    const W = 600, H = 220, PL = 36, PR = 86, PT = 10, PB = 24;
+    const n = weeks.length;
+    const x = (i) => PL + (i / (n - 1)) * (W - PL - PR);
+    const y = (v) => PT + (1 - v / yMax) * (H - PT - PB);
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+    for (let k = 0; k <= 4; k++) {
+      const v = k * yMax / 4;
+      svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+      svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + v + '</text>';
+    }
+    weeks.forEach((w, i) => {
+      if (i % 2 === 0 || i === n - 1) svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + seasonWeekLabel(w.start) + '</text>';
+    });
+    const labels = [];
+    cumSeries.forEach((sr) => {
+      svg += '<polyline points="' + sr.pts.map((v, i) => x(i) + "," + y(v)).join(" ") + '" fill="none" stroke="' + sr.col + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      labels.push({ name: sr.name, col: sr.col, total: sr.pts[n - 1], py: y(sr.pts[n - 1]) });
+    });
+    labels.sort((a, b) => a.py - b.py);
+    for (let i = 1; i < labels.length; i++) if (labels[i].py - labels[i - 1].py < 13) labels[i].py = labels[i - 1].py + 13;
+    labels.forEach((l) => {
+      svg += '<circle cx="' + x(n - 1) + '" cy="' + y(l.total) + '" r="4" fill="' + l.col + '" stroke="' + CHART_BG + '" stroke-width="1.5"/>';
+      svg += '<text x="' + (x(n - 1) + 7) + '" y="' + (l.py + 4) + '" fill="' + l.col + '" font-size="12">' + l.name + " " + l.total + '</text>';
+    });
+    svg += '</svg>';
+    chartHtml += svg + '<p class="bb-legend">Cumulative points by week.</p>';
+  }
+  chartHtml += '</div>';
+  // Category dominance: weeks won per category, stacked.
+  chartHtml += '<div class="board"><h2>Category dominance</h2>';
+  if (!weeks.length) {
+    chartHtml += '<p class="delta">No completed weeks yet.</p>';
+  } else {
+    const catCols = { steps: "#2e9e5b", sleep: "#5b6ee1", recovery: "#e08a2e", strain: "#d6455b", overall: "#8b5cf6" };
+    const maxTotal = Math.max(1, ...MEMBERS.map((p) => CATS.reduce((a, c) => a + tally[p.name][c.key], 0)));
+    MEMBERS.forEach((p) => {
+      const total = CATS.reduce((a, c) => a + tally[p.name][c.key], 0);
+      chartHtml += '<div style="display:grid;grid-template-columns:52px 1fr 28px;gap:8px;align-items:center;margin:6px 0">'
+        + '<div style="font-size:12px;color:var(--muted)">' + p.name + '</div>'
+        + '<div style="display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--surface-muted,rgba(128,128,128,.15))">'
+        + CATS.map((c) => tally[p.name][c.key]
+            ? '<div title="' + c.label + " " + tally[p.name][c.key] + '" style="width:' + (tally[p.name][c.key] / maxTotal * 100) + '%;background:' + catCols[c.key] + '"></div>' : "").join("")
+        + '</div><div style="font-size:12px;text-align:right">' + total + '</div></div>';
+    });
+    chartHtml += '<p class="bb-legend">' + CATS.map((c) => '<span style="color:' + catCols[c.key] + '">\u25cf</span> ' + c.label).join(" &nbsp; ") + '</p>';
+    chartHtml += '<p class="bb-legend">Weeks won, by category.</p>';
+  }
+  chartHtml += '</div>';
   html += '<div class="board"><h2>Week by week</h2>';
   if (!weeks.length) {
     html += '<p class="delta">No completed weeks yet.</p>';
