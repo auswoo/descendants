@@ -2805,6 +2805,18 @@ else window.addEventListener("load", a2hsStart);
       if (vals.length < 5) return null;
       return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
     }
+    function pacificHourNow() {
+      try {
+        return Number(new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Los_Angeles", hour: "numeric", hour12: false
+        }).format(new Date())) % 24;
+      } catch (e) { return 12; }
+    }
+    // Low-steps jokes only make sense on a mostly-complete day:
+    // Yesterday always qualifies; Today only from 6pm Pacific.
+    function lowStepsFair(ui) {
+      return ui === "yesterday" || pacificHourNow() >= 18;
+    }
     function periodSentence(ui) {
       var scored;
       if (ui === "today") scored = overallScores("daily", last);
@@ -2870,6 +2882,7 @@ else window.addEventListener("load", a2hsStart);
       else lastCase = "close";
       var lastPool = LAST_POOLS[lastCase];
       if (lasters.length === 1 && lastSteps != null && lastSteps < 1500
+          && lowStepsFair(ui)
           && (lastCase === "zero" || lastCase === "severe")) {
         lastPool = lastPool.concat([
           "{Y} {has} {Ysteps} steps. The couch is winning.",
@@ -2928,22 +2941,23 @@ else window.addEventListener("load", a2hsStart);
             yn + " is last with " + ctx.BP + ", down from "
             + (yprev === 1 ? "first" : "second") + " yesterday. A plot twist.");
           var yavg = stepsAverage(lasters[0].person, dayIdx);
-          if (lastSteps != null && yavg && lastSteps < yavg * 0.4) specials.push(
+          if (lowStepsFair(ui) && lastSteps != null && yavg && lastSteps < yavg * 0.4) specials.push(
             yn + " has " + fmt(lastSteps) + " steps today, against a usual "
             + fmt(yavg) + ". Somebody check on " + yn + ".");
         }
         // Steps vs own average for anyone drastically off their
         // usual, not just leader/last.
-        MEMBERS.forEach(function (pp) {
+        // Everyone incl. guest Ella for steps lines; streaks/rank
+        // above stay MEMBERS-only since she is not scored.
+        PEOPLE.forEach(function (pp) {
           var st = pp.steps ? pp.steps[dayIdx] : null;
           var avg = stepsAverage(pp, dayIdx);
           if (st == null || !avg) return;
-          if (st < avg * 0.4 && st < 2000) specials.push(
+          if (lowStepsFair(ui) && st < avg * 0.4 && st < 2000) specials.push(
             pp.name + " has " + fmt(st) + " steps today, against a usual "
             + fmt(avg) + ". Somebody check on " + pp.name + ".");
           else if (st > avg * 1.8 && st >= 15000) specials.push(
-            pp.name + " has " + fmt(st) + " steps today, against a usual "
-            + fmt(avg) + ". A personal subplot.");
+            pp.name + " has " + fmt(st) + " steps today. Showing off.");
         });
         // Unusual combo: best sleep, worst steps (members, same day).
         var withSleep = MEMBERS.filter(function (pp) {
@@ -2957,7 +2971,7 @@ else window.addEventListener("load", a2hsStart);
           var worstSteps = withSleep.slice().sort(function (a, b) {
             return a.steps[dayIdx] - b.steps[dayIdx];
           })[0];
-          if (bestSleep === worstSteps) specials.push(
+          if (lowStepsFair(ui) && bestSleep === worstSteps) specials.push(
             bestSleep.name + " had the best sleep (" + Math.round(bestSleep.sleep[dayIdx])
             + ") and the fewest steps (" + fmt(bestSleep.steps[dayIdx])
             + "). Rested, allegedly.");
@@ -2977,6 +2991,7 @@ else window.addEventListener("load", a2hsStart);
         });
         if (specials.length
             && headlineSeed(seedBase.concat("special")) % 3 === 0) {
+          window.__headlineLeaderNote = ctx.L + " leads";
           return pickVariant(specials, seedBase.concat("special-pick"));
         }
       }
@@ -3012,6 +3027,7 @@ else window.addEventListener("load", a2hsStart);
         var ui = activePeriodUi();
         var view = activeViewUi();
         var line = null;
+        window.__headlineLeaderNote = null;
         if (view === "charts") line = chartsTitle(ui);
         else if (ui === "versus") line = versusSentence();
         else line = periodSentence(ui);
@@ -3024,7 +3040,9 @@ else window.addEventListener("load", a2hsStart);
         var upd = document.getElementById("hero-updated");
         if (upd && B.meta && B.meta.updatedTimePT) {
           upd.textContent = "Updated " + B.meta.updatedTimePT
-            + " \u00b7 " + (PERIOD_UI_LABEL[ui] || "Today");
+            + " \u00b7 " + (PERIOD_UI_LABEL[ui] || "Today")
+            + (window.__headlineLeaderNote
+              ? " \u00b7 " + window.__headlineLeaderNote : "");
           upd.hidden = false;
         }
       } catch (e) { /* fallback headline stays; board unaffected */ }
