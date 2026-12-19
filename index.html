@@ -2369,8 +2369,10 @@ function renderRecords() {
   const zeroHolders = PEOPLE.filter((pp) => !counts[pp.name]).map((pp) => pp.name);
   if (zeroHolders.length) candidates.push(pick(zeroHolders, 3) +
     " holds zero records. A minimalist.");
-  window.__recordsHeadline = candidates.length
-    ? candidates[seed % candidates.length] : "The record book.";
+  // A record set in the last 7 days always headlines; otherwise rotate.
+  window.__recordsHeadline = recent && candidates.length
+    ? candidates[0]
+    : candidates.length ? candidates[seed % candidates.length] : "The record book.";
 }
 
 function setView(view, push) {
