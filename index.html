@@ -302,7 +302,6 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .record-sub{font-size:13px;color:var(--muted);margin-top:2px}
 .record-holder{display:flex;align-items:center;gap:8px}
 .record-avatar{width:28px;height:28px;border-radius:3px;object-fit:cover;border:1px solid var(--photo-border);background:var(--photo-bg)}
-.record-new{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
 .record-val{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #view-rankings .daylabel{margin-top:20px}
 #view-rankings .vs-picker{margin-top:22px}
@@ -2271,11 +2270,9 @@ function renderRecords() {
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
   el.innerHTML = rows.map((r) => {
-    const isNew = LAST - r.d < 7;
     const avatar = (r.names || [r.name]).filter((n) => PHOTOS[n])
       .map((n) => '<img class="record-avatar" src="' + PHOTOS[n] + '" alt="">').join("");
     return '<div class="record-row"><div><div class="record-label">' + r.label +
-      (isNew ? ' <span class="record-new">New</span>' : "") +
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
       '</span></div></div><div class="record-val">' + r.val + '</div></div>';
   }).join("");
