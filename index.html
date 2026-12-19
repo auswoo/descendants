@@ -2475,7 +2475,22 @@ function renderRecords() {
   const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
-  el.innerHTML = rows.map((r) => {
+  const GROUPS = [
+    ["The good", ["Most steps in a day", "Most steps in a week", "Longest 10k streak",
+      "Best sleep", "Longest sleep", "Best recovery", "Highest strain",
+      "Longest win streak"]],
+    ["The bad", ["Fewest steps in a day", "Worst sleep", "Lowest recovery",
+      "Biggest recovery drop", "Glass cannon day", "Longest last-place streak",
+      "Most last places"]],
+    ["Family", ["Biggest family steps day"]]];
+  const grouped = [];
+  GROUPS.forEach(([title, labels]) => {
+    const inGroup = labels.map((l) => rows.find((r) => r.label === l)).filter(Boolean);
+    if (inGroup.length) grouped.push({ heading: title }, ...inGroup);
+  });
+  rows.forEach((r) => { if (!grouped.includes(r)) grouped.push(r); });
+  el.innerHTML = grouped.map((r) => {
+    if (r.heading) return '<div class="record-group">' + r.heading + '</div>';
     const avatar = (r.names || [r.name]).filter((n) => PHOTOS[n])
       .map((n) => '<img class="record-avatar" src="' + PHOTOS[n] + '" alt="">').join("");
     return '<div class="record-row"><div><div class="record-label">' + r.label +
