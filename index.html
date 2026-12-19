@@ -547,9 +547,12 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
     </div>
     <div id="charts-weekly" class="hidden">
     <div class="board"><h2>Week trends</h2><div id="trend-buttons" class="daytoggle"></div><div id="trend-chart"></div><div id="trend-tooltip" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
+    <div class="board"><h2>Cumulative steps race</h2><div id="race-chart-weekly"></div><p class="bb-legend">Running total this week, everyone including Ella.</p></div>
     </div>
     <div id="charts-monthly" class="hidden">
     <div class="board"><h2>Month trends</h2><div id="trend-buttons-monthly" class="daytoggle"></div><div id="trend-chart-monthly"></div><div id="trend-tooltip-monthly" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
+    <div class="board"><h2>Cumulative steps race</h2><div id="race-chart-monthly"></div><p class="bb-legend">Running total, last 30 days, everyone including Ella.</p></div>
+    <div class="board"><h2>Recovery vs strain</h2><div id="scatter-chart"></div><p class="bb-legend">Each dot is a day: strain, then next morning&rsquo;s recovery. Lower right = paid for it. Ella has neither, so she sits this one out.</p></div>
     </div>
     <div id="charts-season" class="hidden"><div id="season-chart"></div></div>
   </section>
@@ -1046,6 +1049,81 @@ function renderTrendChart(metric, view) {
       if (guide) guide.style.display = "none";
     });
   }
+}
+
+function renderStepsRace(view) {
+  const el = document.getElementById(view === "monthly" ? "race-chart-monthly" : "race-chart-weekly");
+  if (!el) return;
+  const idxs = trendIdxs(view);
+  const n = idxs.length;
+  const series = PEOPLE.map((p) => {
+    let total = 0;
+    const pts = idxs.map((di) => {
+      if (p.steps && p.steps[di] != null) total += p.steps[di];
+      return total;
+    });
+    return { name: p.name, col: CHART_COLORS[p.name] || ACCENT, pts: pts };
+  }).filter((sr) => sr.pts[n - 1] > 0);
+  const yMax = Math.ceil(Math.max(...series.map((sr) => sr.pts[n - 1])) / 50000) * 50000 || 50000;
+  const W = 600, H = shortLandscape() ? 140 : 220, PL = 52, PR = 86, PT = 10, PB = 24;
+  const x = (pos) => PL + (n === 1 ? 0 : pos / (n - 1)) * (W - PL - PR);
+  const y = (v) => PT + (1 - v / yMax) * (H - PT - PB);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+  for (let k = 0; k <= 4; k++) {
+    const v = k * yMax / 4;
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + (v >= 1000 ? Math.round(v / 1000) + "k" : v) + '</text>';
+  }
+  idxs.forEach((di, pos) => {
+    if (view === "weekly" || pos % 5 === 0 || pos === n - 1)
+      svg += '<text x="' + x(pos) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + DAYS[di] + '</text>';
+  });
+  const labels = [];
+  series.forEach((sr) => {
+    const pts = sr.pts.map((v, pos) => x(pos) + "," + y(v)).join(" ");
+    svg += '<polyline points="' + pts + '" fill="none" stroke="' + sr.col + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    labels.push({ name: sr.name, col: sr.col, total: sr.pts[n - 1], py: y(sr.pts[n - 1]) });
+  });
+  labels.sort((a, b) => a.py - b.py);
+  for (let i = 1; i < labels.length; i++)
+    if (labels[i].py - labels[i - 1].py < 13) labels[i].py = labels[i - 1].py + 13;
+  labels.forEach((l) => {
+    svg += '<circle cx="' + x(n - 1) + '" cy="' + y(l.total) + '" r="4" fill="' + l.col + '" stroke="' + CHART_BG + '" stroke-width="1.5"/>';
+    svg += '<text x="' + (x(n - 1) + 7) + '" y="' + (l.py + 4) + '" fill="' + l.col + '" font-size="12">' + l.name + " " + Math.round(l.total / 1000) + 'k</text>';
+  });
+  svg += '</svg>';
+  el.innerHTML = svg;
+}
+function renderRecoveryScatter() {
+  const el = document.getElementById("scatter-chart");
+  if (!el) return;
+  const W = 600, H = shortLandscape() ? 160 : 240, PL = 40, PR = 16, PT = 12, PB = 34;
+  const x = (v) => PL + (v / 21) * (W - PL - PR);
+  const y = (v) => PT + (1 - v / 100) * (H - PT - PB);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+  [0, 25, 50, 75, 100].forEach((v) => {
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + v + '</text>';
+  });
+  [0, 7, 14, 21].forEach((v) => {
+    svg += '<line x1="' + x(v) + '" y1="' + PT + '" x2="' + x(v) + '" y2="' + (H - PB) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + x(v) + '" y="' + (H - PB + 16) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + v + '</text>';
+  });
+  svg += '<text x="' + ((PL + W - PR) / 2) + '" y="' + (H - 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">Strain</text>';
+  svg += '<text x="12" y="' + ((PT + H - PB) / 2) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle" transform="rotate(-90 12 ' + ((PT + H - PB) / 2) + ')">Next-day recovery</text>';
+  MEMBERS.forEach((p) => {
+    const col = CHART_COLORS[p.name] || ACCENT;
+    for (let i = 0; i < DAYS.length - 1; i++) {
+      const st = p.strain ? p.strain[i] : null;
+      const rec = p.recovery ? p.recovery[i + 1] : null;
+      if (st == null || rec == null) continue;
+      svg += '<circle cx="' + x(Math.min(21, st)) + '" cy="' + y(rec) + '" r="4" fill="' + col + '" fill-opacity="0.55"/>';
+    }
+  });
+  svg += '</svg>';
+  const legend = MEMBERS.map((p) =>
+    '<span style="color:' + (CHART_COLORS[p.name] || ACCENT) + '">\u25cf</span> ' + p.name).join(" &nbsp; ");
+  el.innerHTML = svg + '<p class="bb-legend">' + legend + '</p>';
 }
 function deltaHtml(curr, prev, label, format) {
   if (curr == null || prev == null) return "";
@@ -1799,8 +1877,8 @@ function syncChartPanels() {
 function renderChartsForPeriod() {
   // Re-render on entering Charts / changing period so SVG sizing and
   // the selected day are always right after being hidden.
-  if (activePeriodKey === "weekly") renderTrendChart(currentTrend.weekly, "weekly");
-  else if (activePeriodKey === "monthly") renderTrendChart(currentTrend.monthly, "monthly");
+  if (activePeriodKey === "weekly") { renderTrendChart(currentTrend.weekly, "weekly"); renderStepsRace("weekly"); }
+  else if (activePeriodKey === "monthly") { renderTrendChart(currentTrend.monthly, "monthly"); renderStepsRace("monthly"); renderRecoveryScatter(); }
   else if (activePeriodKey === "season") renderSeason();
   else { renderHRChart(currentDay); renderBatteryChart(currentDay); renderSleepChart(currentDay); }
 }
