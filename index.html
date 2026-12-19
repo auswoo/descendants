@@ -294,6 +294,10 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
   transform:translateX(-50%);width:30px;height:2px;background:var(--accent)}
 .bottom-tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .app-view .board:first-child{margin-top:26px}
+.record-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.record-label{font-size:15px;font-weight:600;color:var(--ink)}
+.record-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.record-val{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #view-rankings .daylabel{margin-top:20px}
 #view-rankings .vs-picker{margin-top:22px}
 .no-data-row{color:var(--muted);font-size:14px;padding:12px 0 12px 14px;border-bottom:1px solid var(--line)}
@@ -564,6 +568,11 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
     <div id="charts-season" class="hidden"><div id="season-chart"></div></div>
   </section>
 
+  <section id="view-records" class="app-view hidden" aria-label="Records">
+    <div class="board"><h2>Records</h2><div id="records-list"></div>
+    <p class="bb-legend">All-time bests since Oct 26, 2026. Ella counts for steps.</p></div>
+  </section>
+
   <p class="sub" id="sub-line" hidden>Oct 29&ndash;Nov 4, 2026</p>
   <button id="info-btn" class="info-btn" hidden aria-expanded="false" aria-controls="info-panel" title="How the numbers are computed">How it works</button>
 
@@ -585,6 +594,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
   <button type="button" data-view="tree" class="active" role="tab" aria-selected="true">Tree</button>
   <button type="button" data-view="rankings" role="tab" aria-selected="false">Rankings</button>
   <button type="button" data-view="charts" role="tab" aria-selected="false">Charts</button>
+  <button type="button" data-view="records" role="tab" aria-selected="false">Records</button>
 </nav>
 
 <div id="person-backdrop" class="person-backdrop hidden">
@@ -2058,6 +2068,8 @@ function writeHash(push) {
 }
 const PERIOD_LABELS = { "today": "Today", "yesterday": "Yesterday", "week": "Week", "month": "Month", "all-time": "All time", "versus": "Versus" };
 function syncPeriodPicker() {
+  const picker = document.querySelector(".period-picker");
+  if (picker) picker.style.visibility = activeView === "records" ? "hidden" : "";
   const ui = periodUiKey();
   const label = document.getElementById("period-chip-label");
   if (label) label.textContent = PERIOD_LABELS[ui] || "Today";
@@ -2114,14 +2126,74 @@ function setPeriod(ui, push) {
   if (activeView === "charts") renderChartsForPeriod();
   writeHash(push);
 }
+function renderRecords() {
+  const el = document.getElementById("records-list");
+  if (!el) return;
+  const best = (people, key) => {
+    let b = null;
+    people.forEach((pp) => {
+      (pp[key] || []).forEach((v, d) => {
+        if (v != null && (!b || v > b.v)) b = { name: pp.name, v, d };
+      });
+    });
+    return b;
+  };
+  const rows = [];
+  const add = (label, b, fmtV) => {
+    if (b) rows.push({ label, sub: b.name + " \u00b7 " + DAYS[b.d], val: fmtV(b.v) });
+  };
+  const num = (v) => Math.round(v).toLocaleString("en-US");
+  add("Most steps in a day", best(PEOPLE, "steps"), num);
+  add("Best sleep", best(MEMBERS, "sleep"), num);
+  add("Best recovery", best(MEMBERS, "recovery"), num);
+  add("Highest strain", best(MEMBERS, "strain"), (v) => v.toFixed(1));
+  add("Highest HRV", best(MEMBERS, "hrv"), num);
+  // Most points in a day + longest solo-win streak (members, data days only)
+  let bestPts = null; const streak = {}; const bestStreak = {};
+  for (let d = 0; d <= LAST; d++) {
+    const pts = dailyPointsFor(d);
+    const withData = MEMBERS.filter((pp) =>
+      ["steps", "sleep", "recovery", "strain"].some((k) => pp[k] && pp[k][d] != null));
+    if (withData.length < 2) continue;
+    const top = Math.max(...withData.map((pp) => pts[pp.name]));
+    const winners = withData.filter((pp) => pts[pp.name] === top);
+    withData.forEach((pp) => {
+      if (!bestPts || pts[pp.name] > bestPts.v) bestPts = { name: pp.name, v: pts[pp.name], d };
+    });
+    MEMBERS.forEach((pp) => {
+      const won = winners.length === 1 && winners[0] === pp;
+      streak[pp.name] = won ? (streak[pp.name] || 0) + 1 : 0;
+      if (!bestStreak[pp.name] || streak[pp.name] > bestStreak[pp.name].v)
+        bestStreak[pp.name] = { name: pp.name, v: streak[pp.name], d };
+    });
+  }
+  add("Most points in a day", bestPts, (v) => v + " / 12");
+  const bs = Object.values(bestStreak).sort((a, b) => b.v - a.v)[0];
+  if (bs && bs.v > 0) rows.push({ label: "Longest win streak", sub: bs.name + " \u00b7 ended " + DAYS[bs.d], val: bs.v + (bs.v === 1 ? " day" : " days") });
+  // Biggest family steps day
+  let fam = null;
+  for (let d = 0; d <= LAST; d++) {
+    const vals = PEOPLE.map((pp) => pp.steps ? pp.steps[d] : null).filter((v) => v != null);
+    if (vals.length >= 3) {
+      const total = vals.reduce((a, b) => a + b, 0);
+      if (!fam || total > fam.v) fam = { name: vals.length + " people", v: total, d };
+    }
+  }
+  add("Biggest family steps day", fam, num);
+  el.innerHTML = rows.map((r) =>
+    '<div class="record-row"><div><div class="record-label">' + r.label +
+    '</div><div class="record-sub">' + r.sub + '</div></div>' +
+    '<div class="record-val">' + r.val + '</div></div>').join("");
+}
+
 function setView(view, push) {
-  if (!["tree", "rankings", "charts"].includes(view)) view = "tree";
+  if (!["tree", "rankings", "charts", "records"].includes(view)) view = "tree";
   if (typeof closePerson === "function" && openPersonName) closePerson();
   const pm = document.getElementById("period-menu");
   if (pm) { pm.hidden = true; pm.classList.remove("hidden"); }
   window.scrollTo(0, 0);
   activeView = view;
-  ["tree", "rankings", "charts"].forEach((v) => {
+  ["tree", "rankings", "charts", "records"].forEach((v) => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
   });
   document.querySelectorAll(".view-switcher button").forEach((btn) => {
@@ -2134,6 +2206,8 @@ function setView(view, push) {
   if (view === "charts" && activePeriodKey === "versus") setPeriod("today", push);
   syncPeriodPicker();
   if (view === "charts") requestAnimationFrame(renderChartsForPeriod);
+  if (view === "records") renderRecords();
+  if (window.__renderHero) window.__renderHero();
   writeHash(push);
 }
 function stateFromHash() {
@@ -2146,7 +2220,7 @@ function stateFromHash() {
   const oldMap = { daily: "today", weekly: "week", monthly: "month", season: "all-time", versus: "versus", avatars: "today" };
   const oldViews = { overview: "tree", details: "rankings" };
   parts.forEach((part) => {
-    if (["tree", "rankings", "charts"].includes(part)) view = part;
+    if (["tree", "rankings", "charts", "records"].includes(part)) view = part;
     else if (oldViews[part]) view = oldViews[part];
     else if (PERIOD_UI_TO_KEY[part]) ui = part;
     else if (oldMap[part]) ui = oldMap[part];
@@ -3379,7 +3453,8 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         var view = activeViewUi();
         var line = null;
         window.__headlineLeaderNote = null;
-        if (view === "charts") line = chartsTitle(ui);
+        if (view === "records") line = "The record book.";
+        else if (view === "charts") line = chartsTitle(ui);
         else if (ui === "versus") line = versusSentence();
         else line = periodSentence(ui);
         var dyn = document.getElementById("hero-dynamic");
@@ -3398,6 +3473,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
       } catch (e) { /* fallback headline stays; board unaffected */ }
     }
 
+    window.__renderHero = renderHero;
     function renderHero() {
       renderHeadline();
       var period = activePeriod();
