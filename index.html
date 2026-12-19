@@ -548,11 +548,12 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
     <div id="charts-weekly" class="hidden">
     <div class="board"><h2>Week trends</h2><div id="trend-buttons" class="daytoggle"></div><div id="trend-chart"></div><div id="trend-tooltip" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
     <div class="board"><h2>Cumulative steps race</h2><div id="race-chart-weekly"></div><p class="bb-legend">Running total this week.</p></div>
+    <div class="board"><h2>Consistency</h2><div id="heatmap-chart-weekly"></div><p class="bb-legend" id="heatmap-tip-weekly">Darker = more points that day. Tap a square.</p></div>
     </div>
     <div id="charts-monthly" class="hidden">
     <div class="board"><h2>Month trends</h2><div id="trend-buttons-monthly" class="daytoggle"></div><div id="trend-chart-monthly"></div><div id="trend-tooltip-monthly" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
     <div class="board"><h2>Cumulative steps race</h2><div id="race-chart-monthly"></div><p class="bb-legend">Running total, last 30 days.</p></div>
-    <div class="board"><h2>Consistency</h2><div id="heatmap-chart"></div><p class="bb-legend" id="heatmap-tip">Darker = more points that day. Tap a square.</p></div>
+    <div class="board"><h2>Consistency</h2><div id="heatmap-chart-monthly"></div><p class="bb-legend" id="heatmap-tip-monthly">Darker = more points that day. Tap a square.</p></div>
     <div class="board"><h2>Recovery vs strain</h2><div id="scatter-chart"></div><p class="bb-legend">Each dot is a day: strain, then next morning&rsquo;s recovery. Lower right = paid for it.</p></div>
     </div>
     <div id="charts-season" class="hidden"><div id="season-chart"></div></div>
@@ -1144,12 +1145,13 @@ function dailyPointsFor(dayIdx) {
   });
   return pts;
 }
-function renderHeatmap() {
-  const el = document.getElementById("heatmap-chart");
+function renderHeatmap(view) {
+  const el = document.getElementById(view === "weekly" ? "heatmap-chart-weekly" : "heatmap-chart-monthly");
   if (!el) return;
-  const days = DAYS.length;
-  const ptsByDay = [];
-  for (let d = 0; d < days; d++) ptsByDay.push(dailyPointsFor(d));
+  const idxs = trendIdxs(view);
+  const days = idxs.length;
+  const ptsByDay = {};
+  idxs.forEach((d) => { ptsByDay[d] = dailyPointsFor(d); });
   const hasData = (p, d) => ["steps", "sleep", "recovery", "strain"].some((k) => p[k] && p[k][d] != null);
   const ellaShade = (d) => {
     const ella = PEOPLE.find((p) => p.guest);
@@ -1158,10 +1160,10 @@ function renderHeatmap() {
     const rank = vals.indexOf(ella.steps[d]) + 1;
     return Math.max(0, 13 - rank * 2);
   };
-  let html = '<div style="display:grid;grid-template-columns:52px repeat(' + days + ',1fr);gap:2px;align-items:center">';
+  let html = '<div style="display:grid;grid-template-columns:52px repeat(' + days + ',1fr);gap:2px;align-items:center' + (view === "weekly" ? ';max-width:440px' : '') + '">';
   PEOPLE.forEach((p) => {
     html += '<div style="font-size:12px;color:var(--muted)">' + p.name + '</div>';
-    for (let d = 0; d < days; d++) {
+    idxs.forEach((d) => {
       let val = null, label = "";
       if (p.guest) {
         val = ellaShade(d);
@@ -1176,11 +1178,11 @@ function renderHeatmap() {
         ? "transparent;border:1px solid var(--border)"
         : "background:var(--accent);opacity:" + (0.12 + (val / 12) * 0.88).toFixed(2);
       html += '<button type="button" class="heat-cell" data-label="' + label + '" aria-label="' + label + '" style="aspect-ratio:1;border-radius:2px;padding:0;cursor:pointer;' + bg + '"></button>';
-    }
+    });
   });
   html += '</div>';
   el.innerHTML = html;
-  const tip = document.getElementById("heatmap-tip");
+  const tip = document.getElementById(view === "weekly" ? "heatmap-tip-weekly" : "heatmap-tip-monthly");
   el.querySelectorAll(".heat-cell").forEach((c) => {
     c.addEventListener("click", () => { if (tip) tip.textContent = c.dataset.label; });
   });
@@ -1940,8 +1942,8 @@ function syncChartPanels() {
 function renderChartsForPeriod() {
   // Re-render on entering Charts / changing period so SVG sizing and
   // the selected day are always right after being hidden.
-  if (activePeriodKey === "weekly") { renderTrendChart(currentTrend.weekly, "weekly"); renderStepsRace("weekly"); }
-  else if (activePeriodKey === "monthly") { renderTrendChart(currentTrend.monthly, "monthly"); renderStepsRace("monthly"); renderHeatmap(); renderRecoveryScatter(); }
+  if (activePeriodKey === "weekly") { renderTrendChart(currentTrend.weekly, "weekly"); renderStepsRace("weekly"); renderHeatmap("weekly"); }
+  else if (activePeriodKey === "monthly") { renderTrendChart(currentTrend.monthly, "monthly"); renderStepsRace("monthly"); renderHeatmap("monthly"); renderRecoveryScatter(); }
   else if (activePeriodKey === "season") renderSeason();
   else { renderHRChart(currentDay); renderBatteryChart(currentDay); renderSleepChart(currentDay); }
 }
