@@ -683,9 +683,6 @@ function strainPanel(p, i) {
     + "<div><b>Steps:</b> " + (p.steps[i] == null ? "—" : fmt(p.steps[i])) + "</div>";
 }
 
-function rhrPanel(p) {
-  return "<div><b>Resting HR Oct 19&ndash;25:</b> " + p.rhr.map(show).join(" &middot; ") + "</div>";
-}
 
 function weeklyStepsPanel(p) {
   const w = p.weekly;
@@ -701,9 +698,6 @@ function weeklyRecoveryPanel(p) {
   return "<div><b>Recovery " + DAYS[WEEK_START] + "&ndash;" + DAYS[LAST] + ":</b> " + p.recovery.slice(WEEK_START).map(show).join(" &middot; ") + "</div>";
 }
 
-function weeklyRhrPanel(p) {
-  return "<div><b>Resting HR Oct 19&ndash;25:</b> " + p.rhr.map(show).join(" &middot; ") + "</div>";
-}
 
 function weeklyStrainPanel(p) {
   const daily = (p.strain || []).slice(WEEK_START).map(show).join(" &middot; ");
@@ -1559,7 +1553,7 @@ function renderMonthly() {
     + '<div class="summary-row"><span class="summary-label">Overall</span><span class="summary-leader">' + overallLeaders.join(" & ") + " " + topPts + "/12</span></div>";
 }
 
-document.getElementById("info-daily-weekly").innerHTML = "<b>Periods:</b> Today (partial) or Yesterday (last full day). Week = this week (Mon&ndash;Sun). Month = last 30 days. All time = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them (Tree/Rankings only; selectors in Rankings). <b>Views:</b> Tree = family tree and big stat. Rankings = points, then the full boards. Charts = heart rate, Body Battery, Right Now, sleep schedule and trends.";
+document.getElementById("info-daily-weekly").innerHTML = "<b>Periods:</b> Today (partial) or Yesterday (last full day). Week = this week (Mon&ndash;Sun). Month = last 30 days. All time = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them (Tree/Rankings only; selectors in Rankings). <b>Views:</b> Tree = family tree and big stat. Rankings = points, then the full boards. Charts = sleep schedule, heart rate, Body Battery, Right Now, trends, steps race and recovery vs strain.";
 if (META.live) {
   document.getElementById("sub-line").textContent = DAYS[LAST] + ", " + META.endDate.slice(0, 4);
   document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health (iPhone) steps. Refreshes every 30 minutes.";
