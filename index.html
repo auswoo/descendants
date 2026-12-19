@@ -2246,7 +2246,6 @@ function renderRecords() {
         bestStreak[pp.name] = { name: pp.name, v: streak[pp.name], d };
     });
   }
-  add("Most points in a day", bestPts, (v) => v + " / 12");
   const bsAll = Object.values(bestStreak).sort((a, b) => b.v - a.v);
   const bs = bsAll[0];
   if (bs && bs.v > 0) {
