@@ -2234,9 +2234,12 @@ function renderRecords() {
         closest = { rel, gap, label, holder: bestBy[0].name, chaser: bestBy[1].name };
     }
   });
-  if (closest) candidates.push(closest.chaser + " is " +
-    Math.round(closest.gap).toLocaleString("en-US") + " off " + closest.holder +
-    "'s " + closest.label + " record. So close it's rude.");
+  if (closest) candidates.push(closest.gap < 0.5
+    ? closest.chaser + " is tied with " + closest.holder + " on the " +
+      closest.label + " record. Sharing is caring, apparently."
+    : closest.chaser + " is " +
+      Math.round(closest.gap).toLocaleString("en-US") + " off " + closest.holder +
+      "'s " + closest.label + " record. So close it's rude.");
   const zeroHolders = PEOPLE.filter((pp) => !counts[pp.name]).map((pp) => pp.name);
   if (zeroHolders.length) candidates.push(pick(zeroHolders, 3) +
     " holds zero records. A minimalist.");
