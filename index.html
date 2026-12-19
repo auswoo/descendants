@@ -1037,7 +1037,7 @@ function renderTrendChart(metric, view) {
       const di = idxs[pos];
       const guide = svgEl.querySelector("#trend-guide");
       if (guide) { guide.setAttribute("x1", x(pos)); guide.setAttribute("x2", x(pos)); guide.style.display = "block"; }
-      tip.innerHTML = "<b>" + DAYS[di] + "</b> &nbsp; " + PEOPLE.map((p) => {
+      tip.innerHTML = "<b>" + DAYS[di] + "</b> &nbsp; " + PEOPLE.filter((p) => cfg.get(p, di) != null).map((p) => {
         const col = CHART_COLORS[p.name] || ACCENT;
         return '<span style="color:' + col + '">\u25cf</span> ' + p.name + ' ' + fmtTrend(cfg.get(p, di));
       }).join(" &nbsp; ");
