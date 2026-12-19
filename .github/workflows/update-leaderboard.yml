@@ -74,6 +74,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.js seasons.js
+          if [ -f history.js ]; then git add history.js; fi
           # ella_steps.json does not exist until Ella's first push.
           if [ -f ella_steps.json ]; then git add ella_steps.json; fi
           if git diff --cached --quiet; then
