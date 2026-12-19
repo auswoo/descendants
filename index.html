@@ -565,15 +565,11 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
   <div id="info-backdrop" class="info-backdrop hidden">
   <div id="info-panel" class="info-sheet" role="dialog" aria-modal="true" aria-label="How the numbers are computed">
     <div class="info-sheet-head"><h3>How the numbers are computed</h3><button id="info-close" class="info-close" aria-label="Close">×</button></div>
-    <p><b>Recovery (Est.)</b> = 50% sleep + 30% HRV + 20% Body Battery charged. HRV = 50 + (last night's HRV &minus; 30-day avg) &times; 2, clamped to 0&ndash;100.</p>
-<p><b>Strain (Est.)</b> = min(21, HR load + min(5, steps &divide; 2000)). HR load = min(15, &Sigma; max(0, HR &minus; resting) &times; min &divide; 3000).</p>
-<p><b>Jadon (Whoop):</b> recovery = 62.5% sleep + 37.5% HRV &mdash; Whoop has no Body Battery, so that term is left out and the other two are rescaled. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score.</p>
-<p><b>Jacob (Whoop):</b> same formulas as Jadon &mdash; recovery = 62.5% sleep + 37.5% HRV, no Body Battery term. Strain is recomputed from his cycle&rsquo;s average heart rate, not Whoop&rsquo;s own strain score. Data from Dec 11, 2026 onward.</p>
-<p><b>Ella &mdash; Apple Health (iPhone), guest:</b> steps + distance only, ranked on the Today/Yesterday/Week/Month steps boards. She is a true guest &mdash; no overall or Lifetime points, and her steps placement does not take points from anyone else.</p>
-<p><b>Rankings:</b> higher wins, #1 is green. <b>Overall:</b> 3/2/1 pts per board, ties share, max 12 &mdash; except Lifetime, where the strip shows total points. <b>Streaks:</b> consecutive solo wins only; a tie week breaks it.</p>
-<p>~ = partial day. &mdash; = nothing recorded, not zero. Averages use recorded days only. (Est.) = modeled, not a Garmin or Whoop score.</p>
-<p id="info-daily-weekly"><b>Tabs:</b> Daily = today (partial) or yesterday (last full day). Weekly = this week (Mon&ndash;Sun). Monthly = last 30 days. Lifetime = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them.</p>
-<p id="info-data"><b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health (iPhone) steps. Refreshes every 30 minutes.</p>
+    <p><b>Recovery (Est.)</b> = 50% sleep + 30% HRV + 20% Body Battery charged. <b>Strain (Est.)</b> = HR load + steps bonus, capped at 21. Both are modeled, not Garmin or Whoop scores.</p>
+<p><b>Jadon &amp; Jacob (Whoop, since Dec 11, 2026):</b> no Body Battery, so recovery rescales to sleep + HRV. Strain is recomputed from average heart rate, not Whoop&rsquo;s score.</p>
+<p><b>Ella (Apple Health, guest):</b> steps + distance only. Ranked on steps boards, but no points and takes none from anyone.</p>
+<p><b>Points:</b> 3/2/1 per board, ties share, max 12. All time = week wins since Oct 26, 2026. Streaks need solo wins; a tie breaks them.</p>
+<p>&mdash; = nothing recorded, not zero. Averages use recorded days only. Refreshes every 30 minutes.</p>
   </div>
   </div>
 
@@ -1679,11 +1675,9 @@ function renderMonthly() {
     + '<div class="summary-row"><span class="summary-label">Overall</span><span class="summary-leader">' + overallLeaders.join(" & ") + " " + topPts + "/12</span></div>";
 }
 
-document.getElementById("info-daily-weekly").innerHTML = "<b>Periods:</b> Today (partial) or Yesterday (last full day). Week = this week (Mon&ndash;Sun). Month = last 30 days. All time = Monday&ndash;Sunday week wins since Oct 26, 2026. Versus = pick two people and compare them (Tree/Rankings only; selectors in Rankings). <b>Views:</b> Tree = family tree and big stat. Rankings = points, then the full boards. Charts = sleep schedule, heart rate, Body Battery, Right Now, trends, steps race and recovery vs strain.";
 if (META.live) {
   document.getElementById("sub-line").textContent = DAYS[LAST] + ", " + META.endDate.slice(0, 4);
-  document.getElementById("info-data").innerHTML = "<b>Data:</b> Garmin Personal API + Whoop + Ella&rsquo;s Apple Health (iPhone) steps. Refreshes every 30 minutes.";
-}
+  }
 const peopleStrip = document.createElement("div");
 peopleStrip.className = "people-strip";
   // Points strip sits at the top of Rankings, above the boards.
