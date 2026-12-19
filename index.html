@@ -1064,7 +1064,7 @@ function renderStepsRace(view) {
     });
     return { name: p.name, col: CHART_COLORS[p.name] || ACCENT, pts: pts };
   }).filter((sr) => sr.pts[n - 1] > 0);
-  const yMax = Math.ceil(Math.max(...series.map((sr) => sr.pts[n - 1])) / 50000) * 50000 || 50000;
+  const yMax = series.length ? (Math.ceil(Math.max(...series.map((sr) => sr.pts[n - 1])) / 50000) * 50000 || 50000) : 50000;
   const W = 600, H = shortLandscape() ? 140 : 220, PL = 52, PR = 86, PT = 10, PB = 24;
   const x = (pos) => PL + (n === 1 ? 0 : pos / (n - 1)) * (W - PL - PR);
   const y = (v) => PT + (1 - v / yMax) * (H - PT - PB);
@@ -1211,7 +1211,7 @@ function renderSleepDebt() {
     }
     return { name: p.name, col: CHART_COLORS[p.name] || ACCENT, debt: debt, nights: nights };
   }).filter((r) => r.nights > 0).sort((a, b) => b.debt - a.debt);
-  const max = Math.max(1, ...rows.map((r) => r.debt));
+  const max = rows.length ? Math.max(1, ...rows.map((r) => r.debt)) : 1;
   el.innerHTML = rows.map((r) =>
     '<div style="display:grid;grid-template-columns:52px 1fr 86px;gap:8px;align-items:center;margin:6px 0">'
     + '<div style="font-size:12px;color:var(--muted)">' + r.name + '</div>'
