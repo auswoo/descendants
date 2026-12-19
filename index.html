@@ -1044,7 +1044,7 @@ function renderTrendChart(metric, view) {
       if (guide) guide.style.display = "none";
       tip.textContent = "Tap or drag the chart to compare a day.";
     };
-    svgEl.addEventListener("pointerleave", clearTip);
+    svgEl.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") clearTip(); });
     document.addEventListener("pointerdown", (e) => {
       if (!svgEl.contains(e.target)) clearTip();
     });
