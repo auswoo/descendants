@@ -1349,6 +1349,54 @@ def rollup_seasons(people, dates, today_pt, path="seasons.js"):
     return added
 
 
+HISTORY_KEYS = ("steps", "sleep", "recovery", "strain", "sleepStart", "sleepEnd")
+
+def archive_history(people, dates, path="history.js"):
+    """Merge the current 30-day window into history.js, a permanent
+    daily archive so Records survive the rolling window. Non-null
+    values overwrite (backfill corrections); nulls never erase."""
+    hist = {"days": [], "people": {}}
+    try:
+        with open(path) as f:
+            text = f.read()
+        m = re.search(r"window\.HISTORY_DATA\s*=\s*(\{.*\});", text, re.S)
+        if m:
+            hist = json.loads(m.group(1))
+    except (OSError, ValueError):
+        pass
+    days = sorted(set(hist.get("days", [])) | {d.isoformat() for d in dates})
+    idx = {d: i for i, d in enumerate(days)}
+    out_people = {}
+    for name, old in hist.get("people", {}).items():
+        entry = {"guest": bool(old.get("guest"))}
+        for key in HISTORY_KEYS:
+            arr = [None] * len(days)
+            for d, v in zip(hist.get("days", []), old.get(key, [])):
+                if d in idx:
+                    arr[idx[d]] = v
+            entry[key] = arr
+        out_people[name] = entry
+    for person in people:
+        entry = out_people.setdefault(person["name"], {
+            "guest": bool(person.get("guest")),
+            **{key: [None] * len(days) for key in HISTORY_KEYS}})
+        entry["guest"] = bool(person.get("guest"))
+        for key in HISTORY_KEYS:
+            for d, v in zip(dates, person.get(key, [])):
+                if v is not None:
+                    entry[key][idx[d.isoformat()]] = v
+    hist = {"days": days, "people": out_people}
+    tmp_path = path + ".tmp"
+    with open(tmp_path, "w") as f:
+        f.write("window.HISTORY_DATA = ")
+        json.dump(hist, f, indent=1)
+        f.write(";\n")
+    os.replace(tmp_path, path)
+    print("history archive: %d days (%s to %s)"
+          % (len(days), days[0], days[-1]), file=sys.stderr)
+    return hist
+
+
 def main():
     today_pt = datetime.datetime.now(PT).date()
     dates = [today_pt - datetime.timedelta(days=29 - i) for i in range(30)]
@@ -1446,6 +1494,11 @@ def main():
         f.write(";\n")
     os.replace(tmp_path, "data.js")
     print("wrote data.js for %s to %s" % (start, end), file=sys.stderr)
+    try:
+        archive_history(people, dates)
+    except Exception as e:
+        print("history archive failed: %s (data.js still written)" % e,
+              file=sys.stderr)
     try:
         rollup_seasons(people, dates, today_pt)
     except Exception as e:
