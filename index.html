@@ -2899,7 +2899,7 @@ else window.addEventListener("load", a2hsStart);
       var normal = first + " " + lastPart;
       // History-driven specials (daily periods only): streaks,
       // rank movement, unusual combos, steps vs own average,
-      // late-night starts. One joke max; specials replace the
+      // One joke max; specials replace the
       // normal headline about a third of the time when present.
       if (dayIdx != null && dayIdx > 0) {
         var specials = [];
@@ -2972,15 +2972,6 @@ else window.addEventListener("load", a2hsStart);
             + ") on the worst sleep (" + Math.round(bestSteps.sleep[dayIdx])
             + "). Running on fumes.");
         }
-        // Late-night start: sleep began between 2am and 5am.
-        MEMBERS.forEach(function (pp) {
-          var ss = pp.sleepStart ? pp.sleepStart[dayIdx] : null;
-          if (ss != null && ss >= 120 && ss <= 300) {
-            var hh = Math.floor(ss / 60), mm = ss % 60;
-            specials.push(pp.name + " went to sleep at " + hh + ":"
-              + (mm < 10 ? "0" : "") + mm + "am. The leaderboard has questions.");
-          }
-        });
         specials = specials.filter(function (v, i) {
           return specials.indexOf(v) === i;
         });
