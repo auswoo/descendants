@@ -554,6 +554,9 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
     <div class="board"><h2>Month trends</h2><div id="trend-buttons-monthly" class="daytoggle"></div><div id="trend-chart-monthly"></div><div id="trend-tooltip-monthly" class="trend-tooltip">Tap or drag the chart to compare a day.</div></div>
     <div class="board"><h2>Cumulative steps race</h2><div id="race-chart-monthly"></div><p class="bb-legend">Running total, last 30 days.</p></div>
     <div class="board"><h2>Consistency</h2><div id="heatmap-chart-monthly"></div><p class="bb-legend" id="heatmap-tip-monthly">Darker = more points that day. Tap a square.</p></div>
+    <div class="board"><h2>Sleep debt</h2><div id="sleep-debt-chart"></div><p class="bb-legend">Hours under 8h a night, last 30 days.</p></div>
+    <div class="board"><h2>Bedtime drift</h2><div id="bedtime-chart"></div><p class="bb-legend">Sleep start each night, last 30 days.</p></div>
+    <div class="board"><h2>Steps distribution</h2><div id="steps-dist-chart"></div><p class="bb-legend">Days in each step range, last 30 days.</p></div>
     <div class="board"><h2>Recovery vs strain</h2><div id="scatter-chart"></div><p class="bb-legend">Each dot is a day: strain, then next morning&rsquo;s recovery. Lower right = paid for it.</p></div>
     </div>
     <div id="charts-season" class="hidden"><div id="season-chart"></div></div>
@@ -1185,6 +1188,88 @@ function renderHeatmap(view) {
   document.addEventListener("pointerdown", (e) => {
     if (!el.contains(e.target) && tip) tip.textContent = "Darker = more points that day. Tap a square.";
   });
+}
+
+function sleepDurationMin(p, d) {
+  const ss = p.sleepStart ? p.sleepStart[d] : null;
+  const se = p.sleepEnd ? p.sleepEnd[d] : null;
+  if (ss == null || se == null) return null;
+  let dur = se - ss;
+  if (dur <= 0) dur += 1440;
+  return dur > 0 && dur < 1080 ? dur : null;
+}
+function renderSleepDebt() {
+  const el = document.getElementById("sleep-debt-chart");
+  if (!el) return;
+  const rows = MEMBERS.map((p) => {
+    let debt = 0, nights = 0;
+    for (let d = 0; d < DAYS.length; d++) {
+      const dur = sleepDurationMin(p, d);
+      if (dur == null) continue;
+      nights += 1;
+      debt += Math.max(0, 480 - dur) / 60;
+    }
+    return { name: p.name, col: CHART_COLORS[p.name] || ACCENT, debt: debt, nights: nights };
+  }).filter((r) => r.nights > 0).sort((a, b) => b.debt - a.debt);
+  const max = Math.max(1, ...rows.map((r) => r.debt));
+  el.innerHTML = rows.map((r) =>
+    '<div style="display:grid;grid-template-columns:52px 1fr 86px;gap:8px;align-items:center;margin:6px 0">'
+    + '<div style="font-size:12px;color:var(--muted)">' + r.name + '</div>'
+    + '<div style="height:16px;border-radius:3px;background:var(--surface-muted,rgba(128,128,128,.15))"><div style="height:100%;border-radius:3px;width:' + (r.debt / max * 100) + '%;background:' + r.col + '"></div></div>'
+    + '<div style="font-size:12px;text-align:right">' + r.debt.toFixed(1) + 'h \u00b7 ' + r.nights + ' nights</div></div>').join("");
+}
+function renderBedtimeDrift() {
+  const el = document.getElementById("bedtime-chart");
+  if (!el) return;
+  const W = 600, H = 220, PL = 44, PR = 16, PT = 10, PB = 24;
+  const mapMin = (m) => (m >= 1080 ? m - 1080 : m + 360);
+  const yMax = 600;
+  const x = (d) => PL + (d / (DAYS.length - 1)) * (W - PL - PR);
+  const y = (v) => PT + (v / yMax) * (H - PT - PB);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">';
+  [1080, 0, 120, 240].forEach((m) => {
+    const v = mapMin(m);
+    svg += '<line x1="' + PL + '" y1="' + y(v) + '" x2="' + (W - PR) + '" y2="' + y(v) + '" stroke="' + CHART_GRID_SOFT + '"/>';
+    svg += '<text x="' + (PL - 4) + '" y="' + (y(v) + 4) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="end">' + fmtClock(m) + '</text>';
+  });
+  for (let d = 0; d < DAYS.length; d += 5) {
+    svg += '<text x="' + x(d) + '" y="' + (H - 6) + '" fill="' + CHART_TEXT + '" font-size="11" text-anchor="middle">' + DAYS[d] + '</text>';
+  }
+  MEMBERS.forEach((p) => {
+    const col = CHART_COLORS[p.name] || ACCENT;
+    for (let d = 0; d < DAYS.length; d++) {
+      const ss = p.sleepStart ? p.sleepStart[d] : null;
+      if (ss == null) continue;
+      const v = mapMin(ss);
+      if (v > yMax) continue;
+      svg += '<circle cx="' + x(d) + '" cy="' + y(v) + '" r="3.5" fill="' + col + '" fill-opacity="0.6"/>';
+    }
+  });
+  svg += '</svg>';
+  const legend = MEMBERS.map((p) => '<span style="color:' + (CHART_COLORS[p.name] || ACCENT) + '">\u25cf</span> ' + p.name).join(" &nbsp; ");
+  el.innerHTML = svg + '<p class="bb-legend">' + legend + '</p>';
+}
+function renderStepsDist() {
+  const el = document.getElementById("steps-dist-chart");
+  if (!el) return;
+  const bins = [[0, 5000, "<5k"], [5000, 10000, "5–10k"], [10000, 15000, "10–15k"], [15000, 20000, "15–20k"], [20000, Infinity, "20k+"]];
+  let html = '<div style="display:grid;grid-template-columns:52px repeat(5,1fr);gap:2px;align-items:end">';
+  html += '<div></div>' + bins.map((b) => '<div style="font-size:11px;color:var(--muted);text-align:center">' + b[2] + '</div>').join("");
+  PEOPLE.forEach((p) => {
+    const counts = bins.map(() => 0);
+    (p.steps || []).forEach((v) => {
+      if (v == null) return;
+      const i = bins.findIndex((b) => v >= b[0] && v < b[1]);
+      if (i >= 0) counts[i] += 1;
+    });
+    const max = Math.max(1, ...counts);
+    html += '<div style="font-size:12px;color:var(--muted)">' + p.name + '</div>';
+    counts.forEach((c) => {
+      html += '<div title="' + p.name + ": " + c + ' days" style="height:' + (6 + c / max * 34) + 'px;border-radius:3px 3px 0 0;background:' + (CHART_COLORS[p.name] || ACCENT) + ';opacity:' + (c ? 0.9 : 0.15) + ';display:flex;align-items:flex-start;justify-content:center"><span style="font-size:11px;color:var(--text)">' + (c || "") + '</span></div>';
+    });
+  });
+  html += '</div>';
+  el.innerHTML = html;
 }
 function deltaHtml(curr, prev, label, format) {
   if (curr == null || prev == null) return "";
@@ -1997,7 +2082,7 @@ function renderChartsForPeriod() {
   // Re-render on entering Charts / changing period so SVG sizing and
   // the selected day are always right after being hidden.
   if (activePeriodKey === "weekly") { renderTrendChart(currentTrend.weekly, "weekly"); renderStepsRace("weekly"); renderHeatmap("weekly"); }
-  else if (activePeriodKey === "monthly") { renderTrendChart(currentTrend.monthly, "monthly"); renderStepsRace("monthly"); renderHeatmap("monthly"); renderRecoveryScatter(); }
+  else if (activePeriodKey === "monthly") { renderTrendChart(currentTrend.monthly, "monthly"); renderStepsRace("monthly"); renderHeatmap("monthly"); renderSleepDebt(); renderBedtimeDrift(); renderStepsDist(); renderRecoveryScatter(); }
   else if (activePeriodKey === "season") renderSeason();
   else { renderHRChart(currentDay); renderBatteryChart(currentDay); renderSleepChart(currentDay); }
 }
