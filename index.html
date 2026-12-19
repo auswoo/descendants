@@ -2182,9 +2182,13 @@ function renderWeekRecap() {
     ...crowns.map((c) => [c.label + " crown", c.name + " \u00b7 " +
       (c.label === "Steps" ? num(c.v) : c.label === "Strain" ? c.v.toFixed(1) : Math.round(c.v))])
   ];
+  const lastPerson = MEMBERS.find((pp) => pp.name === last.name);
+  const lastDays = idxs.filter((d) =>
+    ["steps", "sleep", "recovery", "strain"].some((k) => lastPerson[k] && lastPerson[k][d] != null)).length;
   el.innerHTML = '<div class="recap"><h2>The week, wrapped</h2>' +
     '<p class="recap-line">' + winner.name + " takes the week with " + winner.pts +
-    " points. " + last.name + " brought up the rear with " + last.pts + ".</p>" +
+    " points." + (lastDays >= 7
+      ? " " + last.name + " brought up the rear with " + last.pts + "." : "") + "</p>" +
     rows.map((r) => '<div class="record-row"><div class="record-label">' + r[0] +
       '</div><div class="record-sub">' + r[1] + "</div></div>").join("") + "</div>";
   el.classList.remove("hidden");
