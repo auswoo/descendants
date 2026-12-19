@@ -179,7 +179,7 @@
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
-.wrap{max-width:760px;padding:18px 22px calc(52px + env(safe-area-inset-bottom));padding-top:calc(18px + env(safe-area-inset-top))}
+.wrap{max-width:760px;padding:18px 22px calc(56px + env(safe-area-inset-bottom));padding-top:calc(18px + env(safe-area-inset-top))}
 ::selection{background:rgba(36,56,230,.16)}
 a{color:var(--accent)}
 
@@ -3068,7 +3068,13 @@ else window.addEventListener("load", a2hsStart);
           pts[e.name] += lastPts;
         });
       });
-      return MEMBERS.map(function (pp) {
+      // Exclude no-data people: a missing sync is not 0 points,
+      // so they cannot be last, streak, or rank-move in specials.
+      return MEMBERS.filter(function (pp) {
+        return ["recovery", "sleep", "steps", "strain"].some(function (key) {
+          return pp[key] && pp[key][dayIdx] != null;
+        });
+      }).map(function (pp) {
         return { person: pp, points: pts[pp.name] };
       }).sort(function (a, b) { return b.points - a.points; });
     }
@@ -3083,6 +3089,7 @@ else window.addEventListener("load", a2hsStart);
       var streak = 0;
       for (var d = dayIdx; d >= 0; d--) {
         var scored = headlineDailyPoints(d);
+        if (!scored.length) break;
         var top = scored[0].points;
         var bottom = scored[scored.length - 1].points;
         var mine = null;
@@ -3377,7 +3384,6 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         var upd = document.getElementById("hero-updated");
         if (upd && B.meta && B.meta.updatedTimePT) {
           upd.textContent = "Updated " + B.meta.updatedTimePT
-            + " \u00b7 " + (PERIOD_UI_LABEL[ui] || "Today")
             + (window.__headlineLeaderNote
               ? " \u00b7 " + window.__headlineLeaderNote : "");
           upd.hidden = false;
