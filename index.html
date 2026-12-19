@@ -690,7 +690,7 @@ function rhrPanel(p) {
 function weeklyStepsPanel(p) {
   const w = p.weekly;
   return "<div><b>Steps " + DAYS[WEEK_START] + "&ndash;" + DAYS[LAST] + ":</b> " + p.steps.slice(WEEK_START).map((s) => (s == null ? "—" : fmt(s))).join(" &middot; ") + "</div>"
-    + "<div><b>Total distance:</b> " + w.dist.toFixed(2) + " mi</div>";
+    + (w.dist ? "<div><b>Total distance:</b> " + w.dist.toFixed(2) + " mi</div>" : "");
 }
 
 function weeklySleepPanel(p) {
@@ -715,7 +715,7 @@ function weeklyStrainPanel(p) {
 function monthlyStepsPanel(p) {
   const w = p.monthly;
   return "<div><b>Steps " + DAYS[0] + "&ndash;" + DAYS[LAST] + ":</b> " + p.steps.map((s) => (s == null ? "—" : fmt(s))).join(" &middot; ") + "</div>"
-    + "<div><b>Total distance:</b> " + w.dist.toFixed(2) + " mi</div>";
+    + (w.dist ? "<div><b>Total distance:</b> " + w.dist.toFixed(2) + " mi</div>" : "");
 }
 
 function monthlySleepPanel(p) {
