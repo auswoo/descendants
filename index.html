@@ -1659,8 +1659,8 @@ function renderAvatars() {
     label.className = "label";
     const battPct = (battery === null || battery === undefined) ? 0 : Math.max(0, Math.min(100, battery));
     label.innerHTML = '<span class="name"><span class="dot" style="background:' + color + '"></span>' + p.name + '</span>'
-      + (p.guest
-        ? '<span class="batt">Apple Health (iPhone)</span>'
+      + (battery === null || battery === undefined
+        ? '<span class="batt">\u2014</span>'
         : '<span class="batt">' + show(battery) + '%</span>'
           + '<span class="battbar"><span class="battfill" style="width:' + battPct + '%;background:' + color + '"></span></span>');
     labelRow.appendChild(label);
