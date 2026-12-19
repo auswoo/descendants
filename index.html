@@ -188,7 +188,8 @@ a{color:var(--accent)}
 /* ---------- hero ---------- */
 .hero{padding:6px 0 0;text-align:left}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
-.hero-eyebrow{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.hero-eyebrow{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.hero-eyebrow img{width:20px;height:20px;border-radius:5px;display:block}
 .theme-icon-btn{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
   background:none;border:none;border-radius:50%;color:var(--muted);cursor:pointer;padding:0;margin:-6px -6px -6px 0}
 .theme-icon-btn:hover{color:var(--ink)}
@@ -452,7 +453,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <p class="hero-eyebrow">Descendants of the Great Great Grandma</p>
+      <p class="hero-eyebrow"><img src="icon.png" alt="">Descendants</p>
       <button type="button" id="theme-toggle-btn" class="theme-icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 0 0 11.1 11.1z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
@@ -1452,7 +1453,7 @@ function renderSeason() {
   if (weeks.length < 2) {
     chartHtml += '<p class="delta">Needs at least two completed weeks to draw the trend.</p>';
   } else {
-    const W = 520, H = 200, padL = 28, padR = 10, padT = 12, padB = 26;
+    const W = 520, H = 200, padL = 28, padR = 26, padT = 12, padB = 26;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     const n = weeks.length;
     const xs = weeks.map((w, i) => padL + (n > 1 ? i * plotW / (n - 1) : plotW / 2));
