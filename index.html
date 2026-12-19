@@ -2312,6 +2312,76 @@ function renderRecords() {
     sub: bestSleepDur.name + " \u00b7 " + DAYS[bestSleepDur.d],
     val: Math.floor(bestSleepDur.v / 60) + "h " + String(bestSleepDur.v % 60).padStart(2, "0") + "m" });
   add("Biggest family steps day", fam, num);
+
+  // Funny records. Fewest steps: finished days only, device worn
+  // (sleep/recovery present) so a missing sync cannot win.
+  let fewest = null;
+  PEOPLE.forEach((pp) => {
+    (pp.steps || []).forEach((v, d) => {
+      const worn = pp.guest || (pp.sleep && pp.sleep[d] != null) ||
+        (pp.recovery && pp.recovery[d] != null);
+      if (d < LAST && v != null && worn &&
+          (!fewest || v < fewest.v || (v === fewest.v && d < fewest.d)))
+        fewest = { v, name: pp.name, d };
+    });
+  });
+  if (fewest) rows.push({ label: "Fewest steps in a day", name: fewest.name,
+    names: [fewest.name], d: fewest.d,
+    sub: fewest.name + " \u00b7 " + DAYS[fewest.d], val: num(fewest.v) });
+  let worstSleep = null;
+  MEMBERS.forEach((pp) => {
+    (pp.sleep || []).forEach((v, d) => {
+      if (v != null && (!worstSleep || v < worstSleep.v ||
+          (v === worstSleep.v && d < worstSleep.d)))
+        worstSleep = { v, name: pp.name, d };
+    });
+  });
+  if (worstSleep) rows.push({ label: "Worst sleep", name: worstSleep.name,
+    names: [worstSleep.name], d: worstSleep.d,
+    sub: worstSleep.name + " \u00b7 " + DAYS[worstSleep.d], val: num(worstSleep.v) });
+  // Zero streak + most last places (data days only, missing sync excluded).
+  const zeroRun = {}, lastCount = {};
+  let bestZero = null;
+  for (let d = 0; d <= LAST; d++) {
+    const ptsDay = dailyPointsFor(d);
+    const withData = MEMBERS.filter((pp) =>
+      ["steps", "sleep", "recovery", "strain"].some((k) => pp[k] && pp[k][d] != null));
+    if (withData.length >= 2) {
+      const bottom = Math.min(...withData.map((pp) => ptsDay[pp.name]));
+      const topPts = Math.max(...withData.map((pp) => ptsDay[pp.name]));
+      if (bottom < topPts) withData.forEach((pp) => {
+        if (ptsDay[pp.name] === bottom) lastCount[pp.name] = (lastCount[pp.name] || 0) + 1;
+      });
+    }
+    MEMBERS.forEach((pp) => {
+      const has = ["steps", "sleep", "recovery", "strain"].some((k) => pp[k] && pp[k][d] != null);
+      zeroRun[pp.name] = has && ptsDay[pp.name] === 0 ? (zeroRun[pp.name] || 0) + 1 : 0;
+      if (zeroRun[pp.name] && (!bestZero || zeroRun[pp.name] > bestZero.v ||
+          (zeroRun[pp.name] === bestZero.v && d - zeroRun[pp.name] < bestZero.d - bestZero.v)))
+        bestZero = { v: zeroRun[pp.name], name: pp.name, d };
+    });
+  }
+  if (bestZero) rows.push({ label: "Longest zero streak", name: bestZero.name,
+    names: [bestZero.name], d: bestZero.d,
+    sub: bestZero.name + " \u00b7 ended " + DAYS[bestZero.d],
+    val: bestZero.v + (bestZero.v === 1 ? " day" : " days") });
+  const mostLast = Object.entries(lastCount).sort((a, b) => b[1] - a[1])[0];
+  if (mostLast) rows.push({ label: "Most last places", name: mostLast[0],
+    names: [mostLast[0]], d: Math.max(0, LAST - 30), sub: mostLast[0] + " \u00b7 last 30 days",
+    val: mostLast[1] + (mostLast[1] === 1 ? " day" : " days") });
+  let recDrop = null;
+  MEMBERS.forEach((pp) => {
+    for (let d = 1; d <= LAST; d++) {
+      if (pp.recovery && pp.recovery[d] != null && pp.recovery[d - 1] != null) {
+        const drop = pp.recovery[d - 1] - pp.recovery[d];
+        if (!recDrop || drop > recDrop.v || (drop === recDrop.v && d < recDrop.d))
+          recDrop = { v: drop, name: pp.name, d };
+      }
+    }
+  });
+  if (recDrop && recDrop.v > 0) rows.push({ label: "Biggest recovery drop",
+    name: recDrop.name, names: [recDrop.name], d: recDrop.d,
+    sub: recDrop.name + " \u00b7 " + DAYS[recDrop.d], val: "-" + Math.round(recDrop.v) });
   const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
