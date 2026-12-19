@@ -82,7 +82,6 @@
   td { padding: 9px 6px 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #ddd; }
   td:first-child { color: #888; }
   .hidden { display: none !important; }
-  .top-scrim { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 100; }
   .row { animation: rowIn 0.35s ease both; }
   @keyframes rowIn { from { opacity: 0; transform: translateY(8px); } }
   .row { position: relative; padding-left: 10px; }
@@ -180,16 +179,14 @@
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
-.wrap{max-width:760px;padding:30px 22px calc(104px + env(safe-area-inset-bottom));padding-top:calc(30px + env(safe-area-inset-top))}
-.top-scrim{background:var(--scrim)}
+.wrap{max-width:760px;padding:18px 22px calc(52px + env(safe-area-inset-bottom));padding-top:calc(18px + env(safe-area-inset-top))}
 ::selection{background:rgba(36,56,230,.16)}
 a{color:var(--accent)}
 
 /* ---------- hero ---------- */
 .hero{padding:6px 0 0;text-align:left}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
-.hero-eyebrow{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:7px}
-.hero-eyebrow img{width:20px;height:20px;border-radius:5px;display:block}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.hero-eyebrow{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 .theme-icon-btn{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
   background:none;border:none;border-radius:50%;color:var(--muted);cursor:pointer;padding:0;margin:-6px -6px -6px 0}
 .theme-icon-btn:hover{color:var(--ink)}
@@ -209,7 +206,8 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
    step down so the headline stays within three lines. */
 .hero h1.hero-dynamic.headline-long{font-size:clamp(20px,5.3vw,26px)}
 .hero h1.hero-dynamic.headline-xlong{font-size:clamp(17px,4.5vw,23px)}
-.hero-updated{margin-top:12px;font-size:13px;color:var(--faint)}
+.updated-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px}
+.hero-updated{margin-top:0;font-size:13px;color:var(--faint)}
 .tree{position:relative;height:346px;max-width:700px;margin:6px auto 0}
 .metric-toggle{display:flex;gap:16px;margin:20px 0 0;flex-wrap:wrap}
 .metric-toggle button{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;padding:3px 0;cursor:pointer}
@@ -263,13 +261,13 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .people-strip .avatar-fallback{width:32px;height:32px;border:1px solid var(--photo-border);border-radius:3px}
 /* Period is a single dropdown chip under Updated; the view
    switcher is a fixed bottom tab bar (Tree / Rankings / Charts). */
-.period-picker{position:relative;display:inline-block;margin:16px 0 0}
-.period-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
-  border:1px solid var(--line-dark);border-radius:999px;color:var(--ink);
-  font-family:var(--sans);font-size:14px;font-weight:600;padding:7px 13px;cursor:pointer}
+.period-picker{position:relative;display:inline-block;margin:0 0 0 auto}
+.period-chip{display:inline-flex;align-items:center;gap:5px;background:none;
+  border:none;border-radius:0;color:var(--ink);
+  font-family:var(--sans);font-size:14px;font-weight:600;padding:4px 0;cursor:pointer}
 .period-chip .chip-caret{color:var(--muted);font-size:11px;line-height:1}
 .period-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.period-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:176px;
+.period-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:60;min-width:176px;
   background:var(--surface);border:1px solid var(--line-dark);border-radius:8px;
   padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.16)}
 .period-menu[hidden]{display:none}
@@ -286,7 +284,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .period-menu-divider{height:1px;background:var(--line);margin:5px 4px}
 .period-menu-divider[hidden]{display:none}
 .bottom-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;
-  background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:var(--bg);
   border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .bottom-tabbar button{flex:1;position:relative;background:none;border:none;color:var(--faint);
   font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;
@@ -449,17 +447,17 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div class="top-scrim"></div>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <p class="hero-eyebrow"><img src="icon.png" alt="">Descendants</p>
+      <p class="hero-eyebrow">Descendants</p>
       <button type="button" id="theme-toggle-btn" class="theme-icon-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 0 0 11.1 11.1z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
       </button>
     </div>
     <h1 class="hero-dynamic" id="hero-dynamic">Leaderboard</h1>
+    <div class="updated-row">
     <p class="hero-updated" id="hero-updated" hidden></p>
     <div class="period-picker">
       <button type="button" id="period-chip" class="period-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="period-menu"><span id="period-chip-label">Today</span><span class="chip-caret" aria-hidden="true">&#9662;</span></button>
@@ -472,6 +470,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
         <div class="period-menu-divider" role="separator" aria-hidden="true"></div>
         <button type="button" data-period="versus" role="menuitemradio" aria-checked="false">Versus</button>
       </div>
+    </div>
     </div>
   </header>
 
