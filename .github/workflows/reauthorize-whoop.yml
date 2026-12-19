@@ -1,0 +1,61 @@
+name: Reauthorize Whoop (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Authorization code from Whoop callback"
+        required: true
+      secret_name:
+        description: "Secret to update"
+        required: true
+        default: "WHOOP_REFRESH_TOKEN"
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PyNaCl
+      - name: Exchange code and store refresh token
+        env:
+          CODE: ${{ inputs.code }}
+          SECRET_NAME: ${{ inputs.secret_name }}
+          WHOOP_CLIENT_ID: ${{ secrets.WHOOP_CLIENT_ID }}
+          WHOOP_CLIENT_SECRET: ${{ secrets.WHOOP_CLIENT_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          echo "::add-mask::$CODE"
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.parse
+          from nacl import encoding, public
+          code=os.environ["CODE"].strip()
+          data=urllib.parse.urlencode({
+            "grant_type":"authorization_code","code":code,
+            "redirect_uri":"http://localhost:8080/callback",
+            "client_id":os.environ["WHOOP_CLIENT_ID"],
+            "client_secret":os.environ["WHOOP_CLIENT_SECRET"]}).encode()
+          req=urllib.request.Request("https://api.prod.whoop.com/oauth/oauth2/token",data=data,
+            headers={"User-Agent":"DescendantsLeaderboard/1.0","Content-Type":"application/x-www-form-urlencoded"})
+          with urllib.request.urlopen(req) as r:
+              tok=json.load(r)
+          refresh=tok["refresh_token"]
+          print("::add-mask::"+refresh)
+          print("exchange ok, refresh_token field present, scope:",tok.get("scope"))
+          def gh(method,path,payload=None):
+              req=urllib.request.Request("https://api.github.com"+path,method=method,
+                data=json.dumps(payload).encode() if payload else None,
+                headers={"Authorization":"Bearer "+os.environ["GH_PAT"],
+                         "Accept":"application/vnd.github+json",
+                         "User-Agent":"DescendantsLeaderboard/1.0",
+                         "Content-Type":"application/json"})
+              with urllib.request.urlopen(req) as r:
+                  body=r.read()
+                  return r.status, json.loads(body) if body else {}
+          status,key=gh("GET","/repos/auswoo/descendants/actions/secrets/public-key")
+          pk=public.PublicKey(key["key"].encode(),encoding.Base64Encoder())
+          sealed=public.SealedBox(pk).encrypt(refresh.encode())
+          status,_=gh("PUT","/repos/auswoo/descendants/actions/secrets/"+os.environ["SECRET_NAME"],
+            {"encrypted_value":base64.b64encode(sealed).decode(),"key_id":key["key_id"]})
+          print("secret write-back status:",status)
+          PY
