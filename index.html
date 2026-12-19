@@ -2118,7 +2118,7 @@ function setView(view, push) {
   if (!["tree", "rankings", "charts"].includes(view)) view = "tree";
   if (typeof closePerson === "function" && openPersonName) closePerson();
   const pm = document.getElementById("period-menu");
-  if (pm) pm.classList.add("hidden");
+  if (pm) { pm.hidden = true; pm.classList.remove("hidden"); }
   window.scrollTo(0, 0);
   activeView = view;
   ["tree", "rankings", "charts"].forEach((v) => {
@@ -2169,6 +2169,7 @@ function stateFromHash() {
     if (refocus) chip.focus();
   }
   function openMenu(focusItem) {
+    menu.classList.remove("hidden");
     menu.hidden = false;
     chip.setAttribute("aria-expanded", "true");
     if (focusItem) {
