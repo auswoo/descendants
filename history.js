@@ -876,7 +876,7 @@ window.HISTORY_DATA = {
     92,
     90,
     84,
-    null
+    19
    ],
    "recovery": [
     69,
@@ -1050,7 +1050,7 @@ window.HISTORY_DATA = {
     177,
     114,
     132,
-    null
+    1167
    ],
    "sleepEnd": [
     630,
@@ -1108,7 +1108,7 @@ window.HISTORY_DATA = {
     628,
     548,
     592,
-    null
+    1347
    ]
   },
   "Jadon": {
@@ -1694,7 +1694,7 @@ window.HISTORY_DATA = {
     12,
     11,
     12,
-    13
+    14
    ],
    "sleepStart": [
     null,
