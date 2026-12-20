@@ -40,6 +40,7 @@ from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
 STORE_PATH = "ella_steps.json"
+GUESTS_PATH = "guests.json"
 MAX_ENTRIES = 40
 MAX_STEPS = 100000
 MAX_DIST_MI = 100.0
@@ -173,15 +174,54 @@ def ingest(days, today, store_path=STORE_PATH):
         len(incoming), len(skipped), len(merged))
 
 
+def ingest_guest(days, today, name):
+    """Merge into guests.json keyed by guest name (Ella included)."""
+    guests = {}
+    try:
+        with open(GUESTS_PATH) as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            guests = {k: v for k, v in data.items() if isinstance(v, dict)}
+    except (OSError, ValueError):
+        pass
+    # Seed Ella from the legacy store so her history carries over.
+    if "Ella" not in guests:
+        legacy = load_store()
+        if legacy:
+            guests["Ella"] = {"days": legacy}
+    store = guests.get(name, {}).get("days", {})
+    incoming = {}
+    for entry in days:
+        date_iso, result = validate_entry(entry, today)
+        if date_iso:
+            incoming[date_iso] = result
+    if days and not incoming:
+        return False, "no valid day entries for guest %s" % name
+    guests[name] = {"days": merge_days(store, incoming, today)}
+    tmp_path = GUESTS_PATH + ".tmp"
+    with open(tmp_path, "w") as f:
+        json.dump(guests, f, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp_path, GUESTS_PATH)
+    return True, "guest ingest: %s merged %d day(s)" % (name, len(incoming))
+
+
 def main():
     days, error = parse_days_json(os.environ.get("ELLA_DAYS_JSON", ""))
     if error:
         print("ella ingest: %s" % error, file=sys.stderr)
         return 1
     today = datetime.datetime.now(PT).date()
-    ok, message = ingest(days, today)
+    name = (os.environ.get("GUEST_NAME") or "Ella").strip()[:40] or "Ella"
+    ok, message = ingest_guest(days, today, name)
     print(message, file=sys.stderr)
-    return 0 if ok else 1
+    if not ok:
+        return 1
+    if name == "Ella":
+        ok, message = ingest(days, today)
+        print(message, file=sys.stderr)
+        return 0 if ok else 1
+    return 0
 
 
 if __name__ == "__main__":

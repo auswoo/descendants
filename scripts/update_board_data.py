@@ -1018,6 +1018,31 @@ def load_ella_rows(dates, path=ELLA_STORE_PATH):
     return rows
 
 
+def load_guests(dates):
+    """All steps-only guests from guests.json (Ella first), falling
+    back to the legacy ella_steps.json store."""
+    try:
+        with open("guests.json") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and data:
+            names = sorted(data, key=lambda n: (n != ELLA_NAME, n))
+            out = []
+            for name in names:
+                days = data[name].get("days", {}) if isinstance(data[name], dict) else {}
+                rows = {}
+                for d in dates:
+                    row = days.get(d.isoformat())
+                    if isinstance(row, dict) and row.get("steps") is not None:
+                        rows[d.isoformat()] = {
+                            "steps": int(row["steps"]),
+                            "dist": float(row.get("distMi") or 0.0)}
+                out.append((name, rows))
+            return out
+    except (OSError, ValueError):
+        pass
+    return [(ELLA_NAME, load_ella_rows(dates))]
+
+
 def compute_person(name, dates, rows, whoop=False, guest=False):
     """Build the board's person object from raw day rows (None-padded).
 
@@ -1456,10 +1481,11 @@ def main():
     # ella_steps.json (written by the ingest step when her Shortcut
     # dispatches with ella_days). Missing/corrupt file = all-null Ella, never
     # a failed run.
-    ella_rows = load_ella_rows(dates)
-    print("%s (guest): %d/30 steps days" % (ELLA_NAME, len(ella_rows)),
-          file=sys.stderr)
-    people.append(compute_person(ELLA_NAME, dates, ella_rows, guest=True))
+    guests = load_guests(dates)
+    for guest_name, guest_rows in guests:
+        print("%s (guest): %d/30 steps days" % (guest_name, len(guest_rows)),
+              file=sys.stderr)
+        people.append(compute_person(guest_name, dates, guest_rows, guest=True))
 
     now_pt = datetime.datetime.now(PT)
     hour12 = now_pt.hour % 12 or 12
