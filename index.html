@@ -3932,7 +3932,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         if (view === "records") line = window.__recordsHeadline || "The record book.";
         else if (view === "charts") line = chartsTitle(ui);
         else if (ui === "versus") line = versusSentence();
-        else line = view === "tree" ? shortPeriodSentence(ui) : periodSentence(ui);
+        else line = periodSentence(ui);
         if (view === "tree" && line)
           line = line.split(". ")[0].replace(/\.$/, "");
         var dyn = document.getElementById("hero-dynamic");
