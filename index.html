@@ -169,7 +169,13 @@
     .summary-row { padding-top: 7px; padding-bottom: 7px; }
     .person-table { margin-top: 18px; }
   }
-  html.loading body { opacity: 0; }
+  html.loading body > *:not(.splash) { opacity: 0; }
+  .splash { display: none; }
+  html.loading .splash { display: flex; position: fixed; inset: 0; z-index: 99;
+    align-items: center; justify-content: center; background: var(--bg);
+    font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+    opacity: 0; animation: splash-in .4s ease .35s forwards; }
+  @keyframes splash-in { to { opacity: 1; } }
   body { transition: opacity .18s ease; }
 </style>
 <style>
@@ -466,6 +472,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true">Descendants</div>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
