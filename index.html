@@ -2506,22 +2506,22 @@ function renderRecords() {
       if (!famStrain || total > famStrain.v) famStrain = { v: total, d };
     }
   }
-  const famRow = (label, rec, val) => {
+  const famRow = (label, rec, val, people) => {
     if (rec) rows.push({ label, name: "Family", names: [], d: rec.d,
-      sub: "6 people \u00b7 " + RDAYS[rec.d], val });
+      sub: people + " people \u00b7 " + RDAYS[rec.d], val });
   };
-  famRow("Fewest family steps day", fewFam, fewFam && num(fewFam.v));
+  famRow("Fewest family steps day", fewFam, fewFam && num(fewFam.v), 6);
   famRow("Best family sleep", bestFamSleep,
-    bestFamSleep && bestFamSleep.v.toFixed(1) + " avg");
+    bestFamSleep && bestFamSleep.v.toFixed(1) + " avg", 5);
   famRow("Worst family sleep", worstFamSleep,
-    worstFamSleep && worstFamSleep.v.toFixed(1) + " avg");
+    worstFamSleep && worstFamSleep.v.toFixed(1) + " avg", 5);
   rows.push({ label: "Everyone over 10k", name: "Family", names: [],
     d: tenKLast == null ? 0 : tenKLast,
     sub: tenKLast == null ? "6 people \u00b7 never yet"
       : "6 people \u00b7 last " + RDAYS[tenKLast],
     val: tenKDdays + (tenKDdays === 1 ? " day" : " days") });
   famRow("Combined strain day", famStrain,
-    famStrain && famStrain.v.toFixed(1));
+    famStrain && famStrain.v.toFixed(1), 5);
   rows.push({ label: "Family steps, all time", name: "Family", names: [],
     d: 0, sub: "since Oct 26", val: num(famTotal) });
   const GROUPS = [
