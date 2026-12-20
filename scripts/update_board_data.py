@@ -215,6 +215,20 @@ def call(req, timeout=90):
         return 0, "%s: %s" % (type(e).__name__, str(e)[:200])
 
 
+def call_retry(req, attempts=3):
+    """Retry transient failures (network, 429, 5xx) with backoff.
+    Never use for Whoop refresh: tokens rotate on use."""
+    status, body = call(req)
+    for delay in (5, 15)[:attempts - 1]:
+        if status == 200 or not (status == 0 or status == 429 or status >= 500):
+            break
+        print("retrying after status=%s, waiting %ds" % (status, delay),
+              file=sys.stderr)
+        time.sleep(delay)
+        status, body = call(req)
+    return status, body
+
+
 def fetch_person(api_key, start, end):
     """Return (ok, day_rows_dict). ok=False on any transport/auth failure."""
     req = urllib.request.Request(
@@ -223,7 +237,7 @@ def fetch_person(api_key, start, end):
         method="POST",
         headers={"Authorization": "ApiKey " + api_key, "Accept": "*/*"},
     )
-    status, body = call(req)
+    status, body = call_retry(req)
     if status != 200 or not body or not body.startswith("eyJ"):
         print("token_exchange_failed status=%s" % status, file=sys.stderr)
         return False, {}
@@ -232,7 +246,7 @@ def fetch_person(api_key, start, end):
 
     def get(path):
         req = urllib.request.Request(BASE + path, headers=headers)
-        status, body = call(req)
+        status, body = call_retry(req)
         if status != 200:
             print("GET_FAILED %s status=%s" % (path.split("?")[0], status),
                   file=sys.stderr)
