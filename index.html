@@ -2477,6 +2477,49 @@ function renderRecords() {
   const PHOTOS = { Austin: "assets/austin.jpg", Jacob: "assets/jacob-photo.jpg",
     Ella: "assets/ella-photo.jpg", Ethan: "assets/ethan.jpg",
     Jadon: "assets/jadon-photo.jpg", Jordan: "assets/jordan.jpg" };
+
+  // Family records. Sleep/strain require all five members so a
+  // 3-person average cannot beat a 5-person one.
+  let fewFam = null, bestFamSleep = null, worstFamSleep = null,
+      famStrain = null, tenKDdays = 0, tenKLast = null, famTotal = 0;
+  for (let d = 0; d <= RLAST; d++) {
+    const steps = RPEOPLE.map((pp) => pp.steps[d]);
+    famTotal += steps.filter((v) => v != null).reduce((a, b) => a + b, 0);
+    if (d < RLAST && steps.every((v) => v != null)) {
+      const total = steps.reduce((a, b) => a + b, 0);
+      if (!fewFam || total < fewFam.v) fewFam = { v: total, d };
+      if (steps.every((v) => v >= 10000)) { tenKDdays += 1; tenKLast = d; }
+    }
+    const sleeps = RMEMBERS.map((pp) => pp.sleep[d]);
+    if (sleeps.every((v) => v != null)) {
+      const avg = sleeps.reduce((a, b) => a + b, 0) / sleeps.length;
+      if (!bestFamSleep || avg > bestFamSleep.v) bestFamSleep = { v: avg, d };
+      if (!worstFamSleep || avg < worstFamSleep.v) worstFamSleep = { v: avg, d };
+    }
+    const strains = RMEMBERS.map((pp) => pp.strain[d]);
+    if (strains.every((v) => v != null)) {
+      const total = strains.reduce((a, b) => a + b, 0);
+      if (!famStrain || total > famStrain.v) famStrain = { v: total, d };
+    }
+  }
+  const famRow = (label, rec, val) => {
+    if (rec) rows.push({ label, name: "Family", names: [], d: rec.d,
+      sub: "6 people \u00b7 " + RDAYS[rec.d], val });
+  };
+  famRow("Fewest family steps day", fewFam, fewFam && num(fewFam.v));
+  famRow("Best family sleep", bestFamSleep,
+    bestFamSleep && bestFamSleep.v.toFixed(1) + " avg");
+  famRow("Worst family sleep", worstFamSleep,
+    worstFamSleep && worstFamSleep.v.toFixed(1) + " avg");
+  rows.push({ label: "Everyone over 10k", name: "Family", names: [],
+    d: tenKLast == null ? 0 : tenKLast,
+    sub: tenKLast == null ? "6 people \u00b7 never yet"
+      : "6 people \u00b7 last " + RDAYS[tenKLast],
+    val: tenKDdays + (tenKDdays === 1 ? " day" : " days") });
+  famRow("Combined strain day", famStrain,
+    famStrain && famStrain.v.toFixed(1));
+  rows.push({ label: "Family steps, all time", name: "Family", names: [],
+    d: 0, sub: "since Oct 26", val: num(famTotal) });
   const GROUPS = [
     ["The good", ["Most steps in a day", "Most steps in a week", "Longest 10k streak",
       "Best sleep", "Longest sleep", "Best recovery", "Highest strain",
@@ -2484,7 +2527,9 @@ function renderRecords() {
     ["The bad", ["Fewest steps in a day", "Worst sleep", "Lowest recovery",
       "Biggest recovery drop", "Glass cannon day", "Longest last-place streak",
       "Most last places"]],
-    ["Family", ["Biggest family steps day"]]];
+    ["Family", ["Biggest family steps day", "Fewest family steps day",
+      "Best family sleep", "Worst family sleep", "Everyone over 10k",
+      "Combined strain day", "Family steps, all time"]]];
   const grouped = [];
   GROUPS.forEach(([title, labels]) => {
     const inGroup = labels.map((l) => rows.find((r) => r.label === l)).filter(Boolean);
