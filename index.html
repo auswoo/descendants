@@ -3922,9 +3922,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         }
         var upd = document.getElementById("hero-updated");
         if (upd && B.meta && B.meta.updatedTimePT) {
-          upd.textContent = "Updated " + B.meta.updatedTimePT
-            + (window.__headlineLeaderNote
-              ? " \u00b7 " + window.__headlineLeaderNote : "");
+          upd.textContent = "Updated " + B.meta.updatedTimePT;
           upd.hidden = false;
         }
       } catch (e) { /* fallback headline stays; board unaffected */ }
