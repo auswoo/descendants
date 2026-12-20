@@ -467,7 +467,7 @@ window.HISTORY_DATA = {
     3848,
     5034,
     2549,
-    237
+    246
    ],
    "sleep": [
     82,
@@ -525,7 +525,7 @@ window.HISTORY_DATA = {
     62,
     78,
     83,
-    null
+    66
    ],
    "recovery": [
     79,
@@ -583,7 +583,7 @@ window.HISTORY_DATA = {
     56,
     74,
     74,
-    null
+    59
    ],
    "strain": [
     17,
@@ -641,7 +641,7 @@ window.HISTORY_DATA = {
     9,
     10,
     8,
-    0
+    1
    ],
    "sleepStart": [
     69,
@@ -699,7 +699,7 @@ window.HISTORY_DATA = {
     215,
     237,
     264,
-    null
+    203
    ],
    "sleepEnd": [
     504,
@@ -757,7 +757,7 @@ window.HISTORY_DATA = {
     754,
     696,
     706,
-    null
+    556
    ]
   },
   "Ethan": {
