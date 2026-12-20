@@ -35,9 +35,14 @@ on:
   workflow_dispatch:  # every 30 min by external dispatch; Ella's Shortcut adds ella_days
     inputs:
       ella_days:
-        description: "Ella steps JSON array"
+        description: "Guest steps JSON array"
         required: false
         default: ""
+        type: string
+      guest_name:
+        description: "Guest name for ella_days"
+        required: false
+        default: "Ella"
         type: string
 
 permissions:
@@ -57,6 +62,7 @@ jobs:
         if: inputs.ella_days != ''
         env:
           ELLA_DAYS_JSON: ${{ inputs.ella_days }}
+          GUEST_NAME: ${{ inputs.guest_name }}
         run: python3 scripts/ingest_ella_steps.py
       - name: Fetch data and rebuild data.js
         env:
@@ -77,6 +83,7 @@ jobs:
           if [ -f history.js ]; then git add history.js; fi
           # ella_steps.json does not exist until Ella's first push.
           if [ -f ella_steps.json ]; then git add ella_steps.json; fi
+          if [ -f guests.json ]; then git add guests.json; fi
           if git diff --cached --quiet; then
             echo "data.js, seasons.js, and ella_steps.json unchanged, nothing to commit"
           else
