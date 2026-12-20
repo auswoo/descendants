@@ -1,4 +1,4 @@
-const CACHE = "descendants-v1";
+const CACHE = "descendants-v2";
 const SHELL = ["./", "index.html", "data.js", "seasons.js", "history.js",
   "manifest.webmanifest", "icon.png"];
 self.addEventListener("install", (e) => {
@@ -18,7 +18,9 @@ self.addEventListener("fetch", (e) => {
         cache.put(e.request, res.clone());
       return res;
     }).catch(() => cached);
-    const isData = /\/(data|seasons|history)\.js$/.test(new URL(e.request.url).pathname);
-    return isData ? network : (cached || network);
+    const path = new URL(e.request.url).pathname;
+    const networkFirst = /\/(data|seasons|history)\.js$/.test(path) ||
+      path.endsWith("/") || path.endsWith("index.html");
+    return networkFirst ? network : (cached || network);
   }));
 });
