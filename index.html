@@ -171,7 +171,11 @@
     .person-table { margin-top: 18px; }
   }
   html.loading body > *:not(.splash) { opacity: 0; }
-  .splash { display: none; }
+  body > *:not(.splash) { transition: opacity .25s ease; }
+  .splash { display: flex; position: fixed; inset: 0; z-index: 99;
+    align-items: center; justify-content: center; background: var(--bg);
+    font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   html.loading .splash { display: flex; position: fixed; inset: 0; z-index: 99;
     align-items: center; justify-content: center; background: var(--bg);
     font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
