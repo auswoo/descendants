@@ -19,6 +19,8 @@
       ? "dark" : "light";
   }
   document.documentElement.setAttribute("data-theme", t);
+  document.documentElement.classList.add("loading");
+  setTimeout(function () { document.documentElement.classList.remove("loading"); }, 1500);
   var m = document.getElementById("theme-color");
   if (m) m.setAttribute("content", t === "dark" ? "#111214" : "#fbfbfa");
 })();
@@ -30,7 +32,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #000; color: #e8e8e8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -163,6 +165,8 @@
     .summary-row { padding-top: 7px; padding-bottom: 7px; }
     .person-table { margin-top: 18px; }
   }
+  html.loading body { opacity: 0; }
+  body { transition: opacity .18s ease; }
 </style>
 <style>
 /* Plain editorial theme. One typeface (Inter), off-white, black ink,
@@ -3959,6 +3963,20 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
     window.addEventListener("hashchange", renderHero);
     renderHero();
   } catch (e) { /* hero is decorative; never break the board */ }
+})();
+</script>
+<script>
+(function () {
+  function reveal() { document.documentElement.classList.remove("loading"); }
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready,
+      new Promise(function (r) { setTimeout(r, 600); })]).then(reveal);
+  } else reveal();
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
