@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 19",
    "Dec 20"
   ],
-  "updatedAt": "2026-12-20T22:57:03.377723Z",
-  "updatedTimePT": "2:57 PM PST",
-  "updatedLongPT": "Dec 20, 2:57 PM PST",
+  "updatedAt": "2026-12-20T23:02:22.048657Z",
+  "updatedTimePT": "3:02 PM PST",
+  "updatedLongPT": "Dec 20, 3:02 PM PST",
   "live": true
  },
  "days": [
@@ -11606,7 +11606,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    0.48
+    0.49
    ],
    "hrSeries": [
     null,
@@ -12626,7 +12626,7 @@ window.BOARD_DATA = {
     22068,
     22124,
     11417,
-    21022
+    21030
    ],
    "stages": [
     null,
@@ -12906,7 +12906,7 @@ window.BOARD_DATA = {
     7.94,
     8.31,
     4.48,
-    8.8
+    8.86
    ],
    "strain": [
     null,
@@ -13105,8 +13105,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 97020,
-    "dist": 37.67,
+    "steps": 97028,
+    "dist": 37.73,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13117,8 +13117,8 @@ window.BOARD_DATA = {
     "bestSleep": "\u2014"
    },
    "monthly": {
-    "steps": 184286,
-    "dist": 73.55,
+    "steps": 184294,
+    "dist": 73.61,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13132,7 +13132,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 97,020 vs 96,594 this week (1.0\u00d7).",
+  "<b>Ella leads steps</b> &mdash; 97,028 vs 96,594 this week (1.0\u00d7).",
   "<b>Austin leads sleep</b> &mdash; avg 75.5 vs 74.3.",
   "<b>Austin leads recovery</b> &mdash; avg 72 vs 70.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
