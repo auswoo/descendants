@@ -2528,6 +2528,27 @@ function renderRecords() {
     famStrain && famStrain.v.toFixed(1), 5);
   rows.push({ label: "Family steps, all time", name: "Family", names: [],
     d: 0, sub: "since Oct 26", val: num(famTotal) });
+
+  // Standing titles: lifetime averages, min 7 recorded days.
+  [["steps", RPEOPLE, "steps"], ["sleep", RMEMBERS, "sleep"],
+   ["recovery", RMEMBERS, "recovery"], ["strain", RMEMBERS, "strain"]]
+  .forEach(([key, people, label]) => {
+    const avgs = people.map((pp) => {
+      const vals = pp[key].filter((v) => v != null);
+      return vals.length >= 7
+        ? { name: pp.name, v: vals.reduce((a, b) => a + b, 0) / vals.length }
+        : null;
+    }).filter(Boolean).sort((a, b) => b.v - a.v);
+    if (avgs.length < 2) return;
+    const fmtAvg = (v) => key === "steps" ? num(Math.round(v)) : v.toFixed(1);
+    rows.push({ label: "Highest average " + label, name: avgs[0].name,
+      names: [avgs[0].name], d: 0, standing: true,
+      sub: avgs[0].name + " \u00b7 lifetime average", val: fmtAvg(avgs[0].v) });
+    const low = avgs[avgs.length - 1];
+    rows.push({ label: "Lowest average " + label, name: low.name,
+      names: [low.name], d: 0, standing: true,
+      sub: low.name + " \u00b7 lifetime average", val: fmtAvg(low.v) });
+  });
   const GROUPS = [
     ["The good", ["Most steps in a day", "Most steps in a week", "Longest 10k streak",
       "Best sleep", "Longest sleep", "Best recovery", "Highest strain",
@@ -2537,7 +2558,11 @@ function renderRecords() {
       "Most last places"]],
     ["Family", ["Biggest family steps day", "Fewest family steps day",
       "Best family sleep", "Worst family sleep", "Everyone over 10k",
-      "Combined strain day", "Family steps, all time"]]];
+      "Combined strain day", "Family steps, all time"]],
+    ["The averages", ["Highest average steps", "Lowest average steps",
+      "Highest average sleep", "Lowest average sleep",
+      "Highest average recovery", "Lowest average recovery",
+      "Highest average strain", "Lowest average strain"]]];
   const grouped = [];
   GROUPS.forEach(([title, labels]) => {
     const inGroup = labels.map((l) => rows.find((r) => r.label === l)).filter(Boolean);
@@ -2554,7 +2579,7 @@ function renderRecords() {
   }).join("");
   // Dynamic headline: five template types, rotating by day
   // (seeded, so reloads don't shuffle). One reference max.
-  const personal = rows.filter((r) => PHOTOS[r.name]);
+  const personal = rows.filter((r) => PHOTOS[r.name] && !r.standing);
   const seedStr = RDAYS[RLAST] + personal.map((r) => r.name + r.d).join("|");
   let seed = 0;
   for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
