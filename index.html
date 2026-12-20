@@ -25,6 +25,7 @@
   if (m) m.setAttribute("content", t === "dark" ? "#111214" : "#fbfbfa");
 })();
 </script>
+<style>html.loading body>*:not(.splash){opacity:0}.splash{display:none}html.loading .splash{display:flex;position:fixed;inset:0;z-index:99;align-items:center;justify-content:center;background:#fbfbfa;color:#6b6b6b;font:600 15px -apple-system,Inter,sans-serif;opacity:0;animation:splash-in .25s ease .1s forwards}html[data-theme="dark"].loading .splash{background:#111214;color:#9a9a9a}@keyframes splash-in{to{opacity:1}}</style>
 <meta name="description" content="Descendants of the Great Great Grandma leaderboard.">
 <title>Descendants of the Great Great Grandma</title>
 <meta property="og:title" content="Descendants">
@@ -174,7 +175,7 @@
   html.loading .splash { display: flex; position: fixed; inset: 0; z-index: 99;
     align-items: center; justify-content: center; background: var(--bg);
     font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
-    opacity: 0; animation: splash-in .4s ease .35s forwards; }
+    opacity: 0; animation: splash-in .25s ease .1s forwards; }
   @keyframes splash-in { to { opacity: 1; } }
   body { transition: opacity .18s ease; }
 </style>
