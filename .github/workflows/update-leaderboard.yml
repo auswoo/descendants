@@ -64,6 +64,19 @@ jobs:
           ELLA_DAYS_JSON: ${{ inputs.ella_days }}
           GUEST_NAME: ${{ inputs.guest_name }}
         run: python3 scripts/ingest_ella_steps.py
+      - name: Commit guest steps immediately (survives fetch failures)
+        if: inputs.ella_days != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f ella_steps.json ]; then git add ella_steps.json; fi
+          if [ -f guests.json ]; then git add guests.json; fi
+          if git diff --cached --quiet; then
+            echo "guest steps unchanged, nothing to commit"
+          else
+            git commit -m "Ingest guest steps"
+            git push || (git pull --rebase && git push)
+          fi
       - name: Fetch data and rebuild data.js
         env:
           GARMIN_API_KEY_AUSTIN: ${{ secrets.GARMIN_API_KEY_AUSTIN }}
