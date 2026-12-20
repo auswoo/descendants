@@ -1168,8 +1168,8 @@ window.HISTORY_DATA = {
     6676,
     3701,
     14895,
-    4065,
-    null
+    4778,
+    0
    ],
    "sleep": [
     null,
@@ -1227,7 +1227,7 @@ window.HISTORY_DATA = {
     78.0,
     79.0,
     71.0,
-    null
+    75.0
    ],
    "recovery": [
     null,
@@ -1277,15 +1277,15 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    43,
-    75,
+    44,
+    76,
     71,
-    52,
-    68,
-    64,
+    53,
     69,
-    49,
-    null
+    65,
+    69,
+    50,
+    60
    ],
    "strain": [
     null,
@@ -1342,8 +1342,8 @@ window.HISTORY_DATA = {
     10,
     8,
     17,
-    14,
-    null
+    11,
+    0
    ],
    "sleepStart": [
     null,
@@ -1401,7 +1401,7 @@ window.HISTORY_DATA = {
     266,
     257,
     251,
-    null
+    170
    ],
    "sleepEnd": [
     null,
@@ -1459,7 +1459,7 @@ window.HISTORY_DATA = {
     798,
     659,
     631,
-    null
+    701
    ]
   },
   "Jacob": {
