@@ -1227,7 +1227,7 @@ window.HISTORY_DATA = {
     78.0,
     79.0,
     71.0,
-    75.0
+    74.0
    ],
    "recovery": [
     null,
@@ -1277,15 +1277,15 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    44,
+    43,
     76,
     71,
     53,
-    69,
+    68,
     65,
     69,
     50,
-    60
+    61
    ],
    "strain": [
     null,
@@ -1459,7 +1459,7 @@ window.HISTORY_DATA = {
     798,
     659,
     631,
-    701
+    804
    ]
   },
   "Jacob": {
