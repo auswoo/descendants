@@ -20,7 +20,7 @@
   }
   document.documentElement.setAttribute("data-theme", t);
   document.documentElement.classList.add("loading");
-  setTimeout(function () { document.documentElement.classList.remove("loading"); }, 1500);
+  setTimeout(function () { document.documentElement.classList.remove("loading"); }, 2500);
   var m = document.getElementById("theme-color");
   if (m) m.setAttribute("content", t === "dark" ? "#111214" : "#fbfbfa");
 })();
@@ -4004,10 +4004,16 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
 <script>
 (function () {
   function reveal() { document.documentElement.classList.remove("loading"); }
-  if (document.fonts && document.fonts.ready) {
-    Promise.race([document.fonts.ready,
-      new Promise(function (r) { setTimeout(r, 600); })]).then(reveal);
-  } else reveal();
+  var photos = Array.prototype.map.call(
+    document.querySelectorAll(".tree-photo"), function (img) {
+      return img.complete ? Promise.resolve()
+        : new Promise(function (r) { img.onload = img.onerror = r; });
+    });
+  Promise.race([
+    Promise.all([document.fonts ? document.fonts.ready : Promise.resolve()]
+      .concat(photos)),
+    new Promise(function (r) { setTimeout(r, 1500); })
+  ]).then(reveal);
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
