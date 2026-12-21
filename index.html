@@ -2166,6 +2166,8 @@ function syncPeriodPicker() {
     let txt = PERIOD_LABELS[ui] || "Today";
     if (ui === "today") txt += " \u00b7 " + (peekActive && BOARD.peek ? BOARD.peek.label : DAYS[LAST]);
     else if (ui === "yesterday") txt += " \u00b7 " + DAYS[VIEWER_AHEAD ? LAST : PREV];
+    else if (ui === "week") txt += " \u00b7 " + DAYS[WEEK_START] + "\u2013" + DAYS[LAST];
+    else if (ui === "month") txt += " (last 30 days)";
     label.textContent = txt;
   }
   // Versus only applies to Tree/Rankings; Charts omits it (and its
