@@ -458,6 +458,13 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .person-close:hover{color:var(--ink)}
 .person-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .person-head{display:flex;gap:20px;align-items:flex-end;margin-top:26px;clear:both}
+.person-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:112px;height:112px;border-radius:3px;flex-shrink:0}
+.person-gallery::-webkit-scrollbar{display:none}
+.person-gallery img{width:112px;height:112px;object-fit:cover;scroll-snap-align:start;flex-shrink:0;background:var(--photo-bg);border:1px solid var(--photo-border);border-radius:3px}
+.person-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.person-dots span{width:6px;height:6px;border-radius:50%;background:var(--line-dark)}
+.person-dots span.on{background:var(--accent)}
+@media (max-width:520px){.person-gallery,.person-gallery img{width:88px;height:88px}}
 .person-photo{width:112px;height:112px;border-radius:3px;object-fit:cover;background:var(--photo-bg);
   border:1px solid var(--photo-border);flex-shrink:0}
 .person-head h2{font-family:var(--sans);font-weight:800;font-size:42px;letter-spacing:-.035em;line-height:1;color:var(--ink)}
@@ -676,6 +683,7 @@ const show = (v) => (v === null || v === undefined ? "\u2014" : v);
 const showHrv = (v) => (v === null || v === undefined ? "\u2014" : String(Math.round(v)));
 const roundHrvText = (t) => (t == null ? t : String(t).replace(/\d+\.\d+/g, (m) => String(Math.round(parseFloat(m)))));
 
+const GALLERY = { "Ella": ["assets/ella-photo.jpg", "assets/ella-photo-2.jpg"] };
 const AVATARS = { "Ethan": "assets/ethan.jpg", "Austin": "assets/austin.jpg", "Jordan": "assets/jordan.jpg", "Jadon": "assets/jadon-photo.jpg", "Jacob": "assets/jacob-photo.jpg", "Ella": "assets/ella-photo.jpg", "Rebecca": "assets/rebecca-photo.jpg" };
 // Chart/person colours follow the selected theme (data-theme, set
 // pre-paint in <head>: saved choice, else system setting), not the
@@ -3133,8 +3141,14 @@ function renderPersonDetail(p) {
     if (rowsPb) recordsSection = section("Lifetime bests", rowsPb);
   }
   const spark = personSparkline(p);
+  const gal = GALLERY[p.name] || (AVATARS[p.name] ? [AVATARS[p.name]] : []);
+  const galHtml = gal.length ? '<div><div class="person-gallery" id="person-gallery">'
+    + gal.map((src) => '<img src="' + src + '" alt="">').join("") + '</div>'
+    + (gal.length > 1 ? '<div class="person-dots" id="person-dots">'
+      + gal.map((_, i) => '<span' + (i === 0 ? ' class="on"' : '') + '></span>').join("") + '</div>' : "")
+    + '</div>' : "";
   return '<div class="person-head">'
-    + (AVATARS[p.name] ? '<img class="person-photo" src="' + AVATARS[p.name] + '" alt="">' : '')
+    + galHtml
     + '<div><h2 id="person-name">' + p.name + '</h2>'
     + '<p class="person-context">' + context + '</p></div></div>'
     + section("Today", todayRows)
@@ -3155,6 +3169,12 @@ function refreshPersonDetail() {
   if (VIEWER_AHEAD && !wasPeek) applyPeek(true);
   document.getElementById("person-content").innerHTML = renderPersonDetail(p);
   if (VIEWER_AHEAD && !wasPeek) applyPeek(false);
+  const galEl = document.getElementById("person-gallery");
+  const dotsEl = document.getElementById("person-dots");
+  if (galEl && dotsEl) galEl.addEventListener("scroll", () => {
+    const i = Math.round(galEl.scrollLeft / galEl.clientWidth);
+    dotsEl.querySelectorAll("span").forEach((d, j) => d.classList.toggle("on", i === j));
+  }, { passive: true });
 }
 function openPerson(name, trigger) {
   const p = PEOPLE.find((q) => q.name === name);
