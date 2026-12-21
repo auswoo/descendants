@@ -2365,9 +2365,9 @@ function renderRecords() {
   if (stepBests.length) rows.push({ label: "Most steps in a day",
     name: stepBests[0].name, names: stepBests.slice(0, 2).map((e) => e.name),
     d: stepBests[0].d,
-    sub: stepBests.slice(0, 2).map((e, i) =>
-      (i === 0 ? e.name + " \u00b7 " + RDAYS[e.d]
-               : "<br>" + e.name + " \u00b7 " + RDAYS[e.d] + " \u00b7 " + num(e.v))).join(""),
+    top2: stepBests.slice(0, 2).map((e) =>
+      ({ name: e.name, sub: e.name + " \u00b7 " + RDAYS[e.d], val: num(e.v) })),
+    sub: stepBests[0].name + " \u00b7 " + RDAYS[stepBests[0].d],
     val: num(stepBests[0].v) });
   add("Best sleep", best(RMEMBERS, "sleep"), num);
   add("Best recovery", best(RMEMBERS, "recovery"), num);
@@ -2652,6 +2652,13 @@ function renderRecords() {
     if (r.heading) return '<div class="record-group">' + r.heading + '</div>';
     const avatar = (r.names || [r.name]).filter((n) => PHOTOS[n])
       .map((n) => '<img class="record-avatar" src="' + PHOTOS[n] + '" alt="">').join("");
+    if (r.top2) return '<div class="record-row record-top2"><div class="record-label">' +
+      r.label + '</div>' + r.top2.map((e, i) =>
+        '<div class="record-top2-row' + (i ? " second" : "") + '">' +
+        '<span class="record-holder">' +
+        (PHOTOS[e.name] ? '<img class="record-avatar" src="' + PHOTOS[e.name] + '" alt="">' : "") +
+        '<span>' + e.sub + '</span></span>' +
+        '<span class="record-val">' + e.val + '</span></div>').join("") + '</div>';
     return '<div class="record-row"><div><div class="record-label">' + r.label +
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
       '</span></div></div><div class="record-val">' + r.val + '</div></div>';
