@@ -2357,7 +2357,18 @@ function renderRecords() {
       d: Math.max(...holders.map((h) => h.d)), sub, val: fmtV(b.v) });
   };
   const num = (v) => Math.round(v).toLocaleString("en-US");
-  add("Most steps in a day", best(RPEOPLE, "steps"), num);
+  const stepBests = RPEOPLE.map((pp) => {
+    let b = null;
+    (pp.steps || []).forEach((v, d) => { if (v != null && (!b || v > b.v)) b = { name: pp.name, v, d }; });
+    return b;
+  }).filter(Boolean).sort((a, b) => b.v - a.v || a.d - b.d);
+  if (stepBests.length) rows.push({ label: "Most steps in a day",
+    name: stepBests[0].name, names: stepBests.slice(0, 2).map((e) => e.name),
+    d: stepBests[0].d,
+    sub: stepBests.slice(0, 2).map((e, i) =>
+      (i === 0 ? e.name + " \u00b7 " + RDAYS[e.d]
+               : "<br>" + e.name + " \u00b7 " + RDAYS[e.d] + " \u00b7 " + num(e.v))).join(""),
+    val: num(stepBests[0].v) });
   add("Best sleep", best(RMEMBERS, "sleep"), num);
   add("Best recovery", best(RMEMBERS, "recovery"), num);
   add("Highest strain", best(RMEMBERS, "strain"), (v) => v.toFixed(1));
