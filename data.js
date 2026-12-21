@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-21T09:08:39.957638Z",
-  "updatedTimePT": "1:08 AM PST",
-  "updatedLongPT": "Dec 21, 1:08 AM PST",
+  "updatedAt": "2026-12-21T09:27:02.930737Z",
+  "updatedTimePT": "1:27 AM PST",
+  "updatedLongPT": "Dec 21, 1:27 AM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     20884,
     10055,
     20576,
-    22348
+    22363
    ],
    "stages": [
     [
@@ -629,7 +629,7 @@ window.BOARD_DATA = {
     11.11,
     5.38,
     11.13,
-    11.91
+    11.92
    ],
    "strain": [
     14,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     9.5,
     9.72,
     9.19,
-    6.37
+    6.41
    ],
    "hrSeries": [
     [
@@ -2149,7 +2149,7 @@ window.BOARD_DATA = {
     [
      90,
      80,
-     76,
+     69,
      null,
      null,
      null,
@@ -3671,12 +3671,12 @@ window.BOARD_DATA = {
      26,
      31,
      37,
-     42,
+     43,
      48,
      54,
-     59,
+     60,
      65,
-     70,
+     71,
      76,
      75,
      72,
@@ -3768,8 +3768,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 65 vs own avg 57",
    "hrvVsOwnToday": "HRV 62 vs own avg 57",
    "weekly": {
-    "steps": 22348,
-    "dist": 11.91,
+    "steps": 22363,
+    "dist": 11.92,
     "avgSleep": 77.0,
     "avgRecovery": 71,
     "avgHrv": 62.0,
@@ -3780,8 +3780,8 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 21 (77)"
    },
    "monthly": {
-    "steps": 313141,
-    "dist": 171.01,
+    "steps": 313156,
+    "dist": 171.02,
     "avgSleep": 83.7,
     "avgRecovery": 71,
     "avgHrv": 57.3,
@@ -11499,7 +11499,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    5.35,
+    5.42,
     null
    ],
    "hrSeries": [
@@ -12204,7 +12204,7 @@ window.BOARD_DATA = {
     6.38,
     6.62,
     8.3,
-    4.25
+    4.33
    ],
    "hrSeries": [
     null,
@@ -13695,7 +13695,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 24,213 vs 22,348 this week (1.1\u00d7).",
+  "<b>Ella leads steps</b> &mdash; 24,213 vs 22,363 this week (1.1\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 86.0 vs 77.0.",
   "<b>Jacob leads recovery</b> &mdash; avg 73 vs 71.",
   "<b>Bottom line</b> &mdash; Jacob leads the last full day; Jacob leads the week."
