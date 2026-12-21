@@ -3356,10 +3356,10 @@ else window.addEventListener("load", a2hsStart);
 
     function personValue(p, metric, period, vs) {
       if (period === "daily") {
-        var idx = yesterdaySelected() ? last - 1 : last;
+        var idx = yesterdaySelected() ? (typeof VIEWER_AHEAD !== "undefined" && VIEWER_AHEAD ? last : last - 1) : last;
         if (idx < 0) return null;
         if (metric === "strain") {
-          return idx === last ? p.strainToday : p.strainYesterday;
+          return yesterdaySelected() && typeof VIEWER_AHEAD !== "undefined" && VIEWER_AHEAD ? (p.strain ? p.strain[last] : null) : (idx === last ? p.strainToday : p.strainYesterday);
         }
         return p[metric] ? p[metric][idx] : null;
       }
