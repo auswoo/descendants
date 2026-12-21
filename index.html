@@ -2105,7 +2105,9 @@ const VIEWER_AHEAD = (() => {
     return fmt(Intl.DateTimeFormat().resolvedOptions().timeZone) > fmt("America/Los_Angeles");
   } catch (e) { return false; }
 })();
-const PEEK_KEYS = ["steps", "sleep", "recovery", "strain", "dist"];
+const PEEK_KEYS = ["steps", "sleep", "recovery", "strain", "dist",
+  "hrv", "rhr", "maxhr", "stress", "stages", "battery", "hrload",
+  "hrSeries", "batterySeries", "sleepStart", "sleepEnd"];
 let peekSaved = null;
 function applyPeek(on) {
   if (on === peekActive) return;
@@ -2115,13 +2117,16 @@ function applyPeek(on) {
     PEOPLE.forEach((pp) => {
       peekSaved[pp.name] = {};
       PEEK_KEYS.forEach((k) => { if (pp[k]) peekSaved[pp.name][k] = pp[k][LAST]; });
+      peekSaved[pp.name].strainToday = pp.strainToday;
       const e = BOARD.peek.people.find((x) => (DISPLAY_NAMES[x.name] || x.name) === pp.name);
-      PEEK_KEYS.forEach((k) => { if (pp[k]) pp[k][LAST] = e ? e[k] : null; });
+      PEEK_KEYS.forEach((k) => { if (pp[k]) pp[k][LAST] = e && e[k] !== undefined ? e[k] : null; });
+      pp.strainToday = e && e.strainToday !== undefined ? e.strainToday : null;
     });
     peekActive = true;
   } else {
     if (peekSaved) PEOPLE.forEach((pp) => {
       PEEK_KEYS.forEach((k) => { if (pp[k] && peekSaved[pp.name]) pp[k][LAST] = peekSaved[pp.name][k]; });
+      if (peekSaved[pp.name]) pp.strainToday = peekSaved[pp.name].strainToday;
     });
     peekActive = false;
   }
@@ -2708,7 +2713,16 @@ function setView(view, push) {
   if (view === "charts" && activePeriodKey === "versus") setPeriod("today", push);
   syncPeriodPicker();
   if (view === "charts") requestAnimationFrame(renderChartsForPeriod);
-  if (view === "records") renderRecords();
+  if (view === "records") {
+    // Records are Pacific-anchored for everyone: render them from the
+    // un-swapped board even when this viewer's Today is the peek day,
+    // or the peek values land on Pacific today's date in the archive
+    // merge. Restore the peek afterwards so Today is unchanged.
+    const wasPeek = peekActive;
+    if (wasPeek) applyPeek(false);
+    renderRecords();
+    if (wasPeek) applyPeek(true);
+  }
   if (view === "rankings") renderWeekRecap();
   if (window.__renderHero) window.__renderHero();
   writeHash(push);
@@ -2908,7 +2922,13 @@ function personPointsToday(p) {
 }
 
 function personSparkline(p) {
-  const vals = recordedVals(p.steps);
+  // The sparkline is the Pacific 30-day window (its end label is
+  // DAYS[LAST]); when Today is the peek day, plot Pacific today's
+  // saved value at the end, not the peek value.
+  const stepsArr = (peekActive && peekSaved && peekSaved[p.name])
+    ? p.steps.map((v, i) => i === LAST ? peekSaved[p.name].steps : v)
+    : p.steps;
+  const vals = recordedVals(stepsArr);
   if (vals.length < 2) return "";
   const W = 640, H = 170, PL = 8, PR = 8, PT = 14, PB = 10;
   const max = Math.max.apply(null, vals);
@@ -2926,7 +2946,7 @@ function personSparkline(p) {
     seg = [];
   };
   let lastPt = null;
-  p.steps.forEach((v, i) => {
+  stepsArr.forEach((v, i) => {
     if (v === null || v === undefined) { flush(); return; }
     seg.push(x(i).toFixed(1) + "," + y(v).toFixed(1));
     lastPt = [x(i), y(v)];
@@ -3005,10 +3025,14 @@ function renderPersonDetail(p) {
   const wDistDays = recordedVals(p.dist, WEEK_IDXS).length;
   const wHrv = meanOf(recordedVals(p.hrv, WEEK_IDXS));
   const wRhr = recordedVals(p.rhr, WEEK_IDXS);
-  const wBest = (arr) => {
+  const wBest = (arr, key) => {
+    // Week aggregates are Pacific-anchored; at LAST use the saved
+    // Pacific value when Today is the peek day.
+    const val = (i) => (i === LAST && peekActive && peekSaved && peekSaved[p.name])
+      ? peekSaved[p.name][key] : arr[i];
     let best = null;
-    WEEK_IDXS.forEach((i) => { if (arr[i] != null && (best === null || arr[i] > arr[best])) best = i; });
-    return best === null ? null : DAYS[best] + " (" + Math.round(arr[best]) + ")";
+    WEEK_IDXS.forEach((i) => { if (val(i) != null && (best === null || val(i) > val(best))) best = i; });
+    return best === null ? null : DAYS[best] + " (" + Math.round(val(best)) + ")";
   };
   const weekRows =
       row("Total steps", w.steps == null ? null : fmt(w.steps)
@@ -3021,8 +3045,8 @@ function renderPersonDetail(p) {
     + row("Total strain", w.totalStrain == null || (!p.guest && !w.totalStrain) ? null : String(Math.round(w.totalStrain)))
     + row("Average HRV", wHrv === null ? null : String(Math.round(wHrv)))
     + row("Lowest resting heart rate", wRhr.length ? Math.round(Math.min.apply(null, wRhr)) + " bpm" : null)
-    + row("Best sleep", p.guest ? null : wBest(p.sleep))
-    + row("Best recovery", p.guest ? null : wBest(p.recovery));
+    + row("Best sleep", p.guest ? null : wBest(p.sleep, "sleep"))
+    + row("Best recovery", p.guest ? null : wBest(p.recovery, "recovery"));
 
   // Last 30 days
   const mo = p.monthly || {};
@@ -3967,8 +3991,13 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
           dyn.classList.toggle("headline-xlong", line.length > 108);
         }
         var upd = document.getElementById("hero-updated");
-        if (upd && B.meta && B.meta.updatedTimePT) {
-          upd.textContent = "Updated " + B.meta.updatedTimePT;
+        if (upd && B.meta && B.meta.updatedAt) {
+          var d = new Date(B.meta.updatedAt);
+          var local = new Intl.DateTimeFormat("en-US", {
+            month: "short", day: "numeric", hour: "numeric",
+            minute: "2-digit", timeZoneName: "short"
+          }).format(d);
+          upd.textContent = "Updated " + local;
           upd.hidden = false;
         }
       } catch (e) { /* fallback headline stays; board unaffected */ }
