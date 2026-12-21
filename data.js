@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 19",
    "Dec 20"
   ],
-  "updatedAt": "2026-12-21T04:56:50.868632Z",
-  "updatedTimePT": "8:56 PM PST",
-  "updatedLongPT": "Dec 20, 8:56 PM PST",
+  "updatedAt": "2026-12-21T04:59:28.138004Z",
+  "updatedTimePT": "8:59 PM PST",
+  "updatedLongPT": "Dec 20, 8:59 PM PST",
   "live": true
  },
  "days": [
@@ -13801,5 +13801,51 @@ window.BOARD_DATA = {
   "<b>Austin leads sleep</b> &mdash; avg 75.5 vs 74.3.",
   "<b>Austin leads recovery</b> &mdash; avg 72 vs 70.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
- ]
+ ],
+ "peek": {
+  "date": "2026-12-21",
+  "label": "Dec 21",
+  "people": [
+   {
+    "name": "Austin",
+    "steps": 14657,
+    "sleep": 77,
+    "recovery": 71,
+    "strain": 9,
+    "dist": 7.81
+   },
+   {
+    "name": "Ethan",
+    "steps": 382,
+    "sleep": null,
+    "recovery": null,
+    "strain": 0,
+    "dist": 0.2
+   },
+   {
+    "name": "Jacob",
+    "steps": 8373,
+    "sleep": 86.0,
+    "recovery": 73,
+    "strain": 7,
+    "dist": null
+   },
+   {
+    "name": "Ella",
+    "steps": 8422,
+    "sleep": null,
+    "recovery": null,
+    "strain": null,
+    "dist": 3.48
+   },
+   {
+    "name": "Rebecc",
+    "steps": 498,
+    "sleep": null,
+    "recovery": null,
+    "strain": null,
+    "dist": 0.21
+   }
+  ]
+ }
 };
