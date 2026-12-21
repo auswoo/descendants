@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 19",
    "Dec 20"
   ],
-  "updatedAt": "2026-12-21T06:26:42.433423Z",
-  "updatedTimePT": "10:26 PM PST",
-  "updatedLongPT": "Dec 20, 10:26 PM PST",
+  "updatedAt": "2026-12-21T06:57:21.436325Z",
+  "updatedTimePT": "10:57 PM PST",
+  "updatedLongPT": "Dec 20, 10:57 PM PST",
   "live": true
  },
  "days": [
@@ -11226,7 +11226,7 @@ window.BOARD_DATA = {
     3701,
     14895,
     4778,
-    2468
+    4181
    ],
    "stages": [
     null,
@@ -11510,7 +11510,7 @@ window.BOARD_DATA = {
     144,
     175,
     152,
-    146
+    150
    ],
    "dist": [
     null,
@@ -11574,7 +11574,7 @@ window.BOARD_DATA = {
     8,
     17,
     11,
-    4
+    6
    ],
    "hrload": [
     null,
@@ -11606,7 +11606,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    3.13
+    4.02
    ],
    "hrSeries": [
     null,
@@ -11737,29 +11737,29 @@ window.BOARD_DATA = {
     804
    ],
    "strainYesterday": 11,
-   "strainToday": 4,
+   "strainToday": 6,
    "hrvVsOwnYesterday": "HRV 103.11642 vs own avg 121",
    "hrvVsOwnToday": "HRV 115.40763 vs own avg 121",
    "weekly": {
-    "steps": 64802,
+    "steps": 66515,
     "dist": 0.0,
     "avgSleep": 74.3,
     "avgRecovery": 62,
     "avgHrv": 117.3,
-    "avgStrain": 11.7,
-    "totalStrain": 82,
+    "avgStrain": 12.0,
+    "totalStrain": 84,
     "lowRhr": 51.0,
     "bestRec": "Dec 14 (71)",
     "bestSleep": "Dec 16 (79.0)"
    },
    "monthly": {
-    "steps": 106552,
+    "steps": 108265,
     "dist": 0.0,
     "avgSleep": 68.9,
     "avgRecovery": 62,
     "avgHrv": 121.0,
-    "avgStrain": 12.7,
-    "totalStrain": 114,
+    "avgStrain": 12.9,
+    "totalStrain": 116,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (76)",
     "bestSleep": "Dec 16 (79.0)"
@@ -14056,7 +14056,7 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 9953,
+    "steps": 10346,
     "sleep": 86.0,
     "recovery": 73,
     "strain": 8,
@@ -14075,7 +14075,7 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 3.31,
+    "hrload": 3.42,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 24,
