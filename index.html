@@ -239,6 +239,7 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 .tree-person{position:absolute;transform:translateX(-50%);text-align:center;width:96px}
 .tree-photo{display:block;width:76px;height:76px;margin:0 auto;border-radius:3px;object-fit:cover;background:var(--photo-bg);border:1px solid var(--photo-border)}
 .tree-person.uncle .tree-photo{width:60px;height:60px}
+.tree-photo-blank{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:var(--muted)}
 .tree-name{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink)}
 .tree-value{display:block;margin-top:1px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:17px}
 .tree-person.leader .tree-name{color:var(--accent);font-weight:700;text-decoration:none}
@@ -512,11 +513,11 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
       <button type="button" data-metric="recovery" aria-pressed="false">Recovery</button>
       <button type="button" data-metric="strain" aria-pressed="false">Strain</button>
     </div>
-    <div class="tree" aria-label="Family tree: Great Great Grandma, then uncles Jadon and Jordan, then siblings Austin, Jacob and Ella, and their cousin Ethan">
-      <svg class="tree-svg" viewBox="0 0 720 346" preserveAspectRatio="none" aria-hidden="true"><path class="branch" d="M360,32 L360,44"/><path class="branch" d="M238,44 L482,44"/><path class="branch" d="M238,44 L238,62"/><path class="branch" d="M482,44 L482,62"/><path class="branch" d="M360,44 L360,188"/><path class="branch" d="M130,188 L605,188"/><path class="branch" d="M130,188 L130,204"/><path class="branch" d="M274,188 L274,204"/><path class="branch" d="M418,188 L418,204"/><path class="branch" d="M605,188 L605,204"/></svg>
+    <div class="tree" aria-label="Family tree: Great Great Grandma, then uncles Jadon and Jordan, then siblings Austin, Jacob and Ella, and their cousins Ethan and Rebecca">
+      <svg class="tree-svg" viewBox="0 0 720 346" preserveAspectRatio="none" aria-hidden="true"><path class="branch" d="M360,32 L360,44"/><path class="branch" d="M238,44 L482,44"/><path class="branch" d="M238,44 L238,62"/><path class="branch" d="M482,44 L482,62"/><path class="branch" d="M360,44 L360,188"/><path class="branch" d="M72,188 L648,188"/><path class="branch" d="M72,188 L72,204"/><path class="branch" d="M216,188 L216,204"/><path class="branch" d="M360,188 L360,204"/><path class="branch" d="M504,188 L504,204"/><path class="branch" d="M648,188 L648,204"/></svg>
       <span class="gg-label">Great Great Grandma</span>
       <div class="tree-person uncle" style="left:33%;top:62px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jadon" aria-label="View Jadon&rsquo;s stats"><img class="tree-photo" src="assets/jadon-photo.jpg" alt="Jadon" loading="eager"><span class="tree-name">Jadon</span><span class="tree-value" data-hero-person="Jadon"></span></button></div><div class="tree-person uncle" style="left:67%;top:62px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jordan" aria-label="View Jordan&rsquo;s stats"><img class="tree-photo" src="assets/jordan.jpg" alt="Jordan" loading="eager"><span class="tree-name">Jordan</span><span class="tree-value" data-hero-person="Jordan"></span></button></div>
-      <div class="tree-person" style="left:18%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Austin" aria-label="View Austin&rsquo;s stats"><img class="tree-photo" src="assets/austin.jpg" alt="Austin" loading="eager"><span class="tree-name">Austin</span><span class="tree-value" data-hero-person="Austin"></span></button></div><div class="tree-person" style="left:38%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jacob" aria-label="View Jacob&rsquo;s stats"><img class="tree-photo" src="assets/jacob-photo.jpg" alt="Jacob" loading="eager"><span class="tree-name">Jacob</span><span class="tree-value" data-hero-person="Jacob"></span></button></div><div class="tree-person" style="left:58%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ella" aria-label="View Ella&rsquo;s stats"><img class="tree-photo" src="assets/ella-photo.jpg" alt="Ella" loading="eager"><span class="tree-name">Ella</span><span class="tree-value" data-hero-person="Ella"></span></button><span class="tree-guest">Guest</span></div><div class="tree-person" style="left:84%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ethan" aria-label="View Ethan&rsquo;s stats"><img class="tree-photo" src="assets/ethan.jpg" alt="Ethan" loading="eager"><span class="tree-name">Ethan</span><span class="tree-value" data-hero-person="Ethan"></span></button></div>
+      <div class="tree-person" style="left:10%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Austin" aria-label="View Austin&rsquo;s stats"><img class="tree-photo" src="assets/austin.jpg" alt="Austin" loading="eager"><span class="tree-name">Austin</span><span class="tree-value" data-hero-person="Austin"></span></button></div><div class="tree-person" style="left:30%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Jacob" aria-label="View Jacob&rsquo;s stats"><img class="tree-photo" src="assets/jacob-photo.jpg" alt="Jacob" loading="eager"><span class="tree-name">Jacob</span><span class="tree-value" data-hero-person="Jacob"></span></button></div><div class="tree-person" style="left:50%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ella" aria-label="View Ella&rsquo;s stats"><img class="tree-photo" src="assets/ella-photo.jpg" alt="Ella" loading="eager"><span class="tree-name">Ella</span><span class="tree-value" data-hero-person="Ella"></span></button><span class="tree-guest">Guest</span></div><div class="tree-person" style="left:70%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Ethan" aria-label="View Ethan&rsquo;s stats"><img class="tree-photo" src="assets/ethan.jpg" alt="Ethan" loading="eager"><span class="tree-name">Ethan</span><span class="tree-value" data-hero-person="Ethan"></span></button></div><div class="tree-person" style="left:90%;top:204px"><button type="button" class="person-photo-btn tree-person-btn" data-person="Rebecca" aria-label="View Rebecca&rsquo;s stats"><span class="tree-photo tree-photo-blank" aria-hidden="true">R</span><span class="tree-name">Rebecca</span><span class="tree-value" data-hero-person="Rebecca"></span></button><span class="tree-guest">Guest</span></div>
     </div>
     <div class="hero-stats" id="hero-stats" hidden>
       <div class="hs-big">
@@ -2538,15 +2539,15 @@ function renderRecords() {
     if (rec) rows.push({ label, name: "Family", names: [], d: rec.d,
       sub: people + " people \u00b7 " + RDAYS[rec.d], val });
   };
-  famRow("Fewest family steps day", fewFam, fewFam && num(fewFam.v), 6);
+  famRow("Fewest family steps day", fewFam, fewFam && num(fewFam.v), RPEOPLE.length);
   famRow("Best family sleep", bestFamSleep,
     bestFamSleep && bestFamSleep.v.toFixed(1) + " avg", 5);
   famRow("Worst family sleep", worstFamSleep,
     worstFamSleep && worstFamSleep.v.toFixed(1) + " avg", 5);
   rows.push({ label: "Everyone over 10k", name: "Family", names: [],
     d: tenKLast == null ? 0 : tenKLast,
-    sub: tenKLast == null ? "6 people \u00b7 never yet"
-      : "6 people \u00b7 last " + RDAYS[tenKLast],
+    sub: tenKLast == null ? RPEOPLE.length + " people \u00b7 never yet"
+      : RPEOPLE.length + " people \u00b7 last " + RDAYS[tenKLast],
     val: tenKDdays + (tenKDdays === 1 ? " day" : " days") });
   famRow("Combined strain day", famStrain,
     famStrain && famStrain.v.toFixed(1), 5);
