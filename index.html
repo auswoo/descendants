@@ -3099,7 +3099,13 @@ function renderPersonDetail(p) {
 
 function refreshPersonDetail() {
   const p = PEOPLE.find((q) => q.name === openPersonName);
-  if (p) document.getElementById("person-content").innerHTML = renderPersonDetail(p);
+  if (!p) return;
+  // Detail "Today" always means the viewer's today, whatever period
+  // the sheet was opened from.
+  const wasPeek = peekActive;
+  if (VIEWER_AHEAD && !wasPeek) applyPeek(true);
+  document.getElementById("person-content").innerHTML = renderPersonDetail(p);
+  if (VIEWER_AHEAD && !wasPeek) applyPeek(false);
 }
 function openPerson(name, trigger) {
   const p = PEOPLE.find((q) => q.name === name);
