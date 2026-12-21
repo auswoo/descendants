@@ -645,6 +645,18 @@ const LAST = DAYS.length - 1;
 const PREV = LAST - 1;
 const LANDSCAPE_SHORT = window.matchMedia("(orientation: landscape) and (max-height: 500px)");
 function shortLandscape() { return LANDSCAPE_SHORT.matches; }
+// Display-name fixups: guest_name in a Shortcut is the storage key,
+// but the board can show a nicer name.
+const DISPLAY_NAMES = { Rebecc: "Rebecca" };
+BOARD.people.forEach((pp) => { if (DISPLAY_NAMES[pp.name]) pp.name = DISPLAY_NAMES[pp.name]; });
+if (window.HISTORY_DATA && window.HISTORY_DATA.people) {
+  Object.keys(DISPLAY_NAMES).forEach((k) => {
+    if (window.HISTORY_DATA.people[k] && !window.HISTORY_DATA.people[DISPLAY_NAMES[k]]) {
+      window.HISTORY_DATA.people[DISPLAY_NAMES[k]] = window.HISTORY_DATA.people[k];
+      delete window.HISTORY_DATA.people[k];
+    }
+  });
+}
 const PEOPLE = BOARD.people;
 // True guests (Ella, Apple Health steps-only) are ranked visibly on the
 // steps boards but are never in the points pool: overall/Lifetime points
