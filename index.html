@@ -3270,7 +3270,7 @@ function a2hsMaybeShow() {
   if (a2hsShown || a2hsIsDismissed()) return;
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) return;
   if (a2hsIsIOS) {
-    const shareSvg = '<svg class="a2hs-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=ACCENT stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/></svg>';
+    const shareSvg = '<svg class="a2hs-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/></svg>';
     a2hsShow('<span class="a2hs-text">Add to Home Screen: tap ' + shareSvg + ' Share, then Add to Home Screen.</span>');
   } else if (a2hsIsAndroid && a2hsDeferredPrompt) {
     const card = a2hsShow('<span class="a2hs-text">Add this leaderboard to your home screen.</span><button class="a2hs-install">Install</button>');
