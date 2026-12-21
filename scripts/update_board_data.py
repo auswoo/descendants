@@ -1440,6 +1440,12 @@ def main():
     today_pt = datetime.datetime.now(PT).date()
     dates = [today_pt - datetime.timedelta(days=29 - i) for i in range(30)]
     start, end = dates[0].isoformat(), dates[-1].isoformat()
+    # Peek day: Pacific tomorrow, for family ahead of Pacific (Japan).
+    # Fetched alongside the board window but kept OUT of people/dates so
+    # points, Week, Records and seasons never see the partial day.
+    peek_date = today_pt + datetime.timedelta(days=1)
+    peek_iso = peek_date.isoformat()
+    peek_rows = {}
 
     people = []
 
@@ -1448,7 +1454,7 @@ def main():
     # and writes back their own token; a failure for either aborts.
     whoop_data = {}
     for person, token_secret in WHOOP_PEOPLE:
-        ok, whoop_rows = fetch_whoop(start, end, person, token_secret)
+        ok, whoop_rows = fetch_whoop(start, peek_iso, person, token_secret)
         if not ok:
             print("fetch failed for %s (Whoop), publishing nothing"
                   % person, file=sys.stderr)
@@ -1460,7 +1466,7 @@ def main():
         if not api_key:
             print("missing secret %s" % env_var, file=sys.stderr)
             return 2
-        ok, rows = fetch_person(api_key, start, end)
+        ok, rows = fetch_person(api_key, start, peek_iso)
         if not ok:
             print("fetch failed for %s, publishing nothing" % name,
                   file=sys.stderr)
@@ -1473,6 +1479,7 @@ def main():
         print("%s: %d/30 sleep, %d/30 hrv, %d/30 steps"
               % (name, recorded["sleep"], recorded["hrv"], recorded["steps"]),
               file=sys.stderr)
+        peek_rows[name] = rows
         people.append(compute_person(name, dates, rows))
         print("%s: baseline30=%s"
               % (name, people[-1]["hrvBaseline30"]), file=sys.stderr)
@@ -1487,6 +1494,7 @@ def main():
         print("%s: %d/30 sleep, %d/30 hrv, %d/30 steps"
               % (person, recorded["sleep"], recorded["hrv"],
                  recorded["steps"]), file=sys.stderr)
+        peek_rows[person] = rows
         people.append(compute_person(person, dates, rows, whoop=True))
         print("%s: baseline30=%s"
               % (person, people[-1]["hrvBaseline30"]), file=sys.stderr)
@@ -1495,10 +1503,11 @@ def main():
     # ella_steps.json (written by the ingest step when her Shortcut
     # dispatches with ella_days). Missing/corrupt file = all-null Ella, never
     # a failed run.
-    guests = load_guests(dates)
+    guests = load_guests(dates + [peek_date])
     for guest_name, guest_rows in guests:
         print("%s (guest): %d/30 steps days" % (guest_name, len(guest_rows)),
               file=sys.stderr)
+        peek_rows[guest_name] = guest_rows
         people.append(compute_person(guest_name, dates, guest_rows, guest=True))
 
     now_pt = datetime.datetime.now(PT)
@@ -1509,6 +1518,23 @@ def main():
         now_pt.strftime("%Z"))
     updated_long = "%s %d, %s" % (
         MONTHS[now_pt.month - 1], now_pt.day, updated_time)
+
+    peek_people = []
+    for person_obj in people:
+        nm = person_obj["name"]
+        ext = compute_person(nm, dates + [peek_date],
+                             peek_rows.get(nm, {}),
+                             whoop=nm in dict(WHOOP_PEOPLE),
+                             guest=bool(person_obj.get("guest")))
+        entry = {"name": nm}
+        for key in ("steps", "sleep", "recovery", "strain", "dist"):
+            entry[key] = ext[key][-1] if ext.get(key) else None
+        if any(entry[k] is not None for k in ("steps", "sleep", "recovery", "strain")):
+            peek_people.append(entry)
+    peek = {"date": peek_iso, "label": day_label(peek_date),
+            "people": peek_people} if peek_people else None
+    print("peek %s: %s" % (peek_iso, [e["name"] for e in peek_people]),
+          file=sys.stderr)
 
     board = {
         "meta": {
@@ -1525,6 +1551,7 @@ def main():
         "people": [{k: v for k, v in p.items() if not k.startswith("_")}
                    for p in people],
         "summary": build_summary(people),
+        "peek": peek,
     }
 
     tmp_path = "data.js.tmp"
