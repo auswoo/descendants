@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-21T20:26:37.480751Z",
-  "updatedTimePT": "12:26 PM PST",
-  "updatedLongPT": "Dec 21, 12:26 PM PST",
+  "updatedAt": "2026-12-21T20:56:52.798180Z",
+  "updatedTimePT": "12:56 PM PST",
+  "updatedLongPT": "Dec 21, 12:56 PM PST",
   "live": true
  },
  "days": [
@@ -11601,7 +11601,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    8.06,
+    8.18,
     null
    ],
    "hrSeries": [
@@ -12306,7 +12306,7 @@ window.BOARD_DATA = {
     6.38,
     6.62,
     8.3,
-    7.55
+    7.68
    ],
    "hrSeries": [
     null,
