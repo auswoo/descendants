@@ -2704,6 +2704,7 @@ function renderRecords() {
   if (zeroHolders.length) candidates.push(pick(zeroHolders, 3) +
     " holds zero records. A minimalist.");
   // A record set in the last 7 days always headlines; otherwise rotate.
+  window.__recordRows = rows;
   window.__recordsHeadline = recent && candidates.length
     ? candidates[0]
     : candidates.length ? candidates[seed % candidates.length] : "The record book.";
@@ -2734,7 +2735,8 @@ function setView(view, push) {
     // un-swapped board even when this viewer's Today is the peek day,
     // or the peek values land on Pacific today's date in the archive
     // merge. Restore the peek afterwards so Today is unchanged.
-    const wasPeek = peekActive;
+    if (!window.__recordRows) renderRecords();
+  const wasPeek = peekActive;
     if (wasPeek) applyPeek(false);
     renderRecords();
     if (wasPeek) applyPeek(true);
@@ -3100,6 +3102,13 @@ function renderPersonDetail(p) {
     lifetimeSection = section("Lifetime", rows);
   }
 
+  let recordsSection = "";
+  if (window.__recordRows) {
+    const mine = window.__recordRows.filter((r) =>
+      (r.names || [r.name]).includes(p.name));
+    if (mine.length) recordsSection = section("Records held",
+      mine.map((r) => row(r.label, r.val)).join(""));
+  }
   const spark = personSparkline(p);
   return '<div class="person-head">'
     + (AVATARS[p.name] ? '<img class="person-photo" src="' + AVATARS[p.name] + '" alt="">' : '')
@@ -3110,7 +3119,8 @@ function renderPersonDetail(p) {
     + section("This week", weekRows)
     + section("Last 30 days", monthRows)
     + (spark ? '<section class="person-section"><h3>Steps, last ' + DAYS.length + ' days</h3>' + spark + '</section>' : '')
-    + lifetimeSection;
+    + lifetimeSection
+    + recordsSection;
 }
 
 function refreshPersonDetail() {
@@ -3118,6 +3128,7 @@ function refreshPersonDetail() {
   if (!p) return;
   // Detail "Today" always means the viewer's today, whatever period
   // the sheet was opened from.
+  if (!window.__recordRows) renderRecords();
   const wasPeek = peekActive;
   if (VIEWER_AHEAD && !wasPeek) applyPeek(true);
   document.getElementById("person-content").innerHTML = renderPersonDetail(p);
