@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-21T15:56:54.407324Z",
-  "updatedTimePT": "7:56 AM PST",
-  "updatedLongPT": "Dec 21, 7:56 AM PST",
+  "updatedAt": "2026-12-21T16:27:01.766541Z",
+  "updatedTimePT": "8:27 AM PST",
+  "updatedLongPT": "Dec 21, 8:27 AM PST",
   "live": true
  },
  "days": [
@@ -11597,7 +11597,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    6.98,
+    7.1,
     null
    ],
    "hrSeries": [
@@ -12270,7 +12270,7 @@ window.BOARD_DATA = {
     11,
     12,
     13,
-    11
+    12
    ],
    "hrload": [
     null,
@@ -12302,7 +12302,7 @@ window.BOARD_DATA = {
     6.38,
     6.62,
     8.3,
-    6.38
+    6.51
    ],
    "hrSeries": [
     null,
@@ -12433,7 +12433,7 @@ window.BOARD_DATA = {
     455
    ],
    "strainYesterday": 13,
-   "strainToday": 11,
+   "strainToday": 12,
    "hrvVsOwnYesterday": "HRV 49.60084 vs own avg 44",
    "hrvVsOwnToday": "HRV 44.858177 vs own avg 44",
    "weekly": {
@@ -12442,8 +12442,8 @@ window.BOARD_DATA = {
     "avgSleep": 86.0,
     "avgRecovery": 73,
     "avgHrv": 44.9,
-    "avgStrain": 11.0,
-    "totalStrain": 11,
+    "avgStrain": 12.0,
+    "totalStrain": 12,
     "lowRhr": 59.0,
     "bestRec": "Dec 21 (73)",
     "bestSleep": "Dec 21 (86.0)"
@@ -12454,8 +12454,8 @@ window.BOARD_DATA = {
     "avgSleep": 70.0,
     "avgRecovery": 63,
     "avgHrv": 44.4,
-    "avgStrain": 11.6,
-    "totalStrain": 116,
+    "avgStrain": 11.7,
+    "totalStrain": 117,
     "lowRhr": 55.0,
     "bestRec": "Dec 18 (75)",
     "bestSleep": "Dec 21 (86.0)"
@@ -13804,22 +13804,22 @@ window.BOARD_DATA = {
   "people": [
    {
     "name": "Austin",
-    "steps": 63,
+    "steps": 231,
     "sleep": null,
     "recovery": null,
     "strain": 0,
-    "dist": 0.03,
+    "dist": 0.12,
     "hrv": null,
-    "rhr": 69,
-    "maxhr": 85,
-    "stress": 48,
+    "rhr": 59,
+    "maxhr": 94,
+    "stress": 34,
     "stages": null,
     "battery": [
-     8,
+     7,
      0,
-     0
+     1
     ],
-    "hrload": 0.08,
+    "hrload": 0.36,
     "hrSeries": [
      null,
      null,
@@ -13836,8 +13836,8 @@ window.BOARD_DATA = {
      null,
      null,
      78,
-     null,
-     null,
+     70,
+     71,
      null,
      null,
      null,
@@ -13886,7 +13886,7 @@ window.BOARD_DATA = {
      null,
      null,
      8,
-     null,
+     7,
      null,
      null,
      null,
