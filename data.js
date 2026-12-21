@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-21T19:26:47.964176Z",
-  "updatedTimePT": "11:26 AM PST",
-  "updatedLongPT": "Dec 21, 11:26 AM PST",
+  "updatedAt": "2026-12-21T19:56:48.593499Z",
+  "updatedTimePT": "11:56 AM PST",
+  "updatedLongPT": "Dec 21, 11:56 AM PST",
   "live": true
  },
  "days": [
@@ -3824,7 +3824,7 @@ window.BOARD_DATA = {
     78,
     83,
     66,
-    null
+    82
    ],
    "recovery": [
     56,
@@ -3832,31 +3832,31 @@ window.BOARD_DATA = {
     66,
     57,
     69,
-    44,
-    84,
+    43,
+    83,
     77,
     null,
     27,
     19,
     72,
     47,
-    74,
+    73,
     68,
-    63,
+    62,
     73,
     65,
     41,
     76,
     81,
     86,
-    75,
+    74,
     33,
     88,
     56,
     74,
     74,
     60,
-    null
+    74
    ],
    "hrv": [
     67,
@@ -3888,9 +3888,9 @@ window.BOARD_DATA = {
     79,
     71,
     70,
-    null
+    69
    ],
-   "hrvBaseline30": 67.3,
+   "hrvBaseline30": 67.4,
    "rhr": [
     55,
     49,
@@ -4097,7 +4097,11 @@ window.BOARD_DATA = {
      67,
      22
     ],
-    null
+    [
+     19,
+     62,
+     19
+    ]
    ],
    "battery": [
     [
@@ -4246,9 +4250,9 @@ window.BOARD_DATA = {
      84
     ],
     [
-     81,
-     71,
-     2
+     92,
+     83,
+     3
     ]
    ],
    "stress": [
@@ -4409,7 +4413,7 @@ window.BOARD_DATA = {
     7.05,
     6.6,
     9.06,
-    1.45
+    1.97
    ],
    "hrSeries": [
     [
@@ -5880,13 +5884,13 @@ window.BOARD_DATA = {
      54,
      57,
      60,
+     54,
+     58,
+     61,
      57,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     60,
+     57,
+     61,
      null,
      null,
      null,
@@ -7367,27 +7371,27 @@ window.BOARD_DATA = {
     [
      null,
      11,
-     13,
-     16,
-     18,
+     14,
+     17,
      21,
-     26,
-     32,
-     39,
-     45,
-     52,
-     58,
-     62,
-     66,
-     71,
-     75,
+     24,
+     27,
+     30,
+     35,
+     41,
+     48,
+     54,
+     60,
+     67,
+     73,
+     78,
      79,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     81,
+     83,
+     85,
+     87,
+     89,
+     91,
      null,
      null,
      null,
@@ -7445,7 +7449,7 @@ window.BOARD_DATA = {
     237,
     264,
     203,
-    null
+    101
    ],
    "sleepEnd": [
     575,
@@ -7477,30 +7481,30 @@ window.BOARD_DATA = {
     696,
     706,
     556,
-    null
+    646
    ],
    "strainYesterday": 11,
    "strainToday": 2,
    "hrvVsOwnYesterday": "HRV 70 vs own avg 67",
-   "hrvVsOwnToday": "HRV \u2014",
+   "hrvVsOwnToday": "HRV 69 vs own avg 67",
    "weekly": {
     "steps": 134,
     "dist": 0.07,
-    "avgSleep": null,
-    "avgRecovery": null,
-    "avgHrv": null,
+    "avgSleep": 82.0,
+    "avgRecovery": 74,
+    "avgHrv": 69.0,
     "avgStrain": 2.0,
     "totalStrain": 2,
     "lowRhr": 50,
-    "bestRec": "\u2014",
-    "bestSleep": "\u2014"
+    "bestRec": "Dec 21 (74)",
+    "bestSleep": "Dec 21 (82)"
    },
    "monthly": {
     "steps": 278867,
     "dist": 143.7,
-    "avgSleep": 70.9,
+    "avgSleep": 71.3,
     "avgRecovery": 64,
-    "avgHrv": 67.3,
+    "avgHrv": 67.4,
     "avgStrain": 12.1,
     "totalStrain": 363,
     "lowRhr": 49,
@@ -11597,7 +11601,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    7.82,
+    7.94,
     null
    ],
    "hrSeries": [
@@ -12302,7 +12306,7 @@ window.BOARD_DATA = {
     6.38,
     6.62,
     8.3,
-    7.29
+    7.42
    ],
    "hrSeries": [
     null,
@@ -13794,9 +13798,9 @@ window.BOARD_DATA = {
  ],
  "summary": [
   "<b>Ella leads steps</b> &mdash; 35,549 vs 32,384 this week (1.1\u00d7).",
-  "<b>Jacob leads sleep</b> &mdash; avg 86.0 vs 77.0.",
-  "<b>Jacob leads recovery</b> &mdash; avg 73 vs 71.",
-  "<b>Bottom line</b> &mdash; Jacob leads the last full day; Jacob leads the week."
+  "<b>Jacob leads sleep</b> &mdash; avg 86.0 vs 82.0.",
+  "<b>Jordan leads recovery</b> &mdash; avg 74 vs 73.",
+  "<b>Bottom line</b> &mdash; Jacob leads the last full day; Jordan leads the week."
  ],
  "peek": {
   "date": "2026-12-22",
