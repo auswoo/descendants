@@ -2095,8 +2095,39 @@ countUpVals();
 // keys stay daily/weekly/monthly/season/versus so every existing
 // renderer and the hero keep working unchanged.
 const PERIOD_UI_TO_KEY = { "today": "daily", "yesterday": "daily", "week": "weekly", "month": "monthly", "all-time": "season", "versus": "versus" };
+let peekActive = false;
+// Viewers whose local date is ahead of Pacific (e.g. Japan) get the
+// peek day as their Today; Pacific today becomes their Yesterday.
+const VIEWER_AHEAD = (() => {
+  try {
+    if (!BOARD.peek || !BOARD.peek.people || !BOARD.peek.people.length) return false;
+    const fmt = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    return fmt(Intl.DateTimeFormat().resolvedOptions().timeZone) > fmt("America/Los_Angeles");
+  } catch (e) { return false; }
+})();
+const PEEK_KEYS = ["steps", "sleep", "recovery", "strain", "dist"];
+let peekSaved = null;
+function applyPeek(on) {
+  if (on === peekActive) return;
+  if (on) {
+    if (!BOARD.peek || !BOARD.peek.people) return;
+    peekSaved = {};
+    PEOPLE.forEach((pp) => {
+      peekSaved[pp.name] = {};
+      PEEK_KEYS.forEach((k) => { if (pp[k]) peekSaved[pp.name][k] = pp[k][LAST]; });
+      const e = BOARD.peek.people.find((x) => (DISPLAY_NAMES[x.name] || x.name) === pp.name);
+      PEEK_KEYS.forEach((k) => { if (pp[k]) pp[k][LAST] = e ? e[k] : null; });
+    });
+    peekActive = true;
+  } else {
+    if (peekSaved) PEOPLE.forEach((pp) => {
+      PEEK_KEYS.forEach((k) => { if (pp[k] && peekSaved[pp.name]) pp[k][LAST] = peekSaved[pp.name][k]; });
+    });
+    peekActive = false;
+  }
+}
 function periodUiKey() {
-  if (activePeriodKey === "daily") return currentDay === LAST ? "today" : "yesterday";
+  if (activePeriodKey === "daily") return peekActive ? "today" : (currentDay === LAST ? (VIEWER_AHEAD ? "yesterday" : "today") : "yesterday");
   if (activePeriodKey === "weekly") return "week";
   if (activePeriodKey === "monthly") return "month";
   if (activePeriodKey === "season") return "all-time";
@@ -2146,8 +2177,9 @@ function setPeriod(ui, push) {
   if (!PERIOD_UI_TO_KEY[ui]) ui = "today";
   // Versus has no Charts meaning; fall back to Today there.
   if (activeView === "charts" && ui === "versus") ui = "today";
+  applyPeek(ui === "today" && VIEWER_AHEAD);
   if (ui === "today") currentDay = LAST;
-  if (ui === "yesterday") currentDay = PREV;
+  if (ui === "yesterday") currentDay = VIEWER_AHEAD ? LAST : PREV;
   activePeriodKey = PERIOD_UI_TO_KEY[ui];
   ["daily", "weekly", "monthly", "season", "versus"].forEach((v) => {
     document.getElementById(v + "-view").classList.toggle("hidden", v !== activePeriodKey);
@@ -2161,7 +2193,7 @@ function setPeriod(ui, push) {
     else if (activePeriodKey === "weekly") label = currentWeekLabel();
     else if (activePeriodKey === "monthly") label = "Last 30 days";
     else if (activePeriodKey === "versus") label = "Head-to-head";
-    else label = DAYS[currentDay] + ", " + META.endDate.slice(0, 4);
+    else label = (peekActive && BOARD.peek ? BOARD.peek.label : DAYS[currentDay]) + ", " + META.endDate.slice(0, 4);
     document.getElementById("sub-line").textContent = label;
   }
   if (activePeriodKey === "daily") renderDaily(currentDay);
@@ -3667,10 +3699,10 @@ else window.addEventListener("load", a2hsStart);
     function lowStepsFair(ui) {
       return ui === "yesterday" || pacificHourNow() >= 18;
     }
-    function periodSentence(ui) {
+    function periodSentence(ui, dayShift) {
       var scored;
       if (ui === "today") scored = overallScores("daily", last);
-      else if (ui === "yesterday") scored = overallScores("daily", last - 1);
+      else if (ui === "yesterday") scored = overallScores("daily", last - 1 + (dayShift || 0));
       else if (ui === "week") scored = overallScores("weekly", null);
       else if (ui === "month") scored = overallScores("monthly", null);
       else if (ui === "all-time") scored = overallScores("season", null);
@@ -3702,7 +3734,7 @@ else window.addEventListener("load", a2hsStart);
         scoredHas: "has scored"
       };
       // Actual step counts for data-specific variants (daily only).
-      var dayIdx = ui === "today" ? last : ui === "yesterday" ? last - 1 : null;
+      var dayIdx = ui === "today" ? last : ui === "yesterday" ? last - 1 + (dayShift || 0) : null;
       var stepsOf = function (e) {
         return dayIdx != null && e.person.steps ? e.person.steps[dayIdx] : null;
       };
@@ -3927,7 +3959,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         if (view === "records") line = window.__recordsHeadline || "The record book.";
         else if (view === "charts") line = chartsTitle(ui);
         else if (ui === "versus") line = versusSentence();
-        else line = periodSentence(ui);
+        else line = periodSentence(ui, (typeof VIEWER_AHEAD !== "undefined" && VIEWER_AHEAD && ui === "yesterday") ? 1 : 0);
         var dyn = document.getElementById("hero-dynamic");
         if (dyn && line) {
           dyn.textContent = line;
