@@ -2735,8 +2735,7 @@ function setView(view, push) {
     // un-swapped board even when this viewer's Today is the peek day,
     // or the peek values land on Pacific today's date in the archive
     // merge. Restore the peek afterwards so Today is unchanged.
-    if (!window.__recordRows) renderRecords();
-  const wasPeek = peekActive;
+    const wasPeek = peekActive;
     if (wasPeek) applyPeek(false);
     renderRecords();
     if (wasPeek) applyPeek(true);
@@ -3103,11 +3102,24 @@ function renderPersonDetail(p) {
   }
 
   let recordsSection = "";
-  if (window.__recordRows) {
-    const mine = window.__recordRows.filter((r) =>
-      (r.names || [r.name]).includes(p.name));
-    if (mine.length) recordsSection = section("Records held",
-      mine.map((r) => row(r.label, r.val)).join(""));
+  const ds = recordsDataset();
+  const rp = ds.people.find((q) => q.name === p.name);
+  if (rp) {
+    const bestOf = (key) => {
+      let b = null;
+      (rp[key] || []).forEach((v, d) => { if (v != null && (!b || v > b.v)) b = { v, d }; });
+      return b;
+    };
+    const pb = (label, key, fmtV) => {
+      const b = bestOf(key);
+      return b ? row(label, fmtV(b.v) + sub("&middot; " + ds.labels[b.d])) : "";
+    };
+    const rowsPb =
+        pb("Most steps in a day", "steps", (v) => fmt(v))
+      + (p.guest ? "" : pb("Best sleep", "sleep", (v) => String(Math.round(v)))
+      + pb("Best recovery", "recovery", (v) => String(Math.round(v)))
+      + pb("Highest strain", "strain", (v) => v.toFixed(1)));
+    if (rowsPb) recordsSection = section("Lifetime bests", rowsPb);
   }
   const spark = personSparkline(p);
   return '<div class="person-head">'
@@ -3128,7 +3140,6 @@ function refreshPersonDetail() {
   if (!p) return;
   // Detail "Today" always means the viewer's today, whatever period
   // the sheet was opened from.
-  if (!window.__recordRows) renderRecords();
   const wasPeek = peekActive;
   if (VIEWER_AHEAD && !wasPeek) applyPeek(true);
   document.getElementById("person-content").innerHTML = renderPersonDetail(p);
