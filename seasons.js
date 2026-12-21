@@ -377,6 +377,73 @@ window.SEASON_DATA = {
      "avgStrain": 12.7
     }
    }
+  },
+  {
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "winners": {
+    "recovery": [
+     "Austin"
+    ],
+    "sleep": [
+     "Austin"
+    ],
+    "steps": [
+     "Austin"
+    ],
+    "strain": [
+     "Austin"
+    ],
+    "overall": [
+     "Austin"
+    ]
+   },
+   "points": {
+    "Austin": 12,
+    "Jordan": 4,
+    "Ethan": 5,
+    "Jadon": 6,
+    "Jacob": 5
+   },
+   "played": [
+    "Austin",
+    "Ethan",
+    "Jacob",
+    "Jadon",
+    "Jordan"
+   ],
+   "values": {
+    "Austin": {
+     "steps": 96594,
+     "avgSleep": 75.5,
+     "avgRecovery": 71,
+     "avgStrain": 13.6
+    },
+    "Jordan": {
+     "steps": 49740,
+     "avgSleep": 73.3,
+     "avgRecovery": 66,
+     "avgStrain": 10.0
+    },
+    "Ethan": {
+     "steps": 48221,
+     "avgSleep": 73.8,
+     "avgRecovery": 70,
+     "avgStrain": 11.3
+    },
+    "Jadon": {
+     "steps": 67176,
+     "avgSleep": 74.3,
+     "avgRecovery": 62,
+     "avgStrain": 12.1
+    },
+    "Jacob": {
+     "steps": 71049,
+     "avgSleep": 67.3,
+     "avgRecovery": 64,
+     "avgStrain": 11.0
+    }
+   }
   }
  ]
 };
