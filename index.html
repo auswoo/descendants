@@ -225,9 +225,6 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
    step down so the headline stays within three lines. */
 .hero h1.hero-dynamic.headline-long{font-size:clamp(20px,5.3vw,26px)}
 .hero h1.hero-dynamic.headline-xlong{font-size:clamp(17px,4.5vw,23px)}
-.peek-card{margin-top:14px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0;font-size:13px;color:var(--muted)}
-.peek-card b{color:var(--ink);font-weight:600}
-.peek-row{display:flex;justify-content:space-between;padding:2px 0}
 .updated-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px}
 .hero-updated{margin-top:0;font-size:13px;color:var(--faint)}
 .tree{position:relative;height:346px;max-width:700px;margin:6px auto 0}
@@ -507,7 +504,6 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
       </div>
     </div>
     </div>
-    <div id="peek-card" class="peek-card" hidden></div>
   </header>
 
   <section id="view-tree" class="app-view" aria-label="Tree">
@@ -667,25 +663,6 @@ const PEOPLE = BOARD.people;
 // steps boards but are never in the points pool: overall/Lifetime points
 // are calculated among MEMBERS only, so a guest cannot displace anyone.
 const MEMBERS = PEOPLE.filter((p) => !p.guest);
-// Peek: Pacific-tomorrow for family ahead of Pacific. Read-only card,
-// never in points/Week/Records.
-(function renderPeek() {
-  const peek = BOARD.peek;
-  const el = document.getElementById("peek-card");
-  if (!peek || !peek.people || !peek.people.length || !el) return;
-  const rows = peek.people.slice().sort((a, b) => (b.steps || 0) - (a.steps || 0))
-    .map((e) => {
-      const bits = [];
-      if (e.steps != null) bits.push(e.steps.toLocaleString("en-US") + " steps");
-      if (e.sleep != null) bits.push("sleep " + Math.round(e.sleep));
-      if (e.recovery != null) bits.push("recovery " + Math.round(e.recovery));
-      if (e.strain != null) bits.push("strain " + e.strain.toFixed(1));
-      const nm = DISPLAY_NAMES[e.name] || e.name;
-      return '<div class="peek-row"><b>' + nm + '</b><span>' + bits.join(" \u00b7 ") + '</span></div>';
-    }).join("");
-  el.innerHTML = '<div style="margin-bottom:4px">Ahead of Pacific \u00b7 ' + peek.label + '</div>' + rows;
-  el.hidden = false;
-})();
 const META = BOARD.meta;
 let activePeriodKey = "daily"; // daily|weekly|monthly|season|versus
 let activeView = "tree"; // tree|rankings|charts
