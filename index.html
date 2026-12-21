@@ -2150,7 +2150,12 @@ function syncPeriodPicker() {
   if (picker) picker.style.visibility = activeView === "records" ? "hidden" : "";
   const ui = periodUiKey();
   const label = document.getElementById("period-chip-label");
-  if (label) label.textContent = PERIOD_LABELS[ui] || "Today";
+  if (label) {
+    let txt = PERIOD_LABELS[ui] || "Today";
+    if (ui === "today") txt += " \u00b7 " + (peekActive && BOARD.peek ? BOARD.peek.label : DAYS[LAST]);
+    else if (ui === "yesterday") txt += " \u00b7 " + DAYS[VIEWER_AHEAD ? LAST : PREV];
+    label.textContent = txt;
+  }
   // Versus only applies to Tree/Rankings; Charts omits it (and its
   // divider) from the period menu entirely.
   const hideVersus = activeView === "charts";
@@ -4000,8 +4005,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
         if (upd && B.meta && B.meta.updatedAt) {
           var d = new Date(B.meta.updatedAt);
           var local = new Intl.DateTimeFormat("en-US", {
-            month: "short", day: "numeric", hour: "numeric",
-            minute: "2-digit", timeZoneName: "short"
+            hour: "numeric", minute: "2-digit", timeZoneName: "short"
           }).format(d);
           upd.textContent = "Updated " + local;
           upd.hidden = false;
