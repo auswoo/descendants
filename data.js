@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-21T11:26:36.705330Z",
-  "updatedTimePT": "3:26 AM PST",
-  "updatedLongPT": "Dec 21, 3:26 AM PST",
+  "updatedAt": "2026-12-21T11:56:41.964329Z",
+  "updatedTimePT": "3:56 AM PST",
+  "updatedLongPT": "Dec 21, 3:56 AM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     20884,
     10055,
     20576,
-    23848
+    25070
    ],
    "stages": [
     [
@@ -530,9 +530,9 @@ window.BOARD_DATA = {
      83
     ],
     [
-     24,
+     18,
      72,
-     55
+     61
     ]
    ],
    "stress": [
@@ -565,7 +565,7 @@ window.BOARD_DATA = {
     30,
     26,
     31,
-    23
+    26
    ],
    "maxhr": [
     169,
@@ -629,7 +629,7 @@ window.BOARD_DATA = {
     11.11,
     5.38,
     11.13,
-    12.75
+    13.4
    ],
    "strain": [
     14,
@@ -661,7 +661,7 @@ window.BOARD_DATA = {
     15,
     15,
     14,
-    12
+    13
    ],
    "hrload": [
     8.69,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     9.5,
     9.72,
     9.19,
-    6.86
+    7.65
    ],
    "hrSeries": [
     [
@@ -2152,9 +2152,9 @@ window.BOARD_DATA = {
      68,
      71,
      78,
-     73,
-     null,
-     null,
+     76,
+     84,
+     92,
      null,
      null,
      null,
@@ -3654,17 +3654,17 @@ window.BOARD_DATA = {
      null,
      null,
      null,
-     23,
-     21,
-     19,
-     17,
+     null,
+     null,
+     18,
      16,
-     14,
+     15,
+     13,
      12,
-     11,
+     10,
      9,
      7,
-     6,
+     5,
      9,
      15,
      20,
@@ -3676,21 +3676,21 @@ window.BOARD_DATA = {
      55,
      60,
      66,
-     71,
+     72,
      76,
      75,
      72,
-     69,
-     66,
-     64,
-     61,
-     58,
-     55,
+     70,
+     67,
+     65,
+     62,
+     59,
+     57,
+     54,
      52,
      49,
-     47,
-     null,
-     null,
+     46,
+     44,
      null,
      null,
      null,
@@ -3764,29 +3764,29 @@ window.BOARD_DATA = {
     438
    ],
    "strainYesterday": 14,
-   "strainToday": 12,
+   "strainToday": 13,
    "hrvVsOwnYesterday": "HRV 65 vs own avg 57",
    "hrvVsOwnToday": "HRV 62 vs own avg 57",
    "weekly": {
-    "steps": 23848,
-    "dist": 12.75,
+    "steps": 25070,
+    "dist": 13.4,
     "avgSleep": 77.0,
     "avgRecovery": 71,
     "avgHrv": 62.0,
-    "avgStrain": 12.0,
-    "totalStrain": 12,
+    "avgStrain": 13.0,
+    "totalStrain": 13,
     "lowRhr": 55,
     "bestRec": "Dec 21 (71)",
     "bestSleep": "Dec 21 (77)"
    },
    "monthly": {
-    "steps": 314641,
-    "dist": 171.85,
+    "steps": 315863,
+    "dist": 172.5,
     "avgSleep": 83.7,
     "avgRecovery": 71,
     "avgHrv": 57.3,
     "avgStrain": 12.8,
-    "totalStrain": 384,
+    "totalStrain": 385,
     "lowRhr": 52,
     "bestRec": "Dec 11 (85)",
     "bestSleep": "Nov 30 (98)"
@@ -11597,7 +11597,7 @@ window.BOARD_DATA = {
     6.2,
     11.96,
     8.61,
-    5.9,
+    6.02,
     null
    ],
    "hrSeries": [
@@ -11918,7 +11918,7 @@ window.BOARD_DATA = {
     14412,
     12469,
     12397,
-    13170
+    13178
    ],
    "stages": [
     null,
@@ -12302,7 +12302,7 @@ window.BOARD_DATA = {
     6.38,
     6.62,
     8.3,
-    4.81
+    4.93
    ],
    "hrSeries": [
     null,
@@ -12437,7 +12437,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 49.60084 vs own avg 44",
    "hrvVsOwnToday": "HRV 44.858177 vs own avg 44",
    "weekly": {
-    "steps": 13170,
+    "steps": 13178,
     "dist": 0.0,
     "avgSleep": 86.0,
     "avgRecovery": 73,
@@ -12449,7 +12449,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 21 (86.0)"
    },
    "monthly": {
-    "steps": 102072,
+    "steps": 102080,
     "dist": 0.0,
     "avgSleep": 70.0,
     "avgRecovery": 63,
@@ -13793,7 +13793,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 24,213 vs 23,848 this week (1.0\u00d7).",
+  "<b>Austin leads steps</b> &mdash; 25,070 vs 24,213 this week (1.0\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 86.0 vs 77.0.",
   "<b>Jacob leads recovery</b> &mdash; avg 73 vs 71.",
   "<b>Bottom line</b> &mdash; Jacob leads the last full day; Jacob leads the week."
