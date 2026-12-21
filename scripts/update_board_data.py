@@ -1527,8 +1527,15 @@ def main():
                              whoop=nm in dict(WHOOP_PEOPLE),
                              guest=bool(person_obj.get("guest")))
         entry = {"name": nm}
-        for key in ("steps", "sleep", "recovery", "strain", "dist"):
+        # Carry every per-day field the frontend shows for "Today", not
+        # just the scored four, so a Japan viewer's Charts/detail sheet
+        # show the peek day too instead of Pacific yesterday's series.
+        for key in ("steps", "sleep", "recovery", "strain", "dist",
+                    "hrv", "rhr", "maxhr", "stress", "stages", "battery",
+                    "hrload", "hrSeries", "batterySeries",
+                    "sleepStart", "sleepEnd"):
             entry[key] = ext[key][-1] if ext.get(key) else None
+        entry["strainToday"] = ext.get("strainToday")
         if any(entry[k] is not None for k in ("steps", "sleep", "recovery", "strain")):
             peek_people.append(entry)
     peek = {"date": peek_iso, "label": day_label(peek_date),
