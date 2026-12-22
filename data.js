@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-22T04:56:55.663862Z",
-  "updatedTimePT": "8:56 PM PST",
-  "updatedLongPT": "Dec 21, 8:56 PM PST",
+  "updatedAt": "2026-12-22T05:26:36.928230Z",
+  "updatedTimePT": "9:26 PM PST",
+  "updatedLongPT": "Dec 21, 9:26 PM PST",
   "live": true
  },
  "days": [
@@ -11222,7 +11222,7 @@ window.BOARD_DATA = {
     14895,
     4778,
     6277,
-    1269
+    1833
    ],
    "stages": [
     null,
@@ -11574,7 +11574,7 @@ window.BOARD_DATA = {
     17,
     11,
     10,
-    3
+    4
    ],
    "hrload": [
     null,
@@ -11606,7 +11606,7 @@ window.BOARD_DATA = {
     11.96,
     8.61,
     6.37,
-    2.11
+    2.89
    ],
    "hrSeries": [
     null,
@@ -11737,29 +11737,29 @@ window.BOARD_DATA = {
     785
    ],
    "strainYesterday": 10,
-   "strainToday": 3,
+   "strainToday": 4,
    "hrvVsOwnYesterday": "HRV 115.40763 vs own avg 120",
    "hrvVsOwnToday": "HRV 113.34966 vs own avg 120",
    "weekly": {
-    "steps": 1269,
+    "steps": 1833,
     "dist": 0.0,
     "avgSleep": 83.0,
     "avgRecovery": 65,
     "avgHrv": 113.3,
-    "avgStrain": 3.0,
-    "totalStrain": 3,
+    "avgStrain": 4.0,
+    "totalStrain": 4,
     "lowRhr": 50.0,
     "bestRec": "Dec 21 (65)",
     "bestSleep": "Dec 21 (83.0)"
    },
    "monthly": {
-    "steps": 111630,
+    "steps": 112194,
     "dist": 0.0,
     "avgSleep": 70.3,
     "avgRecovery": 63,
     "avgHrv": 120.2,
-    "avgStrain": 12.3,
-    "totalStrain": 123,
+    "avgStrain": 12.4,
+    "totalStrain": 124,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (77)",
     "bestSleep": "Dec 21 (83.0)"
@@ -13938,10 +13938,10 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 3568,
+    "steps": 4067,
     "sleep": 87.0,
     "recovery": 72,
-    "strain": 3,
+    "strain": 4,
     "dist": null,
     "hrv": 42.43578,
     "rhr": 58.0,
@@ -13957,12 +13957,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 1.69,
+    "hrload": 1.75,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 1432,
     "sleepEnd": 536,
-    "strainToday": 3
+    "strainToday": 4
    },
    {
     "name": "Ella",
