@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 21",
    "Dec 22"
   ],
-  "updatedAt": "2026-12-22T23:26:50.016594Z",
-  "updatedTimePT": "3:26 PM PST",
-  "updatedLongPT": "Dec 22, 3:26 PM PST",
+  "updatedAt": "2026-12-22T23:56:59.799120Z",
+  "updatedTimePT": "3:56 PM PST",
+  "updatedLongPT": "Dec 22, 3:56 PM PST",
   "live": true
  },
  "days": [
@@ -13767,26 +13767,26 @@ window.BOARD_DATA = {
   "people": [
    {
     "name": "Austin",
-    "steps": 184,
+    "steps": 2056,
     "sleep": 89,
     "recovery": 83,
-    "strain": 1,
-    "dist": 0.1,
+    "strain": 2,
+    "dist": 1.09,
     "hrv": 69,
     "rhr": 54,
-    "maxhr": 88,
-    "stress": 7,
+    "maxhr": 90,
+    "stress": 8,
     "stages": [
      26,
      48,
      26
     ],
     "battery": [
-     97,
+     88,
      84,
-     2
+     11
     ],
-    "hrload": 0.64,
+    "hrload": 1.09,
     "hrSeries": [
      null,
      null,
@@ -13818,8 +13818,8 @@ window.BOARD_DATA = {
      57,
      55,
      64,
-     null,
-     null,
+     80,
+     74,
      null,
      null,
      null,
@@ -13854,19 +13854,19 @@ window.BOARD_DATA = {
      null,
      18,
      23,
-     28,
-     33,
-     38,
-     44,
+     29,
+     35,
+     40,
+     46,
      51,
-     59,
-     66,
-     73,
+     58,
+     65,
+     72,
      79,
-     83,
-     87,
-     91,
-     95,
+     85,
+     90,
+     93,
+     96,
      null,
      null,
      null,
@@ -13889,18 +13889,18 @@ window.BOARD_DATA = {
     ],
     "sleepStart": 41,
     "sleepEnd": 466,
-    "strainToday": 1
+    "strainToday": 2
    },
    {
     "name": "Jacob",
-    "steps": 479,
+    "steps": 1648,
     "sleep": 88.0,
     "recovery": 71,
-    "strain": 0,
+    "strain": 1,
     "dist": null,
     "hrv": 39.81443,
     "rhr": 57.0,
-    "maxhr": 104,
+    "maxhr": 111,
     "stress": null,
     "stages": [
      32,
@@ -13912,12 +13912,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 0.16,
+    "hrload": 0.51,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 22,
     "sleepEnd": 445,
-    "strainToday": 0
+    "strainToday": 1
    },
    {
     "name": "Ella",
