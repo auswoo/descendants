@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-22T02:13:48.451193Z",
-  "updatedTimePT": "6:13 PM PST",
-  "updatedLongPT": "Dec 21, 6:13 PM PST",
+  "updatedAt": "2026-12-22T02:26:59.438531Z",
+  "updatedTimePT": "6:26 PM PST",
+  "updatedLongPT": "Dec 21, 6:26 PM PST",
   "live": true
  },
  "days": [
@@ -11606,7 +11606,7 @@ window.BOARD_DATA = {
     11.96,
     8.61,
     6.37,
-    1.19
+    1.21
    ],
    "hrSeries": [
     null,
@@ -13938,7 +13938,7 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 1504,
+    "steps": 1611,
     "sleep": 87.0,
     "recovery": 72,
     "strain": 1,
@@ -13957,7 +13957,7 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 0.45,
+    "hrload": 0.46,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 1432,
