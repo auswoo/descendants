@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 20",
    "Dec 21"
   ],
-  "updatedAt": "2026-12-22T02:26:59.438531Z",
-  "updatedTimePT": "6:26 PM PST",
-  "updatedLongPT": "Dec 21, 6:26 PM PST",
+  "updatedAt": "2026-12-22T02:56:58.629441Z",
+  "updatedTimePT": "6:56 PM PST",
+  "updatedLongPT": "Dec 21, 6:56 PM PST",
   "live": true
  },
  "days": [
@@ -11574,7 +11574,7 @@ window.BOARD_DATA = {
     17,
     11,
     10,
-    1
+    2
    ],
    "hrload": [
     null,
@@ -11606,7 +11606,7 @@ window.BOARD_DATA = {
     11.96,
     8.61,
     6.37,
-    1.21
+    1.25
    ],
    "hrSeries": [
     null,
@@ -11737,7 +11737,7 @@ window.BOARD_DATA = {
     785
    ],
    "strainYesterday": 10,
-   "strainToday": 1,
+   "strainToday": 2,
    "hrvVsOwnYesterday": "HRV 115.40763 vs own avg 120",
    "hrvVsOwnToday": "HRV 113.34966 vs own avg 120",
    "weekly": {
@@ -11746,8 +11746,8 @@ window.BOARD_DATA = {
     "avgSleep": 83.0,
     "avgRecovery": 65,
     "avgHrv": 113.3,
-    "avgStrain": 1.0,
-    "totalStrain": 1,
+    "avgStrain": 2.0,
+    "totalStrain": 2,
     "lowRhr": 50.0,
     "bestRec": "Dec 21 (65)",
     "bestSleep": "Dec 21 (83.0)"
@@ -11758,8 +11758,8 @@ window.BOARD_DATA = {
     "avgSleep": 70.3,
     "avgRecovery": 63,
     "avgHrv": 120.2,
-    "avgStrain": 12.1,
-    "totalStrain": 121,
+    "avgStrain": 12.2,
+    "totalStrain": 122,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (77)",
     "bestSleep": "Dec 21 (83.0)"
@@ -13938,14 +13938,14 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 1611,
+    "steps": 1710,
     "sleep": 87.0,
     "recovery": 72,
-    "strain": 1,
+    "strain": 2,
     "dist": null,
     "hrv": 42.43578,
     "rhr": 58.0,
-    "maxhr": 113,
+    "maxhr": 123,
     "stress": null,
     "stages": [
      25,
@@ -13957,12 +13957,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 0.46,
+    "hrload": 0.72,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 1432,
     "sleepEnd": 536,
-    "strainToday": 1
+    "strainToday": 2
    },
    {
     "name": "Ella",
