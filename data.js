@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 21",
    "Dec 22"
   ],
-  "updatedAt": "2026-12-22T09:08:19.013529Z",
-  "updatedTimePT": "1:08 AM PST",
-  "updatedLongPT": "Dec 22, 1:08 AM PST",
+  "updatedAt": "2026-12-22T09:26:53.006191Z",
+  "updatedTimePT": "1:26 AM PST",
+  "updatedLongPT": "Dec 22, 1:26 AM PST",
   "live": true
  },
  "days": [
@@ -530,9 +530,9 @@ window.BOARD_DATA = {
      70
     ],
     [
-     30,
+     29,
      80,
-     58
+     59
     ]
    ],
    "stress": [
@@ -11548,7 +11548,7 @@ window.BOARD_DATA = {
     11.96,
     8.61,
     6.37,
-    4.35,
+    4.42,
     null
    ],
    "hrSeries": [
@@ -11869,7 +11869,7 @@ window.BOARD_DATA = {
     12469,
     12397,
     14951,
-    7823
+    8918
    ],
    "stages": [
     null,
@@ -12161,7 +12161,7 @@ window.BOARD_DATA = {
     143,
     134,
     141,
-    123
+    124
    ],
    "dist": [
     null,
@@ -12225,7 +12225,7 @@ window.BOARD_DATA = {
     12,
     13,
     11,
-    8
+    9
    ],
    "hrload": [
     null,
@@ -12257,7 +12257,7 @@ window.BOARD_DATA = {
     6.62,
     8.3,
     6.1,
-    3.65
+    4.09
    ],
    "hrSeries": [
     null,
@@ -12388,29 +12388,29 @@ window.BOARD_DATA = {
     536
    ],
    "strainYesterday": 11,
-   "strainToday": 8,
+   "strainToday": 9,
    "hrvVsOwnYesterday": "HRV 44.858177 vs own avg 44",
    "hrvVsOwnToday": "HRV 42.43578 vs own avg 44",
    "weekly": {
-    "steps": 22774,
+    "steps": 23869,
     "dist": 0.0,
     "avgSleep": 86.5,
     "avgRecovery": 73,
     "avgHrv": 43.6,
-    "avgStrain": 9.5,
-    "totalStrain": 19,
+    "avgStrain": 10.0,
+    "totalStrain": 20,
     "lowRhr": 58.0,
     "bestRec": "Dec 21 (73)",
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 111676,
+    "steps": 112771,
     "dist": 0.0,
     "avgSleep": 71.5,
     "avgRecovery": 64,
     "avgHrv": 44.2,
-    "avgStrain": 11.3,
-    "totalStrain": 124,
+    "avgStrain": 11.4,
+    "totalStrain": 125,
     "lowRhr": 55.0,
     "bestRec": "Dec 18 (75)",
     "bestSleep": "Dec 22 (87.0)"
