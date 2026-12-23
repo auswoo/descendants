@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 22",
    "Dec 23"
   ],
-  "updatedAt": "2026-12-23T23:01:07.953353Z",
-  "updatedTimePT": "3:01 PM PST",
-  "updatedLongPT": "Dec 23, 3:01 PM PST",
+  "updatedAt": "2026-12-23T23:26:56.451070Z",
+  "updatedTimePT": "3:26 PM PST",
+  "updatedLongPT": "Dec 23, 3:26 PM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     20576,
     32384,
     19835,
-    24405
+    24443
    ],
    "stages": [
     [
@@ -530,9 +530,9 @@ window.BOARD_DATA = {
      73
     ],
     [
-     10,
+     9,
      84,
-     89
+     90
     ]
    ],
    "stress": [
@@ -629,7 +629,7 @@ window.BOARD_DATA = {
     11.13,
     17.33,
     10.54,
-    12.97
+    12.99
    ],
    "strain": [
     14,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     9.19,
     9.52,
     8.19,
-    9.18
+    9.38
    ],
    "hrSeries": [
     [
@@ -2160,7 +2160,7 @@ window.BOARD_DATA = {
      89,
      89,
      92,
-     null,
+     77,
      67,
      56,
      55,
@@ -3662,7 +3662,7 @@ window.BOARD_DATA = {
      null,
      null,
      null,
-     13,
+     null,
      18,
      23,
      29,
@@ -3678,7 +3678,7 @@ window.BOARD_DATA = {
      83,
      89,
      94,
-     98,
+     99,
      94,
      91,
      88,
@@ -3686,15 +3686,15 @@ window.BOARD_DATA = {
      81,
      78,
      75,
-     71,
+     72,
      68,
      65,
-     61,
-     58,
+     62,
+     59,
      55,
      52,
-     48,
-     null,
+     49,
+     46,
      null,
      null
     ]
@@ -3768,8 +3768,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 60 vs own avg 58",
    "hrvVsOwnToday": "HRV 69 vs own avg 58",
    "weekly": {
-    "steps": 76624,
-    "dist": 40.84,
+    "steps": 76662,
+    "dist": 40.86,
     "avgSleep": 83.3,
     "avgRecovery": 76,
     "avgHrv": 63.7,
@@ -3780,8 +3780,8 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 23 (89)"
    },
    "monthly": {
-    "steps": 351061,
-    "dist": 190.44,
+    "steps": 351099,
+    "dist": 190.46,
     "avgSleep": 83.9,
     "avgRecovery": 71,
     "avgHrv": 58.4,
@@ -12420,7 +12420,7 @@ window.BOARD_DATA = {
     8.3,
     6.1,
     5.88,
-    6.33
+    6.41
    ],
    "hrSeries": [
     null,
@@ -13911,7 +13911,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 85,480 vs 76,624 this week (1.1\u00d7).",
+  "<b>Ella leads steps</b> &mdash; 85,480 vs 76,662 this week (1.1\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 87.0 vs 83.7.",
   "<b>Austin leads recovery</b> &mdash; avg 76 vs 72.",
   "<b>Bottom line</b> &mdash; Jadon leads the last full day; Austin leads the week."
@@ -13920,6 +13920,128 @@ window.BOARD_DATA = {
   "date": "2026-12-24",
   "label": "Dec 24",
   "people": [
+   {
+    "name": "Austin",
+    "steps": 259,
+    "sleep": null,
+    "recovery": null,
+    "strain": 1,
+    "dist": 0.14,
+    "hrv": null,
+    "rhr": 55,
+    "maxhr": 83,
+    "stress": 10,
+    "stages": null,
+    "battery": [
+     88,
+     81,
+     2
+    ],
+    "hrload": 0.89,
+    "hrSeries": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     73,
+     68,
+     66,
+     59,
+     56,
+     57,
+     61,
+     58,
+     57,
+     61,
+     63,
+     58,
+     56,
+     59,
+     58,
+     60,
+     62,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "batterySeries": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     8,
+     11,
+     15,
+     19,
+     22,
+     29,
+     36,
+     43,
+     50,
+     57,
+     63,
+     69,
+     74,
+     80,
+     86,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "sleepStart": null,
+    "sleepEnd": null,
+    "strainToday": 1
+   },
    {
     "name": "Ethan",
     "steps": 7342,
