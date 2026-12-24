@@ -124,7 +124,7 @@ window.HISTORY_DATA = {
     32384,
     19835,
     24443,
-    15998
+    19079
    ],
    "sleep": [
     53,
@@ -310,7 +310,7 @@ window.HISTORY_DATA = {
     15,
     13,
     14,
-    10
+    11
    ],
    "sleepStart": [
     1407,
@@ -499,7 +499,7 @@ window.HISTORY_DATA = {
     3596,
     4932,
     17872,
-    null
+    620
    ],
    "sleep": [
     82,
@@ -685,7 +685,7 @@ window.HISTORY_DATA = {
     9,
     11,
     16,
-    null
+    1
    ],
    "sleepStart": [
     69,
@@ -1248,7 +1248,7 @@ window.HISTORY_DATA = {
     6277,
     2843,
     18714,
-    114,
+    229,
     null
    ],
    "sleep": [
@@ -1434,7 +1434,7 @@ window.HISTORY_DATA = {
     10,
     7,
     17,
-    0,
+    2,
     null
    ],
    "sleepStart": [
@@ -1624,7 +1624,7 @@ window.HISTORY_DATA = {
     14951,
     11574,
     13138,
-    10372
+    11385
    ],
    "sleep": [
     null,
