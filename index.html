@@ -2427,24 +2427,28 @@ function renderRecords() {
     }
   }
 
-  // Most steps in a calendar week (Mon-Sun), first setter on tie.
-  let bestWeek = null;
-  for (let ws = RWEEK_START; ws >= 0; ws -= 7) {
-    RPEOPLE.forEach((pp) => {
+  // Most steps in a calendar week (Mon-Sun): top two people by their
+  // own best week, first setter on tie.
+  const weekBests = RPEOPLE.map((pp) => {
+    let b = null;
+    for (let ws = RWEEK_START; ws >= 0; ws -= 7) {
       let total = 0, days = 0;
       for (let d = ws; d < Math.min(ws + 7, RDAYS.length); d++) {
         if (pp.steps && pp.steps[d] != null) { total += pp.steps[d]; days += 1; }
       }
-      if (days && (!bestWeek || total > bestWeek.v ||
-          (total === bestWeek.v && ws < bestWeek.d)))
-        bestWeek = { v: total, holders: [{ name: pp.name, d: ws }] };
-    });
-    if (ws === 0) break;
-  }
-  if (bestWeek) rows.push({ label: "Most steps in a week", name: bestWeek.holders[0].name,
-    names: [bestWeek.holders[0].name], d: bestWeek.holders[0].d,
-    sub: bestWeek.holders[0].name + " \u00b7 week of " + RDAYS[bestWeek.holders[0].d],
-    val: num(bestWeek.v) });
+      if (days && (!b || total > b.v || (total === b.v && ws < b.d)))
+        b = { name: pp.name, v: total, d: ws };
+      if (ws === 0) break;
+    }
+    return b;
+  }).filter(Boolean).sort((a, b) => b.v - a.v || a.d - b.d);
+  if (weekBests.length) rows.push({ label: "Most steps in a week",
+    name: weekBests[0].name, names: weekBests.slice(0, 2).map((e) => e.name),
+    d: weekBests[0].d,
+    top2: weekBests.slice(0, 2).map((e) =>
+      ({ name: e.name, sub: e.name + " \u00b7 week of " + RDAYS[e.d], val: num(e.v) })),
+    sub: weekBests[0].name + " \u00b7 week of " + RDAYS[weekBests[0].d],
+    val: num(weekBests[0].v) });
   // Longest 10k streak, first setter on tie.
   let best10k = null;
   RPEOPLE.forEach((pp) => {
