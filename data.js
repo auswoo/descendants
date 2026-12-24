@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 22",
    "Dec 23"
   ],
-  "updatedAt": "2026-12-24T06:26:49.728750Z",
-  "updatedTimePT": "10:26 PM PST",
-  "updatedLongPT": "Dec 23, 10:26 PM PST",
+  "updatedAt": "2026-12-24T06:56:57.212618Z",
+  "updatedTimePT": "10:56 PM PST",
+  "updatedLongPT": "Dec 23, 10:56 PM PST",
   "live": true
  },
  "days": [
@@ -13922,26 +13922,26 @@ window.BOARD_DATA = {
   "people": [
    {
     "name": "Austin",
-    "steps": 11245,
+    "steps": 12510,
     "sleep": 80,
     "recovery": 76,
-    "strain": 9,
-    "dist": 5.98,
+    "strain": 10,
+    "dist": 6.65,
     "hrv": 67,
     "rhr": 55,
     "maxhr": 105,
-    "stress": 19,
+    "stress": 20,
     "stages": [
      30,
      47,
      23
     ],
     "battery": [
-     47,
+     45,
      82,
-     44
+     46
     ],
-    "hrload": 4.48,
+    "hrload": 4.69,
     "hrSeries": [
      null,
      null,
@@ -13987,8 +13987,8 @@ window.BOARD_DATA = {
      87,
      78,
      85,
-     91,
-     null,
+     82,
+     76,
      null,
      null
     ],
@@ -14012,16 +14012,16 @@ window.BOARD_DATA = {
      14,
      19,
      25,
-     31,
+     30,
      36,
-     42,
-     48,
+     41,
+     47,
      53,
-     58,
-     63,
+     57,
+     62,
      68,
      73,
-     79,
+     78,
      84,
      89,
      86,
@@ -14031,20 +14031,20 @@ window.BOARD_DATA = {
      73,
      70,
      67,
-     63,
-     60,
-     57,
-     54,
-     51,
-     48,
-     null,
+     64,
+     61,
+     58,
+     56,
+     53,
+     50,
+     47,
      null,
      null,
      null
     ],
     "sleepStart": 107,
     "sleepEnd": 471,
-    "strainToday": 9
+    "strainToday": 10
    },
    {
     "name": "Ethan",
@@ -14170,7 +14170,7 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 9005,
+    "steps": 9325,
     "sleep": 80.0,
     "recovery": 70,
     "strain": 8,
@@ -14189,7 +14189,7 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 3.61,
+    "hrload": 3.74,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 93,
