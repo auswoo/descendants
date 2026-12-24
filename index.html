@@ -2114,7 +2114,7 @@ const VIEWER_AHEAD = (() => {
   try {
     if (!BOARD.peek || !BOARD.peek.people || !BOARD.peek.people.length) return false;
     const fmt = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    return fmt(Intl.DateTimeFormat().resolvedOptions().timeZone) > fmt("America/Los_Angeles");
+    return fmt(Intl.DateTimeFormat().resolvedOptions().timeZone) > META.endDate;
   } catch (e) { return false; }
 })();
 const PEEK_KEYS = ["steps", "sleep", "recovery", "strain", "dist",
