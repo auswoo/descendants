@@ -3208,6 +3208,44 @@ function renderPersonDetail(p) {
       + pb("Best recovery", "recovery", (v) => String(Math.round(v)))
       + pb("Highest strain", "strain", (v) => v.toFixed(1)));
     if (rowsPb) recordsSection = section("Lifetime bests", rowsPb);
+    const firstD = (fn) => {
+      for (let d = 0; d < ds.labels.length; d++) if (fn(d)) return d;
+      return null;
+    };
+    const achDefs = [
+      ["20k day", firstD((d) => rp.steps[d] >= 20000)],
+      ["30k day", firstD((d) => rp.steps[d] >= 30000)],
+      ["40k day", firstD((d) => rp.steps[d] >= 40000)],
+      ["100k week", (() => {
+        let d0 = null;
+        for (let ws = ds.weekStart; ws >= 0; ws -= 7) {
+          let t = 0, days = 0;
+          for (let d = ws; d < Math.min(ws + 7, ds.labels.length); d++)
+            if (rp.steps[d] != null) { t += rp.steps[d]; days++; }
+          if (days && t >= 100000) d0 = ws;
+          if (ws === 0) break;
+        }
+        return d0;
+      })()],
+      ["10k streak", (() => {
+        let run = 0;
+        for (let d = 0; d < ds.labels.length; d++) {
+          run = rp.steps[d] != null && rp.steps[d] >= 10000 ? run + 1 : 0;
+          if (run >= 7) return d;
+        }
+        return null;
+      })()],
+      ["Sleep under 40", p.guest ? null : firstD((d) => rp.sleep[d] != null && rp.sleep[d] < 40)],
+      ["Recovery under 30", p.guest ? null : firstD((d) => rp.recovery[d] != null && rp.recovery[d] < 30)],
+      ["Slept 12 hours", p.guest ? null : firstD((d) => {
+        const ss = rp.sleepStart[d], se = rp.sleepEnd[d];
+        if (ss == null || se == null) return false;
+        let dur = se - ss; if (dur <= 0) dur += 1440;
+        return dur >= 720 && dur < 1080;
+      })]
+    ].filter((a) => a[1] != null);
+    if (achDefs.length) recordsSection += section("Achievements",
+      achDefs.map(([label, d]) => row(label, sub(ds.labels[d]))).join(""));
   }
   const spark = personSparkline(p);
   const gal = GALLERY[p.name] || (AVATARS[p.name] ? [AVATARS[p.name]] : []);
