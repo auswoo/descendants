@@ -334,6 +334,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .record-top2-row{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .record-top2-row.second{color:var(--muted)}
 .record-top2-row.second .record-val{color:var(--muted);font-weight:500;font-size:18px}
+.record-val.mut{color:var(--muted);font-weight:600}
 .record-val{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 #view-rankings .daylabel{margin-top:20px}
 #view-rankings .vs-picker{margin-top:22px}
@@ -2669,6 +2670,7 @@ function renderRecords() {
   const grouped = [];
   GROUPS.forEach(([title, labels]) => {
     const inGroup = labels.map((l) => rows.find((r) => r.label === l)).filter(Boolean);
+    inGroup.forEach((r) => { r.group = title; });
     if (inGroup.length) grouped.push({ heading: title }, ...inGroup);
   });
   rows.forEach((r) => { if (!grouped.includes(r)) grouped.push(r); });
@@ -2685,7 +2687,9 @@ function renderRecords() {
         '<span class="record-val">' + e.val + '</span></div>').join("") + '</div>';
     return '<div class="record-row"><div><div class="record-label">' + r.label +
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
-      '</span></div></div><div class="record-val">' + r.val + '</div></div>';
+      '</span></div></div><div class="record-val'
+      + (r.group === "The bad" || r.label.startsWith("Lowest average") ? " mut" : "")
+      + '">' + r.val + '</div></div>';
   }).join("") + achievementsHtml();
   function achievementsHtml() {
     const firstDay = (pp, fn) => {
