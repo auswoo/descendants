@@ -317,6 +317,12 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .recap{margin:26px 0 8px;border-top:1px solid var(--ink);padding-top:14px}
 .recap h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
 .recap-line{font-size:15px;color:var(--muted);margin-top:4px}
+.ach-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.ach-req{font-size:13px;color:var(--muted);margin-top:2px}
+.ach-earners{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.ach-earner{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
+.ach-earner img{width:40px;height:40px;border-radius:3px;object-fit:cover;border:1px solid var(--photo-border)}
+.ach-locked{color:var(--muted);font-size:13px;margin-top:8px}
 .record-group{font-size:13px;font-weight:600;color:var(--muted);margin:26px 0 2px}
 .record-group:first-child{margin-top:4px}
 .record-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -2680,7 +2686,64 @@ function renderRecords() {
     return '<div class="record-row"><div><div class="record-label">' + r.label +
       '</div><div class="record-sub record-holder">' + avatar + '<span>' + r.sub +
       '</span></div></div><div class="record-val">' + r.val + '</div></div>';
-  }).join("");
+  }).join("") + achievementsHtml();
+  function achievementsHtml() {
+    const firstDay = (pp, fn) => {
+      for (let d = 0; d <= RLAST; d++) if (fn(pp, d)) return d;
+      return null;
+    };
+    const earners = (people, fn) => people
+      .map((pp) => ({ name: pp.name, d: firstDay(pp, fn) }))
+      .filter((e) => e.d != null).sort((a, b) => a.d - b.d);
+    const weekTotal = (pp, ws) => {
+      let t = 0, days = 0;
+      for (let d = ws; d < Math.min(ws + 7, RDAYS.length); d++)
+        if (pp.steps && pp.steps[d] != null) { t += pp.steps[d]; days++; }
+      return days ? t : null;
+    };
+    const streakDay = (pp, need) => {
+      let run = 0;
+      for (let d = 0; d <= RLAST; d++) {
+        run = pp.steps && pp.steps[d] != null && pp.steps[d] >= 10000 ? run + 1 : 0;
+        if (run >= need) return d;
+      }
+      return null;
+    };
+    const ach = [
+      ["20k day", "20,000 steps in a day", earners(RPEOPLE, (pp, d) => pp.steps && pp.steps[d] >= 20000)],
+      ["30k day", "30,000 steps in a day", earners(RPEOPLE, (pp, d) => pp.steps && pp.steps[d] >= 30000)],
+      ["40k day", "40,000 steps in a day", earners(RPEOPLE, (pp, d) => pp.steps && pp.steps[d] >= 40000),
+        "closest " + stepBests[0].name + " " + num(stepBests[0].v)],
+      ["100k week", "100,000 steps in a Mon\u2013Sun week", RPEOPLE.map((pp) => {
+        let d0 = null;
+        for (let ws = RWEEK_START; ws >= 0; ws -= 7) {
+          const t = weekTotal(pp, ws);
+          if (t != null && t >= 100000) d0 = ws;
+          if (ws === 0) break;
+        }
+        return { name: pp.name, d: d0 };
+      }).filter((e) => e.d != null).sort((a, b) => a.d - b.d)],
+      ["10k streak", "10,000+ steps, 7 days in a row", RPEOPLE
+        .map((pp) => ({ name: pp.name, d: streakDay(pp, 7) }))
+        .filter((e) => e.d != null).sort((a, b) => a.d - b.d)],
+      ["Sleep under 40", "a sleep score in the 30s or worse",
+        earners(RMEMBERS, (pp, d) => pp.sleep && pp.sleep[d] != null && pp.sleep[d] < 40)],
+      ["Recovery under 30", "a recovery score in the 20s or worse",
+        earners(RMEMBERS, (pp, d) => pp.recovery && pp.recovery[d] != null && pp.recovery[d] < 30)],
+      ["Slept 12 hours", "12+ hours in one night",
+        earners(RMEMBERS, (pp, d) => { const v = recordSleepDuration(pp, d); return v != null && v >= 720; })]
+    ];
+    return '<div class="record-group">Achievements</div>' + ach.map(([label, req, who, locked]) =>
+      '<div class="ach-row"><div class="record-label">' + label + '</div>'
+      + '<div class="ach-req">' + req + '</div>'
+      + (who.length
+        ? '<div class="ach-earners">' + who.map((e) =>
+            '<span class="ach-earner">'
+            + (PHOTOS[e.name] ? '<img src="' + PHOTOS[e.name] + '" alt="">' : "")
+            + '<span>' + e.name + '</span><span>' + RDAYS[e.d] + '</span></span>').join("") + '</div>'
+        : '<div class="ach-locked">Nobody yet' + (locked ? " \u00b7 " + locked : "") + '</div>')
+      + '</div>').join("");
+  }
   // Dynamic headline: five template types, rotating by day
   // (seeded, so reloads don't shuffle). One reference max.
   const personal = rows.filter((r) => PHOTOS[r.name] && !r.standing);
