@@ -2709,6 +2709,14 @@ function renderRecords() {
       }
       return null;
     };
+    const badStreak = (people, key, thr) => people.map((pp) => {
+      let run = 0, d0 = null;
+      for (let d = 0; d <= RLAST; d++) {
+        run = pp[key] && pp[key][d] != null && pp[key][d] < thr ? run + 1 : 0;
+        if (run >= 3 && d0 == null) d0 = d;
+      }
+      return { name: pp.name, d: d0 };
+    }).filter((e) => e.d != null).sort((a, b) => a.d - b.d);
     const ach = [
       ["20k day", "20,000 steps in a day", earners(RPEOPLE, (pp, d) => pp.steps && pp.steps[d] >= 20000)],
       ["30k day", "30,000 steps in a day", earners(RPEOPLE, (pp, d) => pp.steps && pp.steps[d] >= 30000)],
@@ -2731,7 +2739,9 @@ function renderRecords() {
       ["Recovery under 30", "a recovery score in the 20s or worse",
         earners(RMEMBERS, (pp, d) => pp.recovery && pp.recovery[d] != null && pp.recovery[d] < 30)],
       ["Slept 12 hours", "12+ hours in one night",
-        earners(RMEMBERS, (pp, d) => { const v = recordSleepDuration(pp, d); return v != null && v >= 720; })]
+        earners(RMEMBERS, (pp, d) => { const v = recordSleepDuration(pp, d); return v != null && v >= 720; })],
+      ["Zombie", "recovery under 40, 3 days in a row", badStreak(RMEMBERS, "recovery", 40)],
+      ["Insomniac", "sleep under 60, 3 nights in a row", badStreak(RMEMBERS, "sleep", 60)]
     ];
     return '<div class="record-group">Achievements</div>' + ach.map(([label, req, who, locked]) =>
       '<div class="ach-row"><div class="record-label">' + label + '</div>'
@@ -3237,6 +3247,22 @@ function renderPersonDetail(p) {
       })()],
       ["Sleep under 40", p.guest ? null : firstD((d) => rp.sleep[d] != null && rp.sleep[d] < 40)],
       ["Recovery under 30", p.guest ? null : firstD((d) => rp.recovery[d] != null && rp.recovery[d] < 30)],
+      ["Zombie", p.guest ? null : (() => {
+        let run = 0;
+        for (let d = 0; d < ds.labels.length; d++) {
+          run = rp.recovery[d] != null && rp.recovery[d] < 40 ? run + 1 : 0;
+          if (run >= 3) return d;
+        }
+        return null;
+      })()],
+      ["Insomniac", p.guest ? null : (() => {
+        let run = 0;
+        for (let d = 0; d < ds.labels.length; d++) {
+          run = rp.sleep[d] != null && rp.sleep[d] < 60 ? run + 1 : 0;
+          if (run >= 3) return d;
+        }
+        return null;
+      })()],
       ["Slept 12 hours", p.guest ? null : firstD((d) => {
         const ss = rp.sleepStart[d], se = rp.sleepEnd[d];
         if (ss == null || se == null) return false;
