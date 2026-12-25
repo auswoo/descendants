@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 23",
    "Dec 24"
   ],
-  "updatedAt": "2026-12-25T01:56:55.407286Z",
-  "updatedTimePT": "5:56 PM PST",
-  "updatedLongPT": "Dec 24, 5:56 PM PST",
+  "updatedAt": "2026-12-25T02:11:49.619021Z",
+  "updatedTimePT": "6:11 PM PST",
+  "updatedLongPT": "Dec 24, 6:11 PM PST",
   "live": true
  },
  "days": [
@@ -11316,7 +11316,7 @@ window.BOARD_DATA = {
     2843,
     18714,
     236,
-    10084
+    10180
    ],
    "stages": [
     null,
@@ -11712,7 +11712,7 @@ window.BOARD_DATA = {
     5.49,
     12.17,
     1.98,
-    5.55
+    5.65
    ],
    "hrSeries": [
     null,
@@ -11847,7 +11847,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 81.00014 vs own avg 117",
    "hrvVsOwnToday": "HRV 118.641945 vs own avg 117",
    "weekly": {
-    "steps": 31877,
+    "steps": 31973,
     "dist": 0.0,
     "avgSleep": 79.0,
     "avgRecovery": 64,
@@ -11859,7 +11859,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 142238,
+    "steps": 142334,
     "dist": 0.0,
     "avgSleep": 72.0,
     "avgRecovery": 64,
@@ -12748,7 +12748,7 @@ window.BOARD_DATA = {
     35549,
     23605,
     26326,
-    29862
+    30261
    ],
    "stages": [
     null,
@@ -13028,7 +13028,7 @@ window.BOARD_DATA = {
     14.63,
     8.96,
     10.36,
-    12.99
+    13.76
    ],
    "strain": [
     null,
@@ -13227,8 +13227,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 115342,
-    "dist": 46.94,
+    "steps": 115741,
+    "dist": 47.71,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13239,8 +13239,8 @@ window.BOARD_DATA = {
     "bestSleep": "\u2014"
    },
    "monthly": {
-    "steps": 281403,
-    "dist": 113.67,
+    "steps": 281802,
+    "dist": 114.44,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13919,7 +13919,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 115,342 vs 107,009 this week (1.1\u00d7).",
+  "<b>Ella leads steps</b> &mdash; 115,741 vs 107,009 this week (1.1\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 85.3 vs 82.5.",
   "<b>Austin leads recovery</b> &mdash; avg 75 vs 72.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
@@ -14056,15 +14056,15 @@ window.BOARD_DATA = {
    },
    {
     "name": "Ethan",
-    "steps": 1300,
+    "steps": 1710,
     "sleep": 77,
     "recovery": 57,
-    "strain": 2,
-    "dist": 0.67,
+    "strain": 3,
+    "dist": 0.88,
     "hrv": 51,
     "rhr": 55,
     "maxhr": 100,
-    "stress": 21,
+    "stress": 23,
     "stages": [
      34,
      49,
@@ -14075,7 +14075,7 @@ window.BOARD_DATA = {
      58,
      9
     ],
-    "hrload": 1.44,
+    "hrload": 1.71,
     "hrSeries": [
      null,
      null,
@@ -14111,9 +14111,9 @@ window.BOARD_DATA = {
      78,
      81,
      78,
-     74,
-     null,
-     null,
+     75,
+     72,
+     72,
      null,
      null,
      null,
@@ -14149,20 +14149,20 @@ window.BOARD_DATA = {
      16,
      20,
      24,
-     28,
+     29,
      33,
      38,
      43,
      48,
      53,
      58,
-     62,
+     63,
      66,
      64,
      62,
      60,
-     null,
-     null,
+     58,
+     56,
      null,
      null,
      null,
@@ -14178,7 +14178,7 @@ window.BOARD_DATA = {
     ],
     "sleepStart": 74,
     "sleepEnd": 458,
-    "strainToday": 2
+    "strainToday": 3
    },
    {
     "name": "Jacob",
@@ -14201,12 +14201,36 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 1.17,
+    "hrload": 1.2,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 70,
     "sleepEnd": 496,
     "strainToday": 2
+   },
+   {
+    "name": "Ella",
+    "steps": 3437,
+    "sleep": null,
+    "recovery": null,
+    "strain": null,
+    "dist": 1.4,
+    "hrv": null,
+    "rhr": null,
+    "maxhr": null,
+    "stress": null,
+    "stages": null,
+    "battery": [
+     null,
+     null,
+     null
+    ],
+    "hrload": null,
+    "hrSeries": null,
+    "batterySeries": null,
+    "sleepStart": null,
+    "sleepEnd": null,
+    "strainToday": null
    }
   ]
  }
