@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 24",
    "Dec 25"
   ],
-  "updatedAt": "2026-12-25T09:26:53.410651Z",
-  "updatedTimePT": "1:26 AM PST",
-  "updatedLongPT": "Dec 25, 1:26 AM PST",
+  "updatedAt": "2026-12-25T09:56:55.159775Z",
+  "updatedTimePT": "1:56 AM PST",
+  "updatedLongPT": "Dec 25, 1:56 AM PST",
   "live": true
  },
  "days": [
@@ -11311,7 +11311,7 @@ window.BOARD_DATA = {
     2843,
     18714,
     236,
-    16543,
+    17303,
     null
    ],
    "stages": [
@@ -11707,7 +11707,7 @@ window.BOARD_DATA = {
     5.49,
     12.17,
     1.98,
-    11.06,
+    11.3,
     null
    ],
    "hrSeries": [
@@ -11843,7 +11843,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 118.641945 vs own avg 117",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 38336,
+    "steps": 39096,
     "dist": 0.0,
     "avgSleep": 79.0,
     "avgRecovery": 64,
@@ -11855,7 +11855,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 148697,
+    "steps": 149457,
     "dist": 0.0,
     "avgSleep": 72.0,
     "avgRecovery": 64,
@@ -12028,7 +12028,7 @@ window.BOARD_DATA = {
     11574,
     13138,
     23256,
-    6441
+    7419
    ],
    "stages": [
     null,
@@ -12396,7 +12396,7 @@ window.BOARD_DATA = {
     11,
     12,
     15,
-    7
+    8
    ],
    "hrload": [
     null,
@@ -12428,7 +12428,7 @@ window.BOARD_DATA = {
     5.88,
     6.55,
     9.92,
-    3.8
+    4.27
    ],
    "hrSeries": [
     null,
@@ -12559,29 +12559,29 @@ window.BOARD_DATA = {
     496
    ],
    "strainYesterday": 15,
-   "strainToday": 7,
+   "strainToday": 8,
    "hrvVsOwnYesterday": "HRV 46.416252 vs own avg 44",
    "hrvVsOwnToday": "HRV 36.064743 vs own avg 44",
    "weekly": {
-    "steps": 69360,
+    "steps": 70338,
     "dist": 0.0,
     "avgSleep": 84.6,
     "avgRecovery": 70,
     "avgHrv": 41.9,
-    "avgStrain": 11.2,
-    "totalStrain": 56,
+    "avgStrain": 11.4,
+    "totalStrain": 57,
     "lowRhr": 56.0,
     "bestRec": "Dec 21 (74)",
     "bestSleep": "Dec 23 (88.0)"
    },
    "monthly": {
-    "steps": 158262,
+    "steps": 159240,
     "dist": 0.0,
     "avgSleep": 74.1,
     "avgRecovery": 65,
     "avgHrv": 43.5,
-    "avgStrain": 11.5,
-    "totalStrain": 161,
+    "avgStrain": 11.6,
+    "totalStrain": 162,
     "lowRhr": 55.0,
     "bestRec": "Dec 18 (75)",
     "bestSleep": "Dec 23 (88.0)"
