@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 25",
    "Dec 26"
   ],
-  "updatedAt": "2026-12-26T22:56:52.079078Z",
-  "updatedTimePT": "2:56 PM PST",
-  "updatedLongPT": "Dec 26, 2:56 PM PST",
+  "updatedAt": "2026-12-26T23:01:33.026786Z",
+  "updatedTimePT": "3:01 PM PST",
+  "updatedLongPT": "Dec 26, 3:01 PM PST",
   "live": true
  },
  "days": [
@@ -12440,7 +12440,7 @@ window.BOARD_DATA = {
     6.55,
     9.92,
     5.2,
-    8.1
+    8.11
    ],
    "hrSeries": [
     null,
@@ -12760,7 +12760,7 @@ window.BOARD_DATA = {
     26326,
     30261,
     14275,
-    24520
+    24667
    ],
    "stages": [
     null,
@@ -13040,7 +13040,7 @@ window.BOARD_DATA = {
     10.36,
     13.76,
     5.94,
-    9.18
+    9.24
    ],
    "strain": [
     null,
@@ -13239,8 +13239,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 154536,
-    "dist": 62.83,
+    "steps": 154683,
+    "dist": 62.89,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13251,8 +13251,8 @@ window.BOARD_DATA = {
     "bestSleep": "\u2014"
    },
    "monthly": {
-    "steps": 313347,
-    "dist": 126.49,
+    "steps": 313494,
+    "dist": 126.55,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13931,7 +13931,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Ella leads steps</b> &mdash; 154,536 vs 145,519 this week (1.1\u00d7).",
+  "<b>Ella leads steps</b> &mdash; 154,683 vs 145,519 this week (1.1\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 84.7 vs 84.5.",
   "<b>Austin leads recovery</b> &mdash; avg 74 vs 71.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
@@ -14061,6 +14061,30 @@ window.BOARD_DATA = {
     "sleepStart": null,
     "sleepEnd": null,
     "strainToday": 2
+   },
+   {
+    "name": "Ella",
+    "steps": 117,
+    "sleep": null,
+    "recovery": null,
+    "strain": null,
+    "dist": 0.05,
+    "hrv": null,
+    "rhr": null,
+    "maxhr": null,
+    "stress": null,
+    "stages": null,
+    "battery": [
+     null,
+     null,
+     null
+    ],
+    "hrload": null,
+    "hrSeries": null,
+    "batterySeries": null,
+    "sleepStart": null,
+    "sleepEnd": null,
+    "strainToday": null
    }
   ]
  }
