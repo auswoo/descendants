@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 24",
    "Dec 25"
   ],
-  "updatedAt": "2026-12-26T03:56:54.972830Z",
-  "updatedTimePT": "7:56 PM PST",
-  "updatedLongPT": "Dec 25, 7:56 PM PST",
+  "updatedAt": "2026-12-26T04:26:51.060539Z",
+  "updatedTimePT": "8:26 PM PST",
+  "updatedLongPT": "Dec 25, 8:26 PM PST",
   "live": true
  },
  "days": [
@@ -11316,7 +11316,7 @@ window.BOARD_DATA = {
     18714,
     236,
     17303,
-    8087
+    8404
    ],
    "stages": [
     null,
@@ -11684,7 +11684,7 @@ window.BOARD_DATA = {
     17,
     2,
     16,
-    12
+    13
    ],
    "hrload": [
     null,
@@ -11716,7 +11716,7 @@ window.BOARD_DATA = {
     12.17,
     1.98,
     11.35,
-    7.81
+    8.39
    ],
    "hrSeries": [
     null,
@@ -11847,29 +11847,29 @@ window.BOARD_DATA = {
     520
    ],
    "strainYesterday": 16,
-   "strainToday": 12,
+   "strainToday": 13,
    "hrvVsOwnYesterday": "HRV 118.641945 vs own avg 116",
    "hrvVsOwnToday": "HRV 103.94706 vs own avg 116",
    "weekly": {
-    "steps": 47183,
+    "steps": 47500,
     "dist": 0.0,
     "avgSleep": 75.6,
     "avgRecovery": 61,
     "avgHrv": 107.2,
-    "avgStrain": 10.8,
-    "totalStrain": 54,
+    "avgStrain": 11.0,
+    "totalStrain": 55,
     "lowRhr": 48.0,
     "bestRec": "Dec 22 (75)",
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 157544,
+    "steps": 157861,
     "dist": 0.0,
     "avgSleep": 71.3,
     "avgRecovery": 64,
     "avgHrv": 116.0,
-    "avgStrain": 12.4,
-    "totalStrain": 174,
+    "avgStrain": 12.5,
+    "totalStrain": 175,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (80)",
     "bestSleep": "Dec 22 (87.0)"
@@ -14186,14 +14186,14 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 3340,
+    "steps": 3945,
     "sleep": 85.0,
     "recovery": 71,
-    "strain": 4,
+    "strain": 5,
     "dist": null,
     "hrv": 42.407898,
     "rhr": 55.0,
-    "maxhr": 122,
+    "maxhr": 129,
     "stress": null,
     "stages": [
      20,
@@ -14205,12 +14205,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 2.19,
+    "hrload": 2.53,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 48,
     "sleepEnd": 505,
-    "strainToday": 4
+    "strainToday": 5
    },
    {
     "name": "Ella",
