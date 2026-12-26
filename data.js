@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 24",
    "Dec 25"
   ],
-  "updatedAt": "2026-12-26T03:26:58.630959Z",
-  "updatedTimePT": "7:26 PM PST",
-  "updatedLongPT": "Dec 25, 7:26 PM PST",
+  "updatedAt": "2026-12-26T03:56:54.972830Z",
+  "updatedTimePT": "7:56 PM PST",
+  "updatedLongPT": "Dec 25, 7:56 PM PST",
   "live": true
  },
  "days": [
@@ -11716,7 +11716,7 @@ window.BOARD_DATA = {
     12.17,
     1.98,
     11.35,
-    7.58
+    7.81
    ],
    "hrSeries": [
     null,
@@ -13938,26 +13938,26 @@ window.BOARD_DATA = {
   "people": [
    {
     "name": "Austin",
-    "steps": 6556,
+    "steps": 7328,
     "sleep": 94,
     "recovery": 78,
-    "strain": 6,
-    "dist": 3.48,
+    "strain": 7,
+    "dist": 3.89,
     "hrv": 61,
     "rhr": 55,
     "maxhr": 107,
-    "stress": 15,
+    "stress": 16,
     "stages": [
      17,
      60,
      23
     ],
     "battery": [
-     69,
+     67,
      76,
-     31
+     33
     ],
-    "hrload": 2.63,
+    "hrload": 2.85,
     "hrSeries": [
      null,
      null,
@@ -13997,8 +13997,8 @@ window.BOARD_DATA = {
      85,
      86,
      81,
-     74,
-     null,
+     79,
+     75,
      null,
      null,
      null,
@@ -14024,30 +14024,30 @@ window.BOARD_DATA = {
      null,
      null,
      28,
-     33,
+     34,
      39,
-     44,
-     50,
+     45,
+     51,
      56,
-     61,
-     67,
-     72,
-     76,
+     62,
+     68,
+     73,
+     77,
      81,
      85,
      89,
      93,
-     97,
+     98,
      100,
      100,
-     96,
-     92,
-     88,
-     83,
-     79,
-     75,
-     71,
-     null,
+     98,
+     94,
+     90,
+     86,
+     81,
+     77,
+     73,
+     69,
      null,
      null,
      null,
@@ -14060,7 +14060,7 @@ window.BOARD_DATA = {
     ],
     "sleepStart": 1439,
     "sleepEnd": 513,
-    "strainToday": 6
+    "strainToday": 7
    },
    {
     "name": "Ethan",
@@ -14186,10 +14186,10 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 3234,
+    "steps": 3340,
     "sleep": 85.0,
     "recovery": 71,
-    "strain": 3,
+    "strain": 4,
     "dist": null,
     "hrv": 42.407898,
     "rhr": 55.0,
@@ -14205,12 +14205,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 1.86,
+    "hrload": 2.19,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 48,
     "sleepEnd": 505,
-    "strainToday": 3
+    "strainToday": 4
    },
    {
     "name": "Ella",
