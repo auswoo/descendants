@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 24",
    "Dec 25"
   ],
-  "updatedAt": "2026-12-25T23:56:58.120998Z",
-  "updatedTimePT": "3:56 PM PST",
-  "updatedLongPT": "Dec 25, 3:56 PM PST",
+  "updatedAt": "2026-12-26T00:26:56.177407Z",
+  "updatedTimePT": "4:26 PM PST",
+  "updatedLongPT": "Dec 25, 4:26 PM PST",
   "live": true
  },
  "days": [
@@ -11316,7 +11316,7 @@ window.BOARD_DATA = {
     18714,
     236,
     17303,
-    4528
+    5930
    ],
    "stages": [
     null,
@@ -11684,7 +11684,7 @@ window.BOARD_DATA = {
     17,
     2,
     16,
-    7
+    8
    ],
    "hrload": [
     null,
@@ -11716,7 +11716,7 @@ window.BOARD_DATA = {
     12.17,
     1.98,
     11.35,
-    4.41
+    5.39
    ],
    "hrSeries": [
     null,
@@ -11847,29 +11847,29 @@ window.BOARD_DATA = {
     520
    ],
    "strainYesterday": 16,
-   "strainToday": 7,
+   "strainToday": 8,
    "hrvVsOwnYesterday": "HRV 118.641945 vs own avg 116",
    "hrvVsOwnToday": "HRV 103.94706 vs own avg 116",
    "weekly": {
-    "steps": 43624,
+    "steps": 45026,
     "dist": 0.0,
     "avgSleep": 75.6,
     "avgRecovery": 61,
     "avgHrv": 107.2,
-    "avgStrain": 9.8,
-    "totalStrain": 49,
+    "avgStrain": 10.0,
+    "totalStrain": 50,
     "lowRhr": 48.0,
     "bestRec": "Dec 22 (75)",
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 153985,
+    "steps": 155387,
     "dist": 0.0,
     "avgSleep": 71.3,
     "avgRecovery": 64,
     "avgHrv": 116.0,
     "avgStrain": 12.1,
-    "totalStrain": 169,
+    "totalStrain": 170,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (80)",
     "bestSleep": "Dec 22 (87.0)"
@@ -14186,14 +14186,14 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 125,
+    "steps": 927,
     "sleep": 85.0,
     "recovery": 71,
-    "strain": 0,
+    "strain": 1,
     "dist": null,
     "hrv": 42.407898,
     "rhr": 55.0,
-    "maxhr": 94,
+    "maxhr": 115,
     "stress": null,
     "stages": [
      20,
@@ -14205,12 +14205,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 0.0,
+    "hrload": 0.17,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 48,
     "sleepEnd": 505,
-    "strainToday": 0
+    "strainToday": 1
    },
    {
     "name": "Ella",
