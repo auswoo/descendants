@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 25",
    "Dec 26"
   ],
-  "updatedAt": "2026-12-26T08:26:40.645234Z",
-  "updatedTimePT": "12:26 AM PST",
-  "updatedLongPT": "Dec 26, 12:26 AM PST",
+  "updatedAt": "2026-12-26T08:56:52.222812Z",
+  "updatedTimePT": "12:56 AM PST",
+  "updatedLongPT": "Dec 26, 12:56 AM PST",
   "live": true
  },
  "days": [
@@ -11581,7 +11581,7 @@ window.BOARD_DATA = {
     17,
     2,
     16,
-    15,
+    16,
     null
    ],
    "hrload": [
@@ -11613,7 +11613,7 @@ window.BOARD_DATA = {
     12.17,
     1.98,
     11.35,
-    10.31,
+    10.55,
     null
    ],
    "hrSeries": [
@@ -11744,7 +11744,7 @@ window.BOARD_DATA = {
     520,
     null
    ],
-   "strainYesterday": 15,
+   "strainYesterday": 16,
    "strainToday": null,
    "hrvVsOwnYesterday": "HRV 103.94706 vs own avg 116",
    "hrvVsOwnToday": "HRV \u2014",
@@ -11754,8 +11754,8 @@ window.BOARD_DATA = {
     "avgSleep": 75.6,
     "avgRecovery": 61,
     "avgHrv": 107.2,
-    "avgStrain": 11.4,
-    "totalStrain": 57,
+    "avgStrain": 11.6,
+    "totalStrain": 58,
     "lowRhr": 48.0,
     "bestRec": "Dec 22 (75)",
     "bestSleep": "Dec 22 (87.0)"
@@ -11766,8 +11766,8 @@ window.BOARD_DATA = {
     "avgSleep": 71.3,
     "avgRecovery": 64,
     "avgHrv": 116.0,
-    "avgStrain": 12.6,
-    "totalStrain": 177,
+    "avgStrain": 12.7,
+    "totalStrain": 178,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (80)",
     "bestSleep": "Dec 22 (87.0)"
@@ -11934,7 +11934,7 @@ window.BOARD_DATA = {
     13138,
     23256,
     7941,
-    9748
+    11122
    ],
    "stages": [
     null,
@@ -12338,7 +12338,7 @@ window.BOARD_DATA = {
     6.55,
     9.92,
     5.2,
-    4.99
+    5.14
    ],
    "hrSeries": [
     null,
@@ -12473,7 +12473,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 36.064743 vs own avg 43",
    "hrvVsOwnToday": "HRV 42.407898 vs own avg 43",
    "weekly": {
-    "steps": 80608,
+    "steps": 81982,
     "dist": 0.0,
     "avgSleep": 84.7,
     "avgRecovery": 71,
@@ -12485,7 +12485,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 23 (88.0)"
    },
    "monthly": {
-    "steps": 169510,
+    "steps": 170884,
     "dist": 0.0,
     "avgSleep": 74.8,
     "avgRecovery": 65,
