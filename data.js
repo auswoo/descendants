@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 25",
    "Dec 26"
   ],
-  "updatedAt": "2026-12-27T03:56:57.194203Z",
-  "updatedTimePT": "7:56 PM PST",
-  "updatedLongPT": "Dec 26, 7:56 PM PST",
+  "updatedAt": "2026-12-27T04:26:59.546452Z",
+  "updatedTimePT": "8:26 PM PST",
+  "updatedLongPT": "Dec 26, 8:26 PM PST",
   "live": true
  },
  "days": [
@@ -3953,7 +3953,7 @@ window.BOARD_DATA = {
     18534,
     4490,
     3632,
-    460
+    2252
    ],
    "stages": [
     [
@@ -4250,9 +4250,9 @@ window.BOARD_DATA = {
      61
     ],
     [
-     79,
-     64,
-     10
+     34,
+     65,
+     56
     ]
    ],
    "stress": [
@@ -4285,7 +4285,7 @@ window.BOARD_DATA = {
     48,
     27,
     33,
-    23
+    34
    ],
    "maxhr": [
     113,
@@ -4349,7 +4349,7 @@ window.BOARD_DATA = {
     19.62,
     2.22,
     1.81,
-    0.23
+    1.12
    ],
    "strain": [
     9,
@@ -4381,7 +4381,7 @@ window.BOARD_DATA = {
     17,
     8,
     9,
-    2
+    7
    ],
    "hrload": [
     3.77,
@@ -4413,7 +4413,7 @@ window.BOARD_DATA = {
     12.28,
     5.45,
     7.1,
-    2.14
+    5.86
    ],
    "hrSeries": [
     [
@@ -5890,24 +5890,24 @@ window.BOARD_DATA = {
      59,
      63,
      59,
-     68,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     72,
+     71,
+     83,
+     85,
+     77,
+     76,
+     79,
+     78,
+     74,
+     74,
+     74,
+     72,
+     73,
+     75,
+     88,
+     90,
+     86,
+     81,
      null,
      null,
      null,
@@ -7369,46 +7369,46 @@ window.BOARD_DATA = {
      null
     ],
     [
-     24,
-     23,
-     22,
-     21,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
      20,
-     19,
-     17,
-     19,
-     23,
-     28,
-     33,
-     38,
+     25,
+     30,
+     34,
+     39,
      44,
-     49,
-     54,
-     59,
-     61,
-     64,
-     67,
-     70,
-     74,
-     77,
+     47,
+     51,
+     55,
+     58,
+     62,
+     65,
+     69,
+     72,
+     76,
      80,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     79,
+     76,
+     72,
+     69,
+     66,
+     64,
+     61,
+     58,
+     56,
+     53,
+     51,
+     48,
+     45,
+     43,
+     40,
+     38,
+     35,
      null,
      null,
      null,
@@ -7484,29 +7484,29 @@ window.BOARD_DATA = {
     640
    ],
    "strainYesterday": 9,
-   "strainToday": 2,
+   "strainToday": 7,
    "hrvVsOwnYesterday": "HRV 49 vs own avg 65",
    "hrvVsOwnToday": "HRV 56 vs own avg 65",
    "weekly": {
-    "steps": 35644,
-    "dist": 28.11,
+    "steps": 37436,
+    "dist": 29.0,
     "avgSleep": 65.5,
     "avgRecovery": 56,
     "avgHrv": 59.5,
-    "avgStrain": 9.3,
-    "totalStrain": 56,
+    "avgStrain": 10.2,
+    "totalStrain": 61,
     "lowRhr": 50,
     "bestRec": "Dec 21 (75)",
     "bestSleep": "Dec 21 (82)"
    },
    "monthly": {
-    "steps": 253838,
-    "dist": 138.24,
+    "steps": 255630,
+    "dist": 139.13,
     "avgSleep": 69.4,
     "avgRecovery": 63,
     "avgHrv": 65.4,
-    "avgStrain": 11.6,
-    "totalStrain": 349,
+    "avgStrain": 11.8,
+    "totalStrain": 354,
     "lowRhr": 49,
     "bestRec": "Dec 16 (89)",
     "bestSleep": "Dec 16 (98)"
@@ -11720,7 +11720,7 @@ window.BOARD_DATA = {
     1.98,
     11.35,
     11.04,
-    2.04
+    2.1
    ],
    "hrSeries": [
     null,
@@ -14198,10 +14198,10 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 1374,
+    "steps": 1561,
     "sleep": 86.0,
     "recovery": 71,
-    "strain": 2,
+    "strain": 3,
     "dist": null,
     "hrv": 41.556984,
     "rhr": 55.0,
@@ -14217,12 +14217,12 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 1.46,
+    "hrload": 1.77,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 48,
     "sleepEnd": 573,
-    "strainToday": 2
+    "strainToday": 3
    },
    {
     "name": "Ella",
