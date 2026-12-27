@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 25",
    "Dec 26"
   ],
-  "updatedAt": "2026-12-27T02:27:00.887104Z",
-  "updatedTimePT": "6:27 PM PST",
-  "updatedLongPT": "Dec 26, 6:27 PM PST",
+  "updatedAt": "2026-12-27T02:56:53.104428Z",
+  "updatedTimePT": "6:56 PM PST",
+  "updatedLongPT": "Dec 26, 6:56 PM PST",
   "live": true
  },
  "days": [
@@ -11720,7 +11720,7 @@ window.BOARD_DATA = {
     1.98,
     11.35,
     11.04,
-    1.86
+    1.92
    ],
    "hrSeries": [
     null,
@@ -13946,26 +13946,26 @@ window.BOARD_DATA = {
   "people": [
    {
     "name": "Austin",
-    "steps": 1414,
+    "steps": 2562,
     "sleep": 87,
     "recovery": 78,
-    "strain": 2,
-    "dist": 0.76,
+    "strain": 3,
+    "dist": 1.37,
     "hrv": 65,
     "rhr": 53,
-    "maxhr": 92,
-    "stress": 12,
+    "maxhr": 95,
+    "stress": 13,
     "stages": [
      23,
      64,
      13
     ],
     "battery": [
-     89,
+     84,
      80,
-     11
+     16
     ],
-    "hrload": 1.77,
+    "hrload": 2.14,
     "hrSeries": [
      null,
      null,
@@ -14003,8 +14003,8 @@ window.BOARD_DATA = {
      65,
      74,
      77,
-     84,
-     null,
+     83,
+     76,
      null,
      null,
      null,
@@ -14032,28 +14032,28 @@ window.BOARD_DATA = {
      null,
      null,
      22,
-     25,
-     29,
-     32,
-     36,
-     39,
-     43,
-     48,
+     26,
+     30,
+     33,
+     37,
+     41,
+     45,
+     49,
      54,
-     60,
-     66,
-     72,
+     59,
+     65,
+     71,
      77,
      83,
      89,
      94,
      98,
-     99,
-     97,
-     95,
+     98,
+     96,
      93,
-     90,
-     null,
+     91,
+     88,
+     86,
      null,
      null,
      null,
@@ -14068,7 +14068,7 @@ window.BOARD_DATA = {
     ],
     "sleepStart": 62,
     "sleepEnd": 552,
-    "strainToday": 2
+    "strainToday": 3
    },
    {
     "name": "Ethan",
@@ -14198,7 +14198,7 @@ window.BOARD_DATA = {
    },
    {
     "name": "Jacob",
-    "steps": 1180,
+    "steps": 1199,
     "sleep": 86.0,
     "recovery": 71,
     "strain": 1,
@@ -14217,7 +14217,7 @@ window.BOARD_DATA = {
      null,
      null
     ],
-    "hrload": 0.64,
+    "hrload": 0.89,
     "hrSeries": null,
     "batterySeries": null,
     "sleepStart": 48,
