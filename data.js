@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 26",
    "Dec 27"
   ],
-  "updatedAt": "2026-12-27T18:26:55.394728Z",
-  "updatedTimePT": "10:26 AM PST",
-  "updatedLongPT": "Dec 27, 10:26 AM PST",
+  "updatedAt": "2026-12-27T18:56:41.854075Z",
+  "updatedTimePT": "10:56 AM PST",
+  "updatedLongPT": "Dec 27, 10:56 AM PST",
   "live": true
  },
  "days": [
@@ -11316,7 +11316,7 @@ window.BOARD_DATA = {
     17303,
     10697,
     2158,
-    298
+    429
    ],
    "stages": [
     null,
@@ -11724,7 +11724,7 @@ window.BOARD_DATA = {
     11.35,
     11.04,
     3.95,
-    1.09
+    1.17
    ],
    "hrSeries": [
     null,
@@ -11859,7 +11859,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 122.51899 vs own avg 117",
    "hrvVsOwnToday": "HRV 117.55639 vs own avg 117",
    "weekly": {
-    "steps": 52249,
+    "steps": 52380,
     "dist": 0.0,
     "avgSleep": 75.7,
     "avgRecovery": 63,
@@ -11871,7 +11871,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 22 (87.0)"
    },
    "monthly": {
-    "steps": 162610,
+    "steps": 162741,
     "dist": 0.0,
     "avgSleep": 71.9,
     "avgRecovery": 64,
@@ -12452,7 +12452,7 @@ window.BOARD_DATA = {
     9.92,
     5.2,
     8.16,
-    7.99
+    7.59
    ],
    "hrSeries": [
     null,
@@ -13947,5 +13947,132 @@ window.BOARD_DATA = {
   "<b>Austin leads recovery</b> &mdash; avg 74 vs 71.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Austin leads the week."
  ],
- "peek": null
+ "peek": {
+  "date": "2026-12-28",
+  "label": "Dec 28",
+  "people": [
+   {
+    "name": "Austin",
+    "steps": 94,
+    "sleep": null,
+    "recovery": null,
+    "strain": 0,
+    "dist": 0.05,
+    "hrv": null,
+    "rhr": 54,
+    "maxhr": 82,
+    "stress": 8,
+    "stages": null,
+    "battery": [
+     63,
+     32,
+     0
+    ],
+    "hrload": 0.3,
+    "hrSeries": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     61,
+     62,
+     63,
+     55,
+     54,
+     57,
+     55,
+     54,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "batterySeries": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     32,
+     34,
+     35,
+     39,
+     44,
+     49,
+     56,
+     63,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "sleepStart": null,
+    "sleepEnd": null,
+    "strainToday": 0
+   }
+  ]
+ }
 };
