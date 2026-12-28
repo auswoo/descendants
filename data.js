@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 27",
    "Dec 28"
   ],
-  "updatedAt": "2026-12-28T08:56:58.954017Z",
-  "updatedTimePT": "12:56 AM PST",
-  "updatedLongPT": "Dec 28, 12:56 AM PST",
+  "updatedAt": "2026-12-28T09:26:45.090793Z",
+  "updatedTimePT": "1:26 AM PST",
+  "updatedLongPT": "Dec 28, 1:26 AM PST",
   "live": true
  },
  "days": [
@@ -11160,7 +11160,7 @@ window.BOARD_DATA = {
     17303,
     10697,
     2158,
-    7585,
+    7725,
     null
    ],
    "stages": [
@@ -11568,7 +11568,7 @@ window.BOARD_DATA = {
     11.35,
     11.04,
     3.95,
-    10.23,
+    10.47,
     null
    ],
    "hrSeries": [
@@ -11716,7 +11716,7 @@ window.BOARD_DATA = {
     "bestSleep": "\u2014"
    },
    "monthly": {
-    "steps": 169897,
+    "steps": 170037,
     "dist": 0.0,
     "avgSleep": 71.9,
     "avgRecovery": 64,
@@ -11889,7 +11889,7 @@ window.BOARD_DATA = {
     7941,
     14742,
     7870,
-    7668
+    7671
    ],
    "stages": [
     null,
@@ -12269,7 +12269,7 @@ window.BOARD_DATA = {
     9,
     13,
     11,
-    8
+    9
    ],
    "hrload": [
     null,
@@ -12301,7 +12301,7 @@ window.BOARD_DATA = {
     5.2,
     8.16,
     7.43,
-    4.26
+    4.72
    ],
    "hrSeries": [
     null,
@@ -12432,29 +12432,29 @@ window.BOARD_DATA = {
     503
    ],
    "strainYesterday": 11,
-   "strainToday": 8,
+   "strainToday": 9,
    "hrvVsOwnYesterday": "HRV 41.556984 vs own avg 43",
    "hrvVsOwnToday": "HRV 44.848362 vs own avg 43",
    "weekly": {
-    "steps": 7668,
+    "steps": 7671,
     "dist": 0.0,
     "avgSleep": 84.0,
     "avgRecovery": 72,
     "avgHrv": 44.8,
-    "avgStrain": 8.0,
-    "totalStrain": 8,
+    "avgStrain": 9.0,
+    "totalStrain": 9,
     "lowRhr": 54.0,
     "bestRec": "Dec 28 (72)",
     "bestSleep": "Dec 28 (84.0)"
    },
    "monthly": {
-    "steps": 190042,
+    "steps": 190045,
     "dist": 0.0,
     "avgSleep": 76.0,
     "avgRecovery": 66,
     "avgHrv": 43.4,
     "avgStrain": 11.5,
-    "totalStrain": 195,
+    "totalStrain": 196,
     "lowRhr": 54.0,
     "bestRec": "Dec 18 (75)",
     "bestSleep": "Dec 23 (88.0)"
