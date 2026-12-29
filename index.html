@@ -2421,13 +2421,8 @@ function questForWeek(ds, ws, forceType) {
       prog: done ? "A guest topped the board" : "No guest has led yet", frac: done ? 1 : 0 };
   }
   if (type === 8) {
-    const n = active.filter((pp) => {
-      const prior = pp.steps.slice(0, ws).filter((v) => v != null);
-      if (!prior.length) return false;
-      const best = Math.max(...prior);
-      return idxs.some((d) => pp.steps[d] > best);
-    }).length;
-    return { name: "Personal record week: three people beat their best day", done: n >= 3,
+    const n = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 15000)).length;
+    return { name: "Three people hit a 15k day", done: n >= 3,
       prog: n + " of 3 people", frac: Math.min(1, n / 3) };
   }
   if (type === 9) {
