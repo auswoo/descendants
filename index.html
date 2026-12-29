@@ -2359,7 +2359,7 @@ function questForWeek(ds, ws) {
   let hash = 0;
   const seedStr = ds.isoDays[ws] || "";
   for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
-  let type = hash % 6;
+  let type = hash % ((ds.isoDays[ws] || "") >= "2027-01-04" ? 10 : 6);
   const total = active.reduce((t, pp) => t + idxs.reduce((u, d) => u + (pp.steps[d] || 0), 0), 0);
   if (type === 5) {
     const prevT = ds.people.reduce((t, pp) => t + [1,2,3,4,5,6,7].reduce((u, k) => u + (ws - k >= 0 ? (pp.steps[ws - k] || 0) : 0), 0), 0);
@@ -2399,6 +2399,43 @@ function questForWeek(ds, ws) {
       failed, prog: failed ? "Someone dipped under. Quest failed." : clean + " clean days so far",
       frac: clean / 7 };
   }
+
+  if (type === 6) {
+    const wknd = idxs.filter((d) => d - ws >= 5);
+    const t = active.reduce((u, pp) => u + wknd.reduce((v, d) => v + (pp.steps[d] || 0), 0), 0);
+    const target = 15000 * active.length;
+    return { name: "Weekend warrior: family total " + fmt(target) + " Sat\u2013Sun",
+      done: t >= target, prog: fmt(t) + " of " + fmt(target), frac: Math.min(1, t / target) };
+  }
+  if (type === 7) {
+    let done = false;
+    idxs.forEach((d) => {
+      const vals = active.map((pp) => ({ pp, v: pp.steps[d] })).filter((x) => x.v != null);
+      if (vals.length) {
+        const top = vals.reduce((a, b) => (b.v > a.v ? b : a));
+        if (top.pp.guest) done = true;
+      }
+    });
+    return { name: "Guest carry: a guest leads the family one day", done,
+      prog: done ? "A guest topped the board" : "No guest has led yet", frac: done ? 1 : 0 };
+  }
+  if (type === 8) {
+    const n = active.filter((pp) => {
+      const prior = pp.steps.slice(0, ws).filter((v) => v != null);
+      if (!prior.length) return false;
+      const best = Math.max(...prior);
+      return idxs.some((d) => pp.steps[d] > best);
+    }).length;
+    return { name: "Personal record week: three people beat their best day", done: n >= 3,
+      prog: n + " of 3 people", frac: Math.min(1, n / 3) };
+  }
+  if (type === 9) {
+    const missing = active.reduce((t, pp) => t + idxs.filter((d) => pp.steps[d] == null).length, 0);
+    const failed = idxs.length >= 7 && missing > 0;
+    return { name: "No zeroes: everyone syncs every day", done: idxs.length >= 7 && missing === 0,
+      failed, prog: missing ? missing + " missing syncs so far" : "Everyone synced so far",
+      frac: idxs.length / 7 };
+  }
   const prevIdxs = [];
   for (let d = ws - 7; d < ws; d++) if (d >= 0) prevIdxs.push(d);
   const prev = ds.people.reduce((t, pp) => t + prevIdxs.reduce((u, d) => u + (pp.steps[d] || 0), 0), 0);
@@ -2411,7 +2448,7 @@ function renderQuest() {
   const ds = recordsDataset();
   let completed = 0;
   for (let ws = ds.weekStart - 7; ws >= 0; ws -= 7) {
-    if (questForWeek(ds, ws).done) completed += 1;
+    if ((ds.isoDays[ws] || "") >= "2026-12-28" && questForWeek(ds, ws).done) completed += 1;
     if (ws === 0) break;
   }
   const q = questForWeek(ds, ds.weekStart);
