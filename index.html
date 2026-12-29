@@ -261,6 +261,17 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 .quest-bar{height:6px;background:var(--track);border-radius:3px;margin-top:10px;overflow:hidden}
 .quest-fill{height:100%;background:var(--accent);border-radius:3px}
 .quest-xp{font-size:12px;color:var(--faint);margin-top:6px}
+.loot-box{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.loot-q{font-size:32px;font-weight:800;color:var(--faint)}
+.loot-name{font-weight:700;margin-top:4px}
+.loot-rar{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.rar-common{color:var(--faint)} .rar-rare{color:#4a6cf7} .rar-epic{color:#9b5de5} .rar-legendary{color:#c79a1b}
+.avatar-stage{display:flex;justify-content:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0;background:radial-gradient(circle at 50% 34%,var(--surface) 0,transparent 75%)}
+.loot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.loot-item{text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 2px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.loot-item.on{outline:2px solid var(--accent)}
+.loot-item.locked{opacity:.38;cursor:default}
+.loot-item .ln{font-size:10px;margin-top:5px;line-height:1.25}
 .hs-big .hs-lab{font-size:14px;font-weight:500;color:var(--muted)}
 .hs-big .hs-val{font-size:clamp(76px,19vw,148px);font-weight:800;letter-spacing:-.04em;line-height:.95;
   color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
@@ -2464,6 +2475,103 @@ function familyQuestStats(ds) {
   }
   return { xp, completed, streak, log, level: 1 + Math.floor(xp / 300) };
 }
+const LOOT_ITEMS = [
+  ["batarangs","Batarangs","common","hand"],["webshooters","Web shooters","common","hand"],
+  ["mushroom","Super Mushroom","common","side"],["banana","Banana peel","common","feet"],
+  ["bobomb","Bob-omb","common","side"],["bow","Hawkeye bow","common","hand"],
+  ["dedede-hammer","Dedede hammer","rare","hand"],["cap-shield","Cap shield","rare","hand"],
+  ["batman-suit","Batman costume","rare","outfit"],["spider-suit","Spider suit","rare","outfit"],
+  ["master-sword","Master Sword","rare","hand"],["warp-star","Warp Star","rare","float"],
+  ["mjolnir","Mjolnir","epic","hand"],["iron-armor","Iron Man armor","epic","outfit"],
+  ["superman-cape","Superman cape","epic","back"],["flash-suit","Flash suit","epic","outfit"],
+  ["monado","Monado","epic","hand"],["falcon-glove","Falcon Punch glove","epic","hand"],
+  ["gauntlet","Infinity Gauntlet","legendary","hand"],["smash-ball","Smash Ball","legendary","float"],
+  ["batmobile","Batmobile","legendary","side"],["dedede-crown","Dedede crown","legendary","head"],
+  ["pokeball","Pok\u00e9 Ball","legendary","float"],["lantern-ring","Green Lantern ring","legendary","hand"]
+].map(([id,name,rarity,slot]) => ({id,name,rarity,slot}));
+function lootForWeek(ds, ws) {
+  const qs = questsForWeek(ds, ws);
+  if (!qs.every((q) => q.done)) return null;
+  let h = 2166136261; const seed = "loot" + (ds.isoDays[ws] || "");
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  const roll = (h % 1000) / 10;
+  const rarity = roll < 60 ? "common" : roll < 90 ? "rare" : roll < 99 ? "epic" : "legendary";
+  const pool = LOOT_ITEMS.filter((x) => x.rarity === rarity);
+  return pool[(h >> 8) % pool.length];
+}
+function lootCollection(ds) {
+  const owned = {};
+  for (let ws = ds.weekStart; ws >= 0; ws -= 7) {
+    if ((ds.isoDays[ws] || "") < "2026-12-28") break;
+    const item = lootForWeek(ds, ws);
+    if (item) owned[item.id] = (owned[item.id] || 0) + 1;
+    if (ws === 0) break;
+  }
+  return owned;
+}
+function equippedLoot() {
+  try { return JSON.parse(localStorage.getItem("descendants-avatar") || "[]"); } catch { return []; }
+}
+function lootIcon(id, size) {
+  const s = size || 30;
+  const paths = {
+    "batarangs":'<path d="M4 22 Q14 8 20 18 Q26 8 36 22 Q27 20 24 27 Q20 22 16 27 Q13 20 4 22Z" fill="#2b2b2e"/>',
+    "webshooters":'<circle cx="20" cy="20" r="7" fill="#c6283a"/><path d="M20 6 L20 34 M6 20 L34 20 M10 10 L30 30 M30 10 L10 30" stroke="#9a9a94" stroke-width="1.6"/>',
+    "mushroom":'<path d="M5 20 Q6 7 20 7 Q34 7 35 20Z" fill="#e63946"/><circle cx="14" cy="14" r="3.4" fill="#fff"/><circle cx="25" cy="12" r="2.6" fill="#fff"/><path d="M14 20 L26 20 L28 33 Q20 36 12 33Z" fill="#f3e2c7"/>',
+    "banana":'<path d="M10 8 Q12 26 30 32 Q16 34 9 20 Q6 12 10 8Z" fill="#f2c94c"/><path d="M10 8 Q20 18 34 18 Q24 26 13 16Z" fill="#e8b93e"/>',
+    "bobomb":'<circle cx="20" cy="24" r="12" fill="#2b2b2e"/><rect x="17" y="8" width="6" height="7" fill="#8a8a94"/><path d="M20 8 Q24 3 29 5" stroke="#c79a1b" stroke-width="2" fill="none"/><circle cx="16" cy="22" r="2" fill="#fff"/><circle cx="24" cy="22" r="2" fill="#fff"/>',
+    "bow":'<path d="M12 4 Q30 20 12 36" stroke="#8a5a2b" stroke-width="3.4" fill="none"/><path d="M12 4 L12 36" stroke="#c9c9c2" stroke-width="1.6"/><path d="M12 20 L34 20" stroke="#5a3a1a" stroke-width="2.4"/><path d="M34 20 L28 16 L28 24Z" fill="#9a9a94"/>',
+    "dedede-hammer":'<g transform="rotate(24 20 20)"><rect x="17.5" y="14" width="5" height="22" rx="2.5" fill="#8a5a2b"/><rect x="6" y="4" width="28" height="15" rx="5" fill="#e0aa5e"/><rect x="6" y="4" width="28" height="6" rx="3" fill="#f0c07a"/></g>',
+    "cap-shield":'<circle cx="20" cy="20" r="16" fill="#c6283a"/><circle cx="20" cy="20" r="11" fill="#ecece6"/><circle cx="20" cy="20" r="7" fill="#2b4acb"/><path d="M20 15.5 L21.3 18.6 L24.6 19 L22.1 21.1 L22.9 24.4 L20 22.6 L17.1 24.4 L17.9 21.1 L15.4 19 L18.7 18.6Z" fill="#fff"/>',
+    "batman-suit":'<path d="M13 6 L17 12 L23 12 L27 6 L28 16 Q34 20 32 36 L8 36 Q6 20 12 16Z" fill="#2b2b2e"/><ellipse cx="20" cy="24" rx="6" ry="3.6" fill="#f2c94c"/>',
+    "spider-suit":'<path d="M12 6 Q20 3 28 6 L32 36 L8 36Z" fill="#c6283a"/><path d="M20 6 L20 36 M10 16 L30 16 M9 26 L31 26" stroke="#7a1826" stroke-width="1.6"/><circle cx="20" cy="21" r="3" fill="#2b2b2e"/>',
+    "master-sword":'<path d="M20 3 L24 10 L22 26 L18 26 L16 10Z" fill="#d8dde6"/><rect x="11" y="26" width="18" height="4" rx="2" fill="#3a5a9e"/><rect x="18" y="30" width="4" height="7" fill="#2b4acb"/>',
+    "warp-star":'<path d="M20 4 L24 15 L36 16 L27 23 L30 35 L20 28 L10 35 L13 23 L4 16 L16 15Z" fill="#f2c94c"/><circle cx="16.5" cy="19" r="1.6" fill="#151515"/><circle cx="23.5" cy="19" r="1.6" fill="#151515"/>',
+    "mjolnir":'<rect x="8" y="8" width="24" height="14" rx="3" fill="#9aa3b2"/><rect x="8" y="8" width="24" height="5" rx="2" fill="#c3cad6"/><rect x="17.5" y="22" width="5" height="14" rx="2" fill="#8a5a2b"/>',
+    "iron-armor":'<path d="M12 6 Q20 3 28 6 L32 36 L8 36Z" fill="#b3273a"/><circle cx="20" cy="17" r="4.4" fill="#bfe8ff"/><path d="M12 26 L28 26" stroke="#f2c94c" stroke-width="2.4"/>',
+    "superman-cape":'<path d="M14 5 Q6 22 9 36 L20 32 L31 36 Q34 22 26 5 Q20 9 14 5Z" fill="#c6283a"/><path d="M15 12 L25 12 L20 20Z" fill="#f2c94c"/>',
+    "flash-suit":'<path d="M12 6 Q20 3 28 6 L32 36 L8 36Z" fill="#d63a2e"/><path d="M22 10 L15 22 L20 22 L17 32 L27 19 L21.5 19Z" fill="#f2c94c"/>',
+    "monado":'<path d="M14 36 Q10 16 22 4 Q30 14 26 26 L20 36Z" fill="#c6283a"/><circle cx="20" cy="17" r="4.4" fill="#7fd4ff"/>',
+    "falcon-glove":'<path d="M12 36 L12 17 Q12 7 20 7 Q28 7 28 17 L28 36Z" fill="#2b4acb"/><path d="M20 13 Q27 19 21 27 Q15 20 20 13Z" fill="#f59e0b"/>',
+    "gauntlet":'<path d="M13 36 L13 18 Q13 8 20 8 Q27 8 27 18 L27 36Z" fill="#d9a441"/><circle cx="16" cy="15" r="2.6" fill="#e63946"/><circle cx="21" cy="13" r="2.6" fill="#4a6cf7"/><circle cx="25" cy="16" r="2.6" fill="#2a9d5c"/><circle cx="20" cy="21" r="2.8" fill="#f2c94c"/>',
+    "smash-ball":'<circle cx="20" cy="20" r="15" fill="#f2c94c"/><path d="M20 5 L20 35 M5 20 L35 20" stroke="#151515" stroke-width="3.4"/>',
+    "batmobile":'<path d="M4 27 Q6 18 15 16 L20 10 L27 16 Q35 18 36 27Z" fill="#2b2b2e"/><circle cx="12" cy="28" r="4.6" fill="#151515"/><circle cx="29" cy="28" r="4.6" fill="#151515"/><path d="M8 17 L5 9 L13 14Z M32 17 L35 9 L27 14Z" fill="#2b2b2e"/>',
+    "dedede-crown":'<path d="M7 28 L10 12 L17 20 L20 9 L23 20 L30 12 L33 28Z" fill="#f2c94c"/><rect x="7" y="28" width="26" height="5" rx="2" fill="#d9a441"/><circle cx="20" cy="24" r="2.6" fill="#e63946"/>',
+    "pokeball":'<circle cx="20" cy="20" r="15" fill="#ecece6"/><path d="M5 20 A15 15 0 0 1 35 20Z" fill="#e63946"/><rect x="5" y="18.6" width="30" height="2.8" fill="#2b2b2e"/><circle cx="20" cy="20" r="4.4" fill="#ecece6" stroke="#2b2b2e" stroke-width="2"/>',
+    "lantern-ring":'<circle cx="20" cy="24" r="10" fill="none" stroke="#2a9d5c" stroke-width="4"/><circle cx="20" cy="12" r="6" fill="#2a9d5c"/><circle cx="20" cy="12" r="2.6" fill="#bff5d2"/>'
+  };
+  return '<svg viewBox="0 0 40 40" width="' + s + '" height="' + s + '">' + (paths[id] || "") + '</svg>';
+}
+function avatarSVG(equipped) {
+  const has = (id) => equipped.includes(id);
+  let back = "", outfit = "#e8e8e2", outfitTrim = "", head = "", hand = "", floaters = "", side = "";
+  if (has("superman-cape")) back = '<path d="M82 78 Q48 140 56 188 L90 188 Q84 128 92 84Z" fill="#b3273a"/><path d="M118 78 Q152 140 144 188 L110 188 Q116 128 108 84Z" fill="#8e1f2e"/>';
+  if (has("batman-suit")) { outfit = "#2b2b2e"; outfitTrim = '<ellipse cx="100" cy="108" rx="11" ry="6.5" fill="#f2c94c"/>'; }
+  if (has("spider-suit")) { outfit = "#c6283a"; outfitTrim = '<path d="M100 84 L100 154 M74 106 L126 106 M70 130 L130 130" stroke="#7a1826" stroke-width="2"/><circle cx="100" cy="118" r="5" fill="#2b2b2e"/>'; }
+  if (has("iron-armor")) { outfit = "#b3273a"; outfitTrim = '<circle cx="100" cy="104" r="8" fill="#bfe8ff"/><path d="M76 128 L124 128" stroke="#f2c94c" stroke-width="4"/>'; }
+  if (has("flash-suit")) { outfit = "#d63a2e"; outfitTrim = '<path d="M108 92 L92 118 L101 118 L94 140 L114 112 L104 112Z" fill="#f2c94c"/>'; }
+  if (has("dedede-crown")) head = '<path d="M80 34 L88 10 L100 24 L112 10 L120 34Z" fill="#f2c94c"/><rect x="80" y="34" width="40" height="7" rx="3" fill="#d9a441"/><circle cx="100" cy="29" r="3.2" fill="#e63946"/>';
+  const handItem = equipped.find((id) => { const it = LOOT_ITEMS.find((x) => x.id === id); return it && it.slot === "hand"; });
+  if (handItem) hand = '<g transform="translate(128 104) scale(1.7)">' + lootIcon(handItem, 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("smash-ball")) floaters += '<g transform="translate(152 30) scale(1.1)">' + lootIcon("smash-ball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("pokeball")) floaters += '<g transform="translate(4 44) scale(1)">' + lootIcon("pokeball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("warp-star")) floaters += '<g transform="translate(148 120) scale(1)">' + lootIcon("warp-star", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("mushroom")) side += '<g transform="translate(8 152) scale(1.1)">' + lootIcon("mushroom", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("bobomb")) side += '<g transform="translate(150 152) scale(1.1)">' + lootIcon("bobomb", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("batmobile")) side += '<g transform="translate(138 158) scale(1.4)">' + lootIcon("batmobile", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  if (has("banana")) side += '<g transform="translate(78 168) scale(.9)">' + lootIcon("banana", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+  return '<svg viewBox="0 0 200 204" width="210" height="214">'
+    + '<ellipse cx="100" cy="196" rx="44" ry="7" fill="#000" opacity=".35"/>' + back + side
+    + '<ellipse cx="84" cy="190" rx="13" ry="6" fill="#3a3d44"/><ellipse cx="116" cy="190" rx="13" ry="6" fill="#31343b"/>'
+    + '<path d="M88 150 L96 150 L95 186 L86 186Z" fill="#e8e8e2"/><path d="M104 150 L112 150 L114 186 L105 186Z" fill="#dcdcd4"/>'
+    + '<path d="M78 84 Q100 76 122 84 L132 154 Q100 164 68 154Z" fill="' + outfit + '"/>' + outfitTrim
+    + '<path d="M78 88 Q58 108 54 132 Q52 142 61 143 Q69 144 72 136 L86 104Z" fill="#e8e8e2"/>'
+    + '<path d="M122 88 Q142 108 146 132 Q148 142 139 143 Q131 144 128 136 L114 104Z" fill="#dcdcd4"/>'
+    + '<circle cx="100" cy="56" r="27" fill="#f0f0ea"/>'
+    + '<circle cx="90" cy="58" r="3" fill="#9a9a94"/><circle cx="110" cy="58" r="3" fill="#9a9a94"/>'
+    + '<path d="M93 72 Q100 76 107 72" stroke="#9a9a94" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    + head + hand + floaters + '</svg>';
+}
 function renderQuest() {
   const el = document.getElementById("quest");
   if (!el) return;
@@ -2477,6 +2585,10 @@ function renderQuest() {
       + (q.done ? "\u2713 " : "") + q.name + '</div>'
       + '<div class="quest-prog">' + q.tier + ' \u00b7 ' + q.xp + ' XP \u00b7 ' + q.prog + '</div>'
       + '<div class="quest-bar"><div class="quest-fill" style="width:' + Math.round(q.frac * 100) + '%"></div></div></div>').join("")
+    + (() => { const drop = lootForWeek(ds, ds.weekStart);
+        return drop
+          ? '<div class="loot-box">' + lootIcon(drop.id, 52) + '<div class="loot-name">' + drop.name + '</div><div class="loot-rar rar-' + drop.rarity + '">' + drop.rarity + ' drop</div></div>'
+          : '<div class="loot-box"><div class="loot-q">?</div><div class="quest-prog">Clear all 3 quests to open this week\'s loot drop</div></div>'; })()
     + '<div class="quest-xp">' + stats.xp + ' XP \u00b7 ' + stats.completed
     + (stats.completed === 1 ? " quest" : " quests") + ' completed \u00b7 '
     + (300 - xpIn) + ' XP to level ' + (stats.level + 1) + '</div>';
@@ -2503,12 +2615,37 @@ function openFamily() {
     + row("Completed", stats.completed)
     + row("XP to level " + (stats.level + 1), 300 - (stats.xp % 300))
     + '<div class="quest-bar" style="margin:12px 0 4px"><div class="quest-fill" style="width:' + Math.round((stats.xp % 300) / 3) + '%"></div></div></div>'
+    + (() => { const owned = lootCollection(ds); const eq = equippedLoot();
+        const ownedCount = Object.keys(owned).length;
+        return '<div class="person-section"><h3>Great Great Grandma</h3>'
+          + '<div class="avatar-stage">' + avatarSVG(eq) + '</div>'
+          + '<div class="quest-prog">Collection \u00b7 ' + ownedCount + ' of ' + LOOT_ITEMS.length + ' \u00b7 tap owned loot to equip it (this device only for now)</div>'
+          + '<div class="loot-grid">' + LOOT_ITEMS.map((it) => {
+              const got = owned[it.id] || 0;
+              return '<button type="button" class="loot-item' + (eq.includes(it.id) ? ' on' : '') + (got ? '' : ' locked') + '" data-loot="' + it.id + '"' + (got ? '' : ' disabled') + '>'
+                + (got ? lootIcon(it.id, 34) : '<div class="loot-q" style="font-size:26px">?</div>')
+                + '<div class="ln">' + (got ? it.name + (got > 1 ? ' \u00d7' + got : '') : 'Locked') + '</div>'
+                + '<div class="loot-rar rar-' + it.rarity + '">' + it.rarity + '</div></button>';
+            }).join("") + '</div></div>'; })()
     + (stats.log.length ? '<div class="person-section"><h3>Quest log</h3>'
       + stats.log.map((e) => e.quests.map((q) => row("Week of " + e.week + " \u00b7 " + q.name,
         q.done ? "\u2713 " + q.xp + " XP" : "Failed")).join("")).join("") + '</div>' : "");
   openPersonName = "__family";
   const bd = document.getElementById("person-backdrop");
   bd.classList.remove("hidden");
+  document.querySelectorAll("[data-loot]").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.getAttribute("data-loot");
+    const item = LOOT_ITEMS.find((x) => x.id === id);
+    let eq = equippedLoot();
+    if (eq.includes(id)) eq = eq.filter((x) => x !== id);
+    else {
+      if (item.slot !== "float" && item.slot !== "side")
+        eq = eq.filter((x) => { const o = LOOT_ITEMS.find((y) => y.id === x); return !o || o.slot !== item.slot; });
+      eq.push(id);
+    }
+    try { localStorage.setItem("descendants-avatar", JSON.stringify(eq)); } catch {}
+    openFamily();
+  }));
   document.getElementById("person-sheet").scrollTop = 0;
   personPrevOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
