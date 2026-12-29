@@ -251,6 +251,15 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 
 /* hero stats: one huge number, hairline only */
 .hero-stats{margin-top:4px;border-top:1px solid var(--ink);padding-top:14px}
+.quest{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.quest-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.quest-label{font-size:13px;font-weight:600;color:var(--muted)}
+.quest-level{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.quest-name{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.quest-prog{font-size:13px;color:var(--muted);margin-top:4px}
+.quest-bar{height:6px;background:var(--track);border-radius:3px;margin-top:10px;overflow:hidden}
+.quest-fill{height:100%;background:var(--accent);border-radius:3px}
+.quest-xp{font-size:12px;color:var(--faint);margin-top:6px}
 .hs-big .hs-lab{font-size:14px;font-weight:500;color:var(--muted)}
 .hs-big .hs-val{font-size:clamp(76px,19vw,148px);font-weight:800;letter-spacing:-.04em;line-height:.95;
   color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
@@ -553,6 +562,7 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
         <div class="hs-val" id="hs-steps">&mdash;</div>
       </div>
     </div>
+    <div class="quest" id="quest"></div>
   </section>
 
   <section id="view-rankings" class="app-view hidden" aria-label="Rankings">
@@ -2338,7 +2348,80 @@ function recordsDataset() {
   });
   const lastDate = new Date(isoDays[isoDays.length - 1] + "T12:00:00");
   const weekStart = isoDays.length - 1 - ((lastDate.getDay() + 6) % 7);
-  return { people, labels, weekStart };
+  return { people, labels, weekStart, isoDays };
+}
+
+function questForWeek(ds, ws) {
+  const idxs = [];
+  for (let d = ws; d < Math.min(ws + 7, ds.labels.length); d++) idxs.push(d);
+  const active = ds.people.filter((pp) => idxs.some((d) => pp.steps[d] != null));
+  const members = active.filter((pp) => !pp.guest);
+  let hash = 0;
+  const seedStr = ds.isoDays[ws] || "";
+  for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+  const type = hash % 6;
+  const total = active.reduce((t, pp) => t + idxs.reduce((u, d) => u + (pp.steps[d] || 0), 0), 0);
+  if (type === 0) {
+    const target = 45000 * active.length;
+    return { name: "Family total " + fmt(target) + " steps", done: total >= target,
+      prog: fmt(total) + " of " + fmt(target), frac: Math.min(1, total / target) };
+  }
+  if (type === 1) {
+    let best = 0;
+    idxs.forEach((d) => { best = Math.max(best, active.filter((pp) => pp.steps[d] >= 10000).length); });
+    return { name: "Everyone over 10k on the same day", done: best >= active.length,
+      prog: "Best day so far: " + best + " of " + active.length + " people",
+      frac: active.length ? best / active.length : 0 };
+  }
+  if (type === 2) {
+    const n = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 20000)).length;
+    return { name: "Three people hit a 20k day", done: n >= 3,
+      prog: n + " of 3 people", frac: Math.min(1, n / 3) };
+  }
+  if (type === 3) {
+    let best = 0;
+    idxs.forEach((d) => {
+      const vals = members.map((pp) => pp.sleep[d]).filter((v) => v != null);
+      if (vals.length >= 3) best = Math.max(best, vals.reduce((a, b) => a + b, 0) / vals.length);
+    });
+    return { name: "Family sleep average over 80 one night", done: best > 80,
+      prog: best ? "Best night so far: " + best.toFixed(1) : "No night counted yet",
+      frac: Math.min(1, best / 80) };
+  }
+  if (type === 4) {
+    const clean = idxs.filter((d) => active.every((pp) => pp.steps[d] == null || pp.steps[d] >= 3000)).length;
+    const failed = clean < idxs.length;
+    return { name: "Nobody under 3,000 steps all week", done: !failed && idxs.length >= 7,
+      failed, prog: failed ? "Someone dipped under. Quest failed." : clean + " clean days so far",
+      frac: clean / 7 };
+  }
+  const prevIdxs = [];
+  for (let d = ws - 7; d < ws; d++) if (d >= 0) prevIdxs.push(d);
+  const prev = ds.people.reduce((t, pp) => t + prevIdxs.reduce((u, d) => u + (pp.steps[d] || 0), 0), 0);
+  return { name: "Beat last week's family total", done: prev > 0 && total > prev,
+    prog: fmt(total) + " of " + fmt(prev + 1), frac: prev ? Math.min(1, total / (prev + 1)) : 0 };
+}
+function renderQuest() {
+  const el = document.getElementById("quest");
+  if (!el) return;
+  const ds = recordsDataset();
+  let completed = 0;
+  for (let ws = ds.weekStart - 7; ws >= 0; ws -= 7) {
+    if (questForWeek(ds, ws).done) completed += 1;
+    if (ws === 0) break;
+  }
+  const q = questForWeek(ds, ds.weekStart);
+  if (q.done) completed += 1;
+  const xp = completed * 100;
+  const level = 1 + Math.floor(xp / 200);
+  const xpIn = xp % 200;
+  el.innerHTML = '<div class="quest-top"><span class="quest-label">This week\'s quest</span>'
+    + '<span class="quest-level">Family level ' + level + '</span></div>'
+    + '<div class="quest-name">' + (q.done ? "Quest complete" : q.name) + '</div>'
+    + '<div class="quest-prog">' + (q.done ? q.name + " \u00b7 " : "") + q.prog + '</div>'
+    + '<div class="quest-bar"><div class="quest-fill" style="width:' + Math.round(q.frac * 100) + '%"></div></div>'
+    + '<div class="quest-xp">' + xp + ' XP \u00b7 ' + completed + (completed === 1 ? " quest" : " quests")
+    + ' completed \u00b7 ' + (200 - xpIn) + ' XP to level ' + (level + 1) + '</div>';
 }
 function renderRecords() {
   const el = document.getElementById("records-list");
@@ -4265,7 +4348,7 @@ past ? "{L} led yesterday with {P}. Not close, honestly."
       } catch (e) { /* fallback headline stays; board unaffected */ }
     }
 
-    window.__renderHero = renderHero;
+    window.__renderHero = renderHero; renderQuest();
     function renderHero() {
       renderHeadline();
       var period = activePeriod();
