@@ -254,7 +254,8 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 .quest{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .quest-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .quest-label{font-size:13px;font-weight:600;color:var(--muted)}
-.quest-level{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.quest-level{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;background:none;border:none;cursor:pointer;font-family:var(--sans);padding:0}
+.quest-item{margin-top:14px}
 .quest-name{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
 .quest-prog{font-size:13px;color:var(--muted);margin-top:4px}
 .quest-bar{height:6px;background:var(--track);border-radius:3px;margin-top:10px;overflow:hidden}
@@ -2351,7 +2352,7 @@ function recordsDataset() {
   return { people, labels, weekStart, isoDays };
 }
 
-function questForWeek(ds, ws) {
+function questForWeek(ds, ws, forceType) {
   const idxs = [];
   for (let d = ws; d < Math.min(ws + 7, ds.labels.length); d++) idxs.push(d);
   const active = ds.people.filter((pp) => pp.steps.slice(0, ws + 7).some((v) => v != null));
@@ -2359,7 +2360,7 @@ function questForWeek(ds, ws) {
   let hash = 0;
   const seedStr = ds.isoDays[ws] || "";
   for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
-  let type = hash % ((ds.isoDays[ws] || "") >= "2027-01-04" ? 10 : 6);
+  let type = forceType != null ? forceType : hash % 10;
   const total = active.reduce((t, pp) => t + idxs.reduce((u, d) => u + (pp.steps[d] || 0), 0), 0);
   if (type === 5) {
     const prevT = ds.people.reduce((t, pp) => t + [1,2,3,4,5,6,7].reduce((u, k) => u + (ws - k >= 0 ? (pp.steps[ws - k] || 0) : 0), 0), 0);
@@ -2442,27 +2443,86 @@ function questForWeek(ds, ws) {
   return { name: "Beat last week's family total", done: prev > 0 && total > prev,
     prog: fmt(total) + " of " + fmt(prev + 1), frac: prev ? Math.min(1, total / (prev + 1)) : 0 };
 }
+const QUEST_TIERS = [[7, 9, 3], [0, 6, 2, 8], [1, 4, 5]];
+const QUEST_XP = [50, 100, 150];
+function questsForWeek(ds, ws) {
+  let hash = 0; const seedStr = ds.isoDays[ws] || "";
+  for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+  return QUEST_TIERS.map((tier, ti) => {
+    const q = questForWeek(ds, ws, tier[(hash >> (ti * 5)) % tier.length]);
+    q.xp = QUEST_XP[ti]; q.tier = ["Easy", "Medium", "Hard"][ti];
+    return q;
+  });
+}
+function familyQuestStats(ds) {
+  let xp = 0, completed = 0, streak = 0, log = [];
+  for (let ws = ds.weekStart; ws >= 0; ws -= 7) {
+    if ((ds.isoDays[ws] || "") < "2026-12-28") break;
+    const qs = questsForWeek(ds, ws);
+    const isCurrent = ws === ds.weekStart;
+    qs.forEach((q) => { if (q.done) { xp += q.xp; completed += 1; } });
+    if (!isCurrent) {
+      log.push({ week: ds.labels[ws], quests: qs });
+      if (qs.some((q) => q.done)) streak += 1; else if (log.length === 1) streak = 0;
+    }
+    if (ws === 0) break;
+  }
+  return { xp, completed, streak, log, level: 1 + Math.floor(xp / 300) };
+}
 function renderQuest() {
   const el = document.getElementById("quest");
   if (!el) return;
   const ds = recordsDataset();
-  let completed = 0;
-  for (let ws = ds.weekStart - 7; ws >= 0; ws -= 7) {
-    if ((ds.isoDays[ws] || "") >= "2026-12-28" && questForWeek(ds, ws).done) completed += 1;
-    if (ws === 0) break;
-  }
-  const q = questForWeek(ds, ds.weekStart);
-  if (q.done) completed += 1;
-  const xp = completed * 100;
-  const level = 1 + Math.floor(xp / 200);
-  const xpIn = xp % 200;
-  el.innerHTML = '<div class="quest-top"><span class="quest-label">This week\'s quest</span>'
-    + '<span class="quest-level">Family level ' + level + '</span></div>'
-    + '<div class="quest-name">' + (q.done ? "Quest complete" : q.name) + '</div>'
-    + '<div class="quest-prog">' + (q.done ? q.name + " \u00b7 " : "") + q.prog + '</div>'
-    + '<div class="quest-bar"><div class="quest-fill" style="width:' + Math.round(q.frac * 100) + '%"></div></div>'
-    + '<div class="quest-xp">' + xp + ' XP \u00b7 ' + completed + (completed === 1 ? " quest" : " quests")
-    + ' completed \u00b7 ' + (200 - xpIn) + ' XP to level ' + (level + 1) + '</div>';
+  const stats = familyQuestStats(ds);
+  const qs = questsForWeek(ds, ds.weekStart);
+  const xpIn = stats.xp % 300;
+  el.innerHTML = '<div class="quest-top"><span class="quest-label">This week\'s quests</span>'
+    + '<button type="button" class="quest-level" id="family-level-btn">Family level ' + stats.level + ' \u203a</button></div>'
+    + qs.map((q) => '<div class="quest-item"><div class="quest-name">'
+      + (q.done ? "\u2713 " : "") + q.name + '</div>'
+      + '<div class="quest-prog">' + q.tier + ' \u00b7 ' + q.xp + ' XP \u00b7 ' + q.prog + '</div>'
+      + '<div class="quest-bar"><div class="quest-fill" style="width:' + Math.round(q.frac * 100) + '%"></div></div></div>').join("")
+    + '<div class="quest-xp">' + stats.xp + ' XP \u00b7 ' + stats.completed
+    + (stats.completed === 1 ? " quest" : " quests") + ' completed \u00b7 '
+    + (300 - xpIn) + ' XP to level ' + (stats.level + 1) + '</div>';
+  document.getElementById("family-level-btn").addEventListener("click", openFamily);
+}
+function openFamily() {
+  const ds = recordsDataset();
+  const stats = familyQuestStats(ds);
+  const totalSteps = ds.people.reduce((t, pp) => t + pp.steps.reduce((u, v) => u + (v || 0), 0), 0);
+  let bestDay = 0, bestDayLabel = "";
+  ds.labels.forEach((lab, d) => {
+    const t = ds.people.reduce((u, pp) => u + (pp.steps[d] || 0), 0);
+    if (t > bestDay) { bestDay = t; bestDayLabel = lab; }
+  });
+  const weekTotals = ds.people.map((pp) => ({ name: pp.name,
+    t: pp.steps.slice(ds.weekStart).reduce((u, v) => u + (v || 0), 0) }))
+    .sort((a, b) => b.t - a.t);
+  const row = (l, v) => '<div class="person-row"><span class="pr-label">' + l
+    + '</span><span class="pr-value">' + v + '</span></div>';
+  document.getElementById("person-content").innerHTML =
+    '<div class="person-head"><div><h2 id="person-name">The family</h2>'
+    + '<div class="person-context">Level ' + stats.level + ' \u00b7 ' + stats.xp + ' XP</div></div></div>'
+    + '<div class="person-section"><h3>Quests</h3>'
+    + row("Completed", stats.completed)
+    + row("XP to level " + (stats.level + 1), 300 - (stats.xp % 300))
+    + row("This week\'s MVP so far", weekTotals[0].name + " \u00b7 " + fmt(weekTotals[0].t))
+    + '</div>'
+    + '<div class="person-section"><h3>All time</h3>'
+    + row("Family steps", fmt(totalSteps))
+    + row("Best family day", fmt(bestDay) + ' <span class="pr-sub">' + bestDayLabel + '</span>')
+    + '</div>'
+    + (stats.log.length ? '<div class="person-section"><h3>Quest log</h3>'
+      + stats.log.map((e) => e.quests.map((q) => row("Week of " + e.week + " \u00b7 " + q.name,
+        q.done ? "\u2713 " + q.xp + " XP" : "Failed")).join("")).join("") + '</div>' : "");
+  openPersonName = "__family";
+  const bd = document.getElementById("person-backdrop");
+  bd.classList.remove("hidden");
+  document.getElementById("person-sheet").scrollTop = 0;
+  personPrevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.getElementById("person-sheet").focus();
 }
 function renderRecords() {
   const el = document.getElementById("records-list");
@@ -3438,6 +3498,7 @@ function renderPersonDetail(p) {
 }
 
 function refreshPersonDetail() {
+  if (openPersonName === "__family") { openFamily(); return; }
   const p = PEOPLE.find((q) => q.name === openPersonName);
   if (!p) return;
   // Detail "Today" always means the viewer's today, whatever period
