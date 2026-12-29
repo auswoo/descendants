@@ -2609,9 +2609,14 @@ function avatarSVG(equipped, style) {
           + '<path d="M78 118 L97 118 L96 152 L80 152Z" fill="#374151"/><path d="M103 118 L122 118 L120 152 L104 152Z" fill="#2e3440"/>') + outfitTrim
     +  '<path d="M78 88 Q58 108 54 132 Q52 142 61 143 Q69 144 72 136 L86 104Z" fill="' + skin + '"/>'
     +  '<path d="M122 88 Q142 108 146 132 Q148 142 139 143 Q131 144 128 136 L114 104Z" fill="' + skin + '"/>'
-    + (style.hairStyle === "long" ? '<path d="M70 96 L72 44 Q74 24 100 23 Q126 24 128 44 L130 96 L118 96 L119 56 Q117 38 100 37 Q83 38 81 56 L82 96Z" fill="' + hairC + '"/>' : "")
-    + '<circle cx="100" cy="56" r="27" fill="' + skin + '"/>'
-    + (style.hairStyle === "buzz" ? '<path d="M74 50 Q76 28 100 27 Q124 28 126 50 Q122 36 100 35 Q78 36 74 50Z" fill="' + hairC + '" opacity=".85"/>'
+    + (style.name && typeof AVATARS !== "undefined" && AVATARS[style.name]
+        ? '<defs><clipPath id="headclip-' + style.name + '"><circle cx="100" cy="54" r="28"/></clipPath></defs>'
+          + '<image href="' + AVATARS[style.name] + '" x="72" y="26" width="56" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#headclip-' + style.name + ')"/>'
+          + '<circle cx="100" cy="54" r="28" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>'
+        : (style.hairStyle === "long" ? '<path d="M70 96 L72 44 Q74 24 100 23 Q126 24 128 44 L130 96 L118 96 L119 56 Q117 38 100 37 Q83 38 81 56 L82 96Z" fill="' + hairC + '"/>' : "")
+          + '<circle cx="100" cy="56" r="27" fill="' + skin + '"/>')
+    + (style.name && typeof AVATARS !== "undefined" && AVATARS[style.name] ? ""
+      : style.hairStyle === "buzz" ? '<path d="M74 50 Q76 28 100 27 Q124 28 126 50 Q122 36 100 35 Q78 36 74 50Z" fill="' + hairC + '" opacity=".85"/>'
       : style.hairStyle === "spiky" ? '<path d="M73 54 L80 30 L90 42 L98 24 L107 40 L116 28 L124 46 L127 54 Q124 38 100 37 Q76 38 73 54Z" fill="' + hairC + '"/>'
       : style.base ? '<path d="M73 54 Q72 28 100 27 Q128 28 127 54 Q124 38 100 37 Q76 38 73 54Z" fill="' + hairC + '"/>' : "")
     + (style.tattoo ? '<text x="100" y="112" text-anchor="middle" font-size="8" font-weight="800" fill="#c9c9c2">ED HARDY</text>' : "")
@@ -2667,7 +2672,7 @@ function openFamily() {
         return '<div class="person-section"><h3>Great Great Grandma</h3>'
           + '<div class="avatar-stage">' + avatarSVG(eq) + '</div>'
           + '<div class="avatar-lineup">' + ["Daniel","Jadon","Jordan","Austin","Jacob","Ella","Ethan","Rebecca"].map((nm) =>
-              '<button type="button" class="lineup-person" data-person="' + nm + '">' + avatarSVG(personEquipped(nm), PERSON_STYLES[nm]) + '<div class="ln">' + nm + '</div></button>').join("") + '</div>'
+              '<button type="button" class="lineup-person" data-person="' + nm + '">' + avatarSVG(personEquipped(nm), Object.assign({name:nm}, PERSON_STYLES[nm])) + '<div class="ln">' + nm + '</div></button>').join("") + '</div>'
           + '<div class="quest-prog">Collection \u00b7 ' + ownedCount + ' of ' + LOOT_ITEMS.length + ' \u00b7 tap owned loot to equip it (this device only for now)</div>'
           + '<div class="loot-grid">' + LOOT_ITEMS.map((it) => {
               const got = owned[it.id] || 0;
@@ -3671,7 +3676,7 @@ function renderPersonDetail(p) {
     + '<div class="person-tabs"><button type="button" class="person-tab' + (personTab === "profile" ? ' on' : '') + '" data-ptab="profile">Profile</button><button type="button" class="person-tab' + (personTab === "avatar" ? ' on' : '') + '" data-ptab="avatar">Avatar</button></div>'
     + (personTab === "avatar" ? (() => { const ds2 = recordsDataset(); const owned = lootCollection(ds2); const eq = personEquipped(p.name);
         return '<section class="person-section"><h3>Avatar</h3>'
-          + '<div class="avatar-stage">' + avatarSVG(eq, PERSON_STYLES[p.name]) + '</div>'
+          + '<div class="avatar-stage">' + avatarSVG(eq, Object.assign({name:p.name}, PERSON_STYLES[p.name])) + '</div>'
           + '<div class="quest-prog">Tap owned loot to equip it on ' + p.name + ' (this device only for now)</div>'
           + '<div class="loot-grid">' + LOOT_ITEMS.map((it) => {
               const got = owned[it.id] || 0;
