@@ -267,6 +267,11 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 .loot-rar{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .rar-common{color:var(--faint)} .rar-rare{color:#4a6cf7} .rar-epic{color:#9b5de5} .rar-legendary{color:#c79a1b}
 .avatar-stage{display:flex;justify-content:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0;background:radial-gradient(circle at 50% 34%,var(--surface) 0,transparent 75%)}
+.loot-box svg{animation:loot-pop .6s cubic-bezier(.2,1.6,.4,1)}
+.loot-box .loot-name{animation:loot-fade .45s ease .25s both}
+.loot-box .loot-rar{animation:loot-fade .45s ease .4s both}
+@keyframes loot-pop{0%{transform:scale(.3) translateY(14px);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes loot-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .loot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .loot-item{text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 2px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
 .loot-item.on{outline:2px solid var(--accent)}
