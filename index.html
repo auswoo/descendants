@@ -2590,17 +2590,17 @@ function avatarSVG(equipped, style) {
   if (style && style.name) {
     let ov = "";
     const handItem = equipped.find((id) => { const it = LOOT_ITEMS.find((x) => x.id === id); return it && it.slot === "hand"; });
-    if (handItem) ov += '<g transform="translate(138 104) scale(1.5)">' + lootIcon(handItem, 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("dedede-crown")) ov += '<path d="M78 30 L86 6 L100 20 L114 6 L122 30Z" fill="#f2c94c"/><rect x="78" y="30" width="44" height="7" rx="3" fill="#d9a441"/>';
-    if (has("smash-ball")) ov += '<g transform="translate(154 26) scale(1.1)">' + lootIcon("smash-ball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("pokeball")) ov += '<g transform="translate(2 40)">' + lootIcon("pokeball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("warp-star")) ov += '<g transform="translate(152 122)">' + lootIcon("warp-star", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("mushroom")) ov += '<g transform="translate(4 156) scale(1.1)">' + lootIcon("mushroom", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("bobomb")) ov += '<g transform="translate(152 156) scale(1.1)">' + lootIcon("bobomb", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("batmobile")) ov += '<g transform="translate(136 162) scale(1.4)">' + lootIcon("batmobile", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
-    if (has("superman-cape")) ov = '<path d="M70 70 Q40 140 48 196 L84 196 Q78 130 86 78Z" fill="#b3273a"/><path d="M130 70 Q160 140 152 196 L116 196 Q122 130 114 78Z" fill="#8e1f2e"/>' + ov;
+    if (handItem) ov += '<g transform="translate(66 108) scale(.85)">' + lootIcon(handItem, 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("dedede-crown")) ov += '<path d="M34 26 L40 4 L50 16 L60 4 L66 26Z" fill="#f2c94c"/><rect x="34" y="26" width="32" height="6" rx="3" fill="#d9a441"/>';
+    if (has("smash-ball")) ov += '<g transform="translate(72 18) scale(.7)">' + lootIcon("smash-ball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("pokeball")) ov += '<g transform="translate(0 34) scale(.7)">' + lootIcon("pokeball", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("warp-star")) ov += '<g transform="translate(72 118) scale(.7)">' + lootIcon("warp-star", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("mushroom")) ov += '<g transform="translate(0 160) scale(.8)">' + lootIcon("mushroom", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("bobomb")) ov += '<g transform="translate(70 160) scale(.8)">' + lootIcon("bobomb", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("batmobile")) ov += '<g transform="translate(58 166) scale(1)">' + lootIcon("batmobile", 40).replace(/<svg[^>]*>/, "").replace("</svg>", "") + '</g>';
+    if (has("superman-cape")) ov = '<path d="M36 64 Q14 140 20 198 L44 198 Q40 130 44 72Z" fill="#b3273a"/><path d="M64 64 Q86 140 80 198 L56 198 Q60 130 56 72Z" fill="#8e1f2e"/>' + ov;
     return '<span class="sprite-avatar"><img src="assets/sprites/' + style.name.toLowerCase() + '.png" alt="">'
-      + (ov ? '<svg class="loot-overlay" viewBox="0 0 200 204" preserveAspectRatio="xMidYMid meet">' + ov + '</svg>' : "")
+      + (ov ? '<svg class="loot-overlay" viewBox="0 0 100 204" preserveAspectRatio="none">' + ov + '</svg>' : "")
       + '</span>';
   }
   style = style || {dress:true}; let back = "", outfit = style.base || "#e8e8e2", outfitTrim = "", head = "", hand = "", floaters = "", side = ""; const skin = style.skin || "#f0f0ea"; const hairC = style.hair || "#9a9a94";
