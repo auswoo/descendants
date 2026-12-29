@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 27",
    "Dec 28"
   ],
-  "updatedAt": "2026-12-29T05:26:33.382954Z",
-  "updatedTimePT": "9:26 PM PST",
-  "updatedLongPT": "Dec 28, 9:26 PM PST",
+  "updatedAt": "2026-12-29T05:56:57.093668Z",
+  "updatedTimePT": "9:56 PM PST",
+  "updatedLongPT": "Dec 28, 9:56 PM PST",
   "live": true
  },
  "days": [
@@ -11263,7 +11263,7 @@ window.BOARD_DATA = {
     10697,
     2158,
     7725,
-    6701
+    6768
    ],
    "stages": [
     null,
@@ -11675,7 +11675,7 @@ window.BOARD_DATA = {
     11.04,
     3.95,
     10.39,
-    6.45
+    6.61
    ],
    "hrSeries": [
     null,
@@ -11810,7 +11810,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 117.55639 vs own avg 115",
    "hrvVsOwnToday": "HRV 90.74371 vs own avg 115",
    "weekly": {
-    "steps": 6701,
+    "steps": 6768,
     "dist": 0.0,
     "avgSleep": 75.0,
     "avgRecovery": 47,
@@ -11822,7 +11822,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 28 (75.0)"
    },
    "monthly": {
-    "steps": 176738,
+    "steps": 176805,
     "dist": 0.0,
     "avgSleep": 72.1,
     "avgRecovery": 64,
@@ -12407,7 +12407,7 @@ window.BOARD_DATA = {
     5.2,
     8.16,
     7.43,
-    9.58
+    9.72
    ],
    "hrSeries": [
     null,
@@ -14693,6 +14693,79 @@ window.BOARD_DATA = {
     "sleepStart": null,
     "sleepEnd": null,
     "strainToday": 1
+   },
+   {
+    "name": "Ethan",
+    "steps": 36,
+    "sleep": null,
+    "recovery": null,
+    "strain": null,
+    "dist": 0.02,
+    "hrv": null,
+    "rhr": null,
+    "maxhr": null,
+    "stress": -1,
+    "stages": null,
+    "battery": [
+     null,
+     null,
+     null
+    ],
+    "hrload": null,
+    "hrSeries": null,
+    "batterySeries": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "sleepStart": null,
+    "sleepEnd": null,
+    "strainToday": null
    }
   ]
  }
