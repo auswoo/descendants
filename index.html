@@ -2502,10 +2502,9 @@ function openFamily() {
     + '<div class="person-section"><h3>Quests</h3>'
     + row("Completed", stats.completed)
     + row("XP to level " + (stats.level + 1), 300 - (stats.xp % 300))
-    + '</div>'
-    + '<div class="person-section"><h3>All time</h3>'
-    + row("Family steps", fmt(totalSteps))
-    + row("Best family day", fmt(bestDay) + ' <span class="pr-sub">' + bestDayLabel + '</span>')
+    + '<div class="quest-bar" style="margin:12px 0 4px"><div class="quest-fill" style="width:' + Math.round((stats.xp % 300) / 3) + '%"></div></div></div>'
+    + '<div class="person-section"><h3>This week</h3>'
+    + questsForWeek(ds, ds.weekStart).map((q) => row(q.name, (q.done ? "\u2713 " : "") + q.xp + " XP")).join("")
     + '</div>'
     + (stats.log.length ? '<div class="person-section"><h3>Quest log</h3>'
       + stats.log.map((e) => e.quests.map((q) => row("Week of " + e.week + " \u00b7 " + q.name,
