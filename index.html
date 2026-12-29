@@ -471,6 +471,16 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .person-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
 .person-dots span{width:6px;height:6px;border-radius:50%;background:var(--line-dark)}
 .person-dots span.on{background:var(--accent)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:120;display:flex;flex-direction:column}
+.lightbox.hidden{display:none}
+.lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:3px;font-size:22px;cursor:pointer;z-index:2}
+.lightbox-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;align-items:center}
+.lightbox-track::-webkit-scrollbar{display:none}
+.lightbox-track img{width:100vw;max-height:100dvh;object-fit:contain;scroll-snap-align:center;flex-shrink:0}
+.lightbox-dots{display:flex;gap:6px;justify-content:center;padding:14px 0 calc(16px + env(safe-area-inset-bottom))}
+.lightbox-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.lightbox-dots span.on{background:#fff}
+.person-gallery{cursor:zoom-in}
 @media (max-width:520px){.person-gallery,.person-gallery img{width:88px;height:88px}}
 .person-photo{width:112px;height:112px;border-radius:3px;object-fit:cover;background:var(--photo-bg);
   border:1px solid var(--photo-border);flex-shrink:0}
@@ -651,6 +661,12 @@ html[data-theme="dark"] .a2hs-card{box-shadow:0 12px 32px rgba(0,0,0,.5)}
       <div id="person-content"></div>
     </div>
   </div>
+</div>
+
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photos">
+  <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photos">&times;</button>
+  <div id="lightbox-track" class="lightbox-track"></div>
+  <div id="lightbox-dots" class="lightbox-dots"></div>
 </div>
 
 <script src="data.js"></script>
@@ -3308,11 +3324,43 @@ function refreshPersonDetail() {
   if (VIEWER_AHEAD && !wasPeek) applyPeek(false);
   const galEl = document.getElementById("person-gallery");
   const dotsEl = document.getElementById("person-dots");
+  if (galEl) {
+    let downX = null;
+    galEl.addEventListener("pointerdown", (e) => { downX = e.clientX; });
+    galEl.addEventListener("click", (e) => {
+      if (downX != null && Math.abs(e.clientX - downX) > 10) return;
+      openLightbox(p.name, Math.round(galEl.scrollLeft / galEl.clientWidth));
+    });
+  }
   if (galEl && dotsEl) galEl.addEventListener("scroll", () => {
     const i = Math.round(galEl.scrollLeft / galEl.clientWidth);
     dotsEl.querySelectorAll("span").forEach((d, j) => d.classList.toggle("on", i === j));
   }, { passive: true });
 }
+function openLightbox(name, startIdx) {
+  const gal = GALLERY[name] || (AVATARS[name] ? [AVATARS[name]] : []);
+  if (!gal.length) return;
+  const lb = document.getElementById("lightbox");
+  const track = document.getElementById("lightbox-track");
+  const dots = document.getElementById("lightbox-dots");
+  track.innerHTML = gal.map((src) => '<img src="' + src + '" alt="">').join("");
+  dots.innerHTML = gal.length > 1
+    ? gal.map((_, i) => '<span' + (i === startIdx ? ' class="on"' : '') + '></span>').join("") : "";
+  lb.classList.remove("hidden");
+  requestAnimationFrame(() => { track.scrollLeft = startIdx * track.clientWidth; });
+  track.onscroll = () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    dots.querySelectorAll("span").forEach((d, j) => d.classList.toggle("on", i === j));
+  };
+  document.getElementById("lightbox-close").focus();
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.add("hidden");
+}
+document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget || e.target.id === "lightbox-track") closeLightbox();
+});
 function openPerson(name, trigger) {
   const p = PEOPLE.find((q) => q.name === name);
   if (!p) return;
@@ -3348,7 +3396,10 @@ document.getElementById("person-backdrop").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   const bd = document.getElementById("person-backdrop");
   if (bd.classList.contains("hidden")) return;
-  if (e.key === "Escape") { closePerson(); return; }
+  if (e.key === "Escape") {
+    if (!document.getElementById("lightbox").classList.contains("hidden")) { closeLightbox(); return; }
+    closePerson(); return;
+  }
   if (e.key === "Tab") {
     // Keep focus inside the sheet while it is open.
     const focusables = bd.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
