@@ -2354,7 +2354,7 @@ function recordsDataset() {
 function questForWeek(ds, ws) {
   const idxs = [];
   for (let d = ws; d < Math.min(ws + 7, ds.labels.length); d++) idxs.push(d);
-  const active = ds.people.filter((pp) => idxs.some((d) => pp.steps[d] != null));
+  const active = ds.people.filter((pp) => pp.steps.slice(0, ws + 7).some((v) => v != null));
   const members = active.filter((pp) => !pp.guest);
   let hash = 0;
   const seedStr = ds.isoDays[ws] || "";
