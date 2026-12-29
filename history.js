@@ -134,7 +134,7 @@ window.HISTORY_DATA = {
     25341,
     14786,
     16329,
-    4537
+    4845
    ],
    "sleep": [
     53,
@@ -335,7 +335,7 @@ window.HISTORY_DATA = {
     14,
     13,
     13,
-    7
+    10
    ],
    "sleepStart": [
     1407,
@@ -1349,7 +1349,7 @@ window.HISTORY_DATA = {
     2158,
     7725,
     8098,
-    null
+    0
    ],
    "sleep": [
     null,
@@ -1416,7 +1416,7 @@ window.HISTORY_DATA = {
     78.0,
     74.0,
     75.0,
-    null
+    71.0
    ],
    "recovery": [
     null,
@@ -1466,24 +1466,24 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    48,
-    80,
-    76,
-    57,
-    73,
-    69,
-    74,
-    54,
-    65,
-    69,
-    76,
-    51,
-    62,
     49,
-    73,
-    67,
-    47,
-    null
+    81,
+    77,
+    58,
+    74,
+    70,
+    75,
+    55,
+    66,
+    70,
+    77,
+    51,
+    63,
+    50,
+    74,
+    68,
+    48,
+    47
    ],
    "strain": [
     null,
@@ -1549,8 +1549,8 @@ window.HISTORY_DATA = {
     16,
     5,
     14,
-    13,
-    null
+    12,
+    0
    ],
    "sleepStart": [
     null,
@@ -1617,7 +1617,7 @@ window.HISTORY_DATA = {
     177,
     217,
     76,
-    null
+    80
    ],
    "sleepEnd": [
     null,
@@ -1684,7 +1684,7 @@ window.HISTORY_DATA = {
     763,
     538,
     521,
-    null
+    495
    ]
   },
   "Jacob": {
@@ -1754,7 +1754,7 @@ window.HISTORY_DATA = {
     14742,
     7870,
     13743,
-    null
+    97
    ],
    "sleep": [
     null,
@@ -1821,7 +1821,7 @@ window.HISTORY_DATA = {
     85.0,
     86.0,
     84.0,
-    null
+    75.0
    ],
    "recovery": [
     null,
@@ -1884,11 +1884,11 @@ window.HISTORY_DATA = {
     72,
     71,
     71,
-    64,
+    65,
     71,
     71,
     72,
-    null
+    64
    ],
    "strain": [
     null,
@@ -1954,8 +1954,8 @@ window.HISTORY_DATA = {
     9,
     13,
     11,
-    17,
-    null
+    16,
+    0
    ],
    "sleepStart": [
     null,
@@ -2022,7 +2022,7 @@ window.HISTORY_DATA = {
     48,
     48,
     94,
-    null
+    86
    ],
    "sleepEnd": [
     null,
@@ -2089,7 +2089,7 @@ window.HISTORY_DATA = {
     505,
     573,
     503,
-    null
+    477
    ]
   },
   "Ella": {
