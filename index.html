@@ -2690,7 +2690,7 @@ function openFamily() {
     + (() => { const owned = lootCollection(ds); const eq = equippedLoot();
         const ownedCount = Object.keys(owned).length;
         return '<div class="person-section"><h3>Great Great Grandma</h3>'
-          + '<div class="avatar-stage">' + avatarSVG(eq) + '</div>'
+          + '<div class="avatar-stage">' + avatarSVG(eq, {name:'Grandma'}) + '</div>'
           + '<div class="avatar-lineup">' + ["Daniel","Jadon","Jordan","Austin","Jacob","Ella","Ethan","Rebecca"].map((nm) =>
               '<button type="button" class="lineup-person" data-person="' + nm + '">' + avatarSVG(personEquipped(nm), Object.assign({name:nm}, PERSON_STYLES[nm])) + '<div class="ln">' + nm + '</div></button>').join("") + '</div>'
           + '<div class="quest-prog">Collection \u00b7 ' + ownedCount + ' of ' + LOOT_ITEMS.length + ' \u00b7 tap owned loot to equip it (this device only for now)</div>'
