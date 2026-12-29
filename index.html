@@ -2673,7 +2673,7 @@ function openFamily() {
     + '<div class="quest-bar" style="margin:12px 0 4px"><div class="quest-fill" style="width:' + Math.round((stats.xp % 300) / 3) + '%"></div></div></div>'
     + (() => { const owned = lootCollection(ds); const eq = equippedLoot();
         const ownedCount = Object.keys(owned).length;
-        return '<div class="person-section"><h3>Great Great Grandma</h3>'
+        return '<div class="person-section">'
           + '<div class="avatar-stage">' + avatarSVG(eq, {name:'Grandma'}) + '</div>'
           + '<div class="avatar-lineup">' + ["Daniel","Jadon","Jordan","Austin","Jacob","Ella","Ethan","Rebecca"].map((nm) =>
               '<button type="button" class="lineup-person" data-person="' + nm + '">' + avatarSVG(personEquipped(nm), Object.assign({name:nm}, PERSON_STYLES[nm])) + '<div class="ln">' + nm + '</div></button>').join("") + '</div>'
