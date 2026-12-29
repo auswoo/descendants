@@ -272,6 +272,9 @@ html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
 .loot-box .loot-rar{animation:loot-fade .45s ease .4s both}
 @keyframes loot-pop{0%{transform:scale(.3) translateY(14px);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
 @keyframes loot-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.person-tabs{display:flex;gap:6px;margin:18px 0 4px}
+.person-tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:14px;cursor:pointer}
+.person-tab.on{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:700}
 .avatar-lineup{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px}
 .lineup-person{flex:0 0 auto;text-align:center;background:none;border:none;color:var(--ink);cursor:pointer;font-family:inherit;padding:0}
 .lineup-person .ln{font-size:11px;margin-top:2px}
@@ -2565,11 +2568,11 @@ function lootIcon(id, size) {
 const PERSON_STYLES = {
   Austin:{skin:"#f0c28e",hair:"#1c1c20",hairStyle:"short",base:"#2438e6"},
   Jacob:{skin:"#f0c28e",hair:"#1c1c20",hairStyle:"spiky",base:"#2a9d5c"},
-  Ella:{skin:"#f6d2ac",hair:"#2e2118",hairStyle:"long",base:"#e63946"},
+  Ella:{skin:"#f6d2ac",hair:"#2e2118",hairStyle:"long",base:"#e63946",dress:true},
   Ethan:{skin:"#eebd8d",hair:"#1c1c20",hairStyle:"short",base:"#7b5ea7"},
   Jordan:{skin:"#e8b184",hair:"#3a2a1c",hairStyle:"buzz",base:"#2b2b2e",tattoo:true},
   Jadon:{skin:"#f0c28e",hair:"#1c1c20",hairStyle:"short",base:"#f59e0b"},
-  Rebecca:{skin:"#f6d2ac",hair:"#2e2118",hairStyle:"long",base:"#ff8fab"},
+  Rebecca:{skin:"#f6d2ac",hair:"#2e2118",hairStyle:"long",base:"#ff8fab",dress:true},
   Daniel:{skin:"#f0c28e",hair:"#1c1c20",hairStyle:"spiky",base:"#2a9d8f"}
 };
 function personEquipped(name) {
@@ -2580,7 +2583,7 @@ function setPersonEquipped(name, eq) {
 }
 function avatarSVG(equipped, style) {
   const has = (id) => equipped.includes(id);
-  style = style || {}; let back = "", outfit = style.base || "#e8e8e2", outfitTrim = "", head = "", hand = "", floaters = "", side = ""; const skin = style.skin || "#f0f0ea"; const hairC = style.hair || "#9a9a94";
+  style = style || {dress:true}; let back = "", outfit = style.base || "#e8e8e2", outfitTrim = "", head = "", hand = "", floaters = "", side = ""; const skin = style.skin || "#f0f0ea"; const hairC = style.hair || "#9a9a94";
   if (has("superman-cape")) back = '<path d="M82 78 Q48 140 56 188 L90 188 Q84 128 92 84Z" fill="#b3273a"/><path d="M118 78 Q152 140 144 188 L110 188 Q116 128 108 84Z" fill="#8e1f2e"/>';
   if (has("batman-suit")) { outfit = "#2b2b2e"; outfitTrim = '<ellipse cx="100" cy="108" rx="11" ry="6.5" fill="#f2c94c"/>'; }
   if (has("spider-suit")) { outfit = "#c6283a"; outfitTrim = '<path d="M100 84 L100 154 M74 106 L126 106 M70 130 L130 130" stroke="#7a1826" stroke-width="2"/><circle cx="100" cy="118" r="5" fill="#2b2b2e"/>'; }
@@ -2600,7 +2603,10 @@ function avatarSVG(equipped, style) {
     + '<ellipse cx="100" cy="196" rx="44" ry="7" fill="#000" opacity=".35"/>' + back + side
     + '<ellipse cx="84" cy="190" rx="13" ry="6" fill="#3a3d44"/><ellipse cx="116" cy="190" rx="13" ry="6" fill="#31343b"/>'
     +  '<path d="M88 150 L96 150 L95 186 L86 186Z" fill="' + skin + '"/><path d="M104 150 L112 150 L114 186 L105 186Z" fill="' + skin + '"/>'
-    + '<path d="M78 84 Q100 76 122 84 L132 154 Q100 164 68 154Z" fill="' + outfit + '"/>' + outfitTrim
+    + (style.dress
+        ? '<path d="M78 84 Q100 76 122 84 L132 154 Q100 164 68 154Z" fill="' + outfit + '"/>'
+        : '<path d="M78 84 Q100 76 122 84 L124 118 L76 118Z" fill="' + outfit + '"/>'
+          + '<path d="M78 118 L97 118 L96 152 L80 152Z" fill="#374151"/><path d="M103 118 L122 118 L120 152 L104 152Z" fill="#2e3440"/>') + outfitTrim
     +  '<path d="M78 88 Q58 108 54 132 Q52 142 61 143 Q69 144 72 136 L86 104Z" fill="' + skin + '"/>'
     +  '<path d="M122 88 Q142 108 146 132 Q148 142 139 143 Q131 144 128 136 L114 104Z" fill="' + skin + '"/>'
     + (style.hairStyle === "long" ? '<path d="M70 96 L72 44 Q74 24 100 23 Q126 24 128 44 L130 96 L118 96 L119 56 Q117 38 100 37 Q83 38 81 56 L82 96Z" fill="' + hairC + '"/>' : "")
@@ -2687,7 +2693,9 @@ function openFamily() {
       eq.push(id);
     }
     try { localStorage.setItem("descendants-avatar", JSON.stringify(eq)); } catch {}
+    const st = document.getElementById("person-sheet").scrollTop;
     openFamily();
+    document.getElementById("person-sheet").scrollTop = st;
   }));
   document.getElementById("person-sheet").scrollTop = 0;
   personPrevOverflow = document.body.style.overflow;
@@ -3370,6 +3378,8 @@ if (SYSTEM_DARK.addEventListener) {
 // overallScores()' distinct-rank 3/2/1 among MEMBERS so the parts
 // always sum to the strip total.
 var openPersonName = null;
+var personTab = "profile";
+var personReturnToFamily = false;
 var personReturnFocus = null;
 var personPrevOverflow = "";
 const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][Math.min(n % 10, 4)] || "th");
@@ -3658,7 +3668,8 @@ function renderPersonDetail(p) {
     + galHtml
     + '<div><h2 id="person-name">' + p.name + '</h2>'
     + '<p class="person-context">' + context + '</p></div></div>'
-    + (() => { const ds2 = recordsDataset(); const owned = lootCollection(ds2); const eq = personEquipped(p.name);
+    + '<div class="person-tabs"><button type="button" class="person-tab' + (personTab === "profile" ? ' on' : '') + '" data-ptab="profile">Profile</button><button type="button" class="person-tab' + (personTab === "avatar" ? ' on' : '') + '" data-ptab="avatar">Avatar</button></div>'
+    + (personTab === "avatar" ? (() => { const ds2 = recordsDataset(); const owned = lootCollection(ds2); const eq = personEquipped(p.name);
         return '<section class="person-section"><h3>Avatar</h3>'
           + '<div class="avatar-stage">' + avatarSVG(eq, PERSON_STYLES[p.name]) + '</div>'
           + '<div class="quest-prog">Tap owned loot to equip it on ' + p.name + ' (this device only for now)</div>'
@@ -3668,14 +3679,14 @@ function renderPersonDetail(p) {
                 + (got ? lootIcon(it.id, 34) : '<div class="loot-q" style="font-size:26px">?</div>')
                 + '<div class="ln">' + (got ? it.name : 'Locked') + '</div>'
                 + '<div class="loot-rar rar-' + it.rarity + '">' + it.rarity + '</div></button>';
-            }).join("") + '</div></section>'; })()
-    + section("Today", todayRows)
-    + pointsSection
+            }).join("") + '</div></section>'; })() : "")
+    + (personTab === "profile" ? section("Today", todayRows) : "")
+    + (personTab === "profile" ? pointsSection
     + section("This week", weekRows)
     + section("Last 30 days", monthRows)
     + (spark ? '<section class="person-section"><h3>Steps, last ' + DAYS.length + ' days</h3>' + spark + '</section>' : '')
     + lifetimeSection
-    + recordsSection;
+    + recordsSection : "");
 }
 
 function refreshPersonDetail() {
@@ -3687,6 +3698,7 @@ function refreshPersonDetail() {
   const wasPeek = peekActive;
   if (VIEWER_AHEAD && !wasPeek) applyPeek(true);
   document.getElementById("person-content").innerHTML = renderPersonDetail(p);
+  document.querySelectorAll("[data-ptab]").forEach((btn) => btn.addEventListener("click", () => { personTab = btn.getAttribute("data-ptab"); refreshPersonDetail(); }));
   document.querySelectorAll("[data-loot-person]").forEach((btn) => btn.addEventListener("click", () => {
     const id = btn.getAttribute("data-loot-person");
     const item = LOOT_ITEMS.find((x) => x.id === id);
@@ -3743,6 +3755,8 @@ document.getElementById("lightbox").addEventListener("click", (e) => {
 function openPerson(name, trigger) {
   const p = PEOPLE.find((q) => q.name === name);
   if (!p) return;
+  if (openPersonName === "__family") { personReturnToFamily = true; personTab = "avatar"; }
+  else personTab = "profile";
   openPersonName = name;
   personReturnFocus = trigger || document.activeElement;
   refreshPersonDetail();
@@ -3758,6 +3772,11 @@ function openPerson(name, trigger) {
 function closePerson() {
   const bd = document.getElementById("person-backdrop");
   if (bd.classList.contains("hidden")) return;
+  if (personReturnToFamily && openPersonName !== "__family") {
+    personReturnToFamily = false;
+    openFamily();
+    return;
+  }
   bd.classList.add("hidden");
   openPersonName = null;
   document.body.style.overflow = personPrevOverflow;
