@@ -2452,7 +2452,7 @@ function renderRecords() {
   if (weekBests.length) rows.push({ label: "Most steps in a week",
     name: weekBests[0].name, names: weekBests.slice(0, 2).map((e) => e.name),
     d: weekBests[0].d,
-    top2: weekBests.slice(0, 2).map((e) =>
+    top2: weekBests.slice(0, 3).map((e) =>
       ({ name: e.name, sub: e.name + " \u00b7 week of " + RDAYS[e.d], val: num(e.v) })),
     sub: weekBests[0].name + " \u00b7 week of " + RDAYS[weekBests[0].d],
     val: num(weekBests[0].v) });
