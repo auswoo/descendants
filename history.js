@@ -1349,7 +1349,7 @@ window.HISTORY_DATA = {
     2158,
     7725,
     8098,
-    0
+    70
    ],
    "sleep": [
     null,
@@ -1416,7 +1416,7 @@ window.HISTORY_DATA = {
     78.0,
     74.0,
     75.0,
-    71.0
+    77.0
    ],
    "recovery": [
     null,
@@ -1483,7 +1483,7 @@ window.HISTORY_DATA = {
     74,
     68,
     48,
-    47
+    50
    ],
    "strain": [
     null,
@@ -1684,7 +1684,7 @@ window.HISTORY_DATA = {
     763,
     538,
     521,
-    495
+    651
    ]
   },
   "Jacob": {
@@ -1955,7 +1955,7 @@ window.HISTORY_DATA = {
     13,
     11,
     16,
-    0
+    1
    ],
    "sleepStart": [
     null,
