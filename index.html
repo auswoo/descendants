@@ -2499,8 +2499,18 @@ function lootForWeek(ds, ws) {
   const pool = LOOT_ITEMS.filter((x) => x.rarity === rarity);
   return pool[(h >> 8) % pool.length];
 }
+function welcomeLoot() {
+  let h = 2166136261; const seed = "welcome-descendants";
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  const roll = (h % 1000) / 10;
+  const rarity = roll < 60 ? "common" : roll < 90 ? "rare" : roll < 99 ? "epic" : "legendary";
+  const pool = LOOT_ITEMS.filter((x) => x.rarity === rarity);
+  return pool[(h >> 8) % pool.length];
+}
 function lootCollection(ds) {
   const owned = {};
+  const welcome = welcomeLoot();
+  owned[welcome.id] = 1;
   for (let ws = ds.weekStart; ws >= 0; ws -= 7) {
     if ((ds.isoDays[ws] || "") < "2026-12-28") break;
     const item = lootForWeek(ds, ws);
