@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 29",
    "Dec 30"
   ],
-  "updatedAt": "2026-12-30T19:56:43.364260Z",
-  "updatedTimePT": "11:56 AM PST",
-  "updatedLongPT": "Dec 30, 11:56 AM PST",
+  "updatedAt": "2026-12-30T20:26:34.569883Z",
+  "updatedTimePT": "12:26 PM PST",
+  "updatedLongPT": "Dec 30, 12:26 PM PST",
   "live": true
  },
  "days": [
@@ -7965,7 +7965,7 @@ window.BOARD_DATA = {
     70,
     -1,
     78,
-    null
+    -1
    ],
    "maxhr": [
     112,
@@ -10901,7 +10901,56 @@ window.BOARD_DATA = {
      55,
      50
     ],
-    null
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
    ],
    "sleepStart": [
     142,
@@ -11572,7 +11621,7 @@ window.BOARD_DATA = {
     3.95,
     10.39,
     8.18,
-    11.76,
+    11.93,
     null
    ],
    "hrSeries": [
@@ -12308,7 +12357,7 @@ window.BOARD_DATA = {
     8.16,
     7.43,
     11.44,
-    3.45,
+    3.5,
     null
    ],
    "hrSeries": [
