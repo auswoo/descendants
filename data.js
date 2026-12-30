@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 29",
    "Dec 30"
   ],
-  "updatedAt": "2026-12-30T17:26:52.105748Z",
-  "updatedTimePT": "9:26 AM PST",
-  "updatedLongPT": "Dec 30, 9:26 AM PST",
+  "updatedAt": "2026-12-30T17:56:39.941557Z",
+  "updatedTimePT": "9:56 AM PST",
+  "updatedLongPT": "Dec 30, 9:56 AM PST",
   "live": true
  },
  "days": [
@@ -3949,7 +3949,7 @@ window.BOARD_DATA = {
     3813,
     11933,
     9383,
-    1141
+    1393
    ],
    "stages": [
     [
@@ -4246,8 +4246,8 @@ window.BOARD_DATA = {
      54
     ],
     [
-     5,
-     0,
+     38,
+     33,
      0
     ]
    ],
@@ -4281,7 +4281,7 @@ window.BOARD_DATA = {
     38,
     36,
     39,
-    67
+    34
    ],
    "maxhr": [
     124,
@@ -4345,7 +4345,7 @@ window.BOARD_DATA = {
     1.89,
     6.8,
     4.01,
-    0.56
+    0.69
    ],
    "strain": [
     13,
@@ -4377,7 +4377,7 @@ window.BOARD_DATA = {
     10,
     14,
     14,
-    2
+    3
    ],
    "hrload": [
     10.37,
@@ -4409,7 +4409,7 @@ window.BOARD_DATA = {
     7.73,
     9.1,
     9.54,
-    1.2
+    2.51
    ],
    "hrSeries": [
     [
@@ -5868,21 +5868,21 @@ window.BOARD_DATA = {
      87,
      83,
      94,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     78,
+     75,
+     73,
+     76,
+     71,
+     68,
+     71,
+     65,
+     64,
+     64,
+     66,
+     63,
+     65,
+     62,
+     63,
      null,
      null,
      null,
@@ -7368,22 +7368,22 @@ window.BOARD_DATA = {
      5,
      5,
      5,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
+     5,
+     5,
+     5,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     14,
+     18,
+     23,
+     27,
+     31,
+     35,
      null,
      null,
      null,
@@ -7480,29 +7480,29 @@ window.BOARD_DATA = {
     null
    ],
    "strainYesterday": 14,
-   "strainToday": 2,
+   "strainToday": 3,
    "hrvVsOwnYesterday": "HRV 47 vs own avg 63",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 22457,
-    "dist": 11.37,
+    "steps": 22709,
+    "dist": 11.5,
     "avgSleep": 69.5,
     "avgRecovery": 57,
     "avgHrv": 52.0,
-    "avgStrain": 10.0,
-    "totalStrain": 30,
+    "avgStrain": 10.3,
+    "totalStrain": 31,
     "lowRhr": 55,
     "bestRec": "Dec 28 (68)",
     "bestSleep": "Dec 28 (80)"
    },
    "monthly": {
-    "steps": 251303,
-    "dist": 137.1,
+    "steps": 251555,
+    "dist": 137.23,
     "avgSleep": 68.9,
     "avgRecovery": 62,
     "avgHrv": 62.8,
     "avgStrain": 12.2,
-    "totalStrain": 365,
+    "totalStrain": 366,
     "lowRhr": 49,
     "bestRec": "Dec 16 (91)",
     "bestSleep": "Dec 16 (98)"
@@ -11568,7 +11568,7 @@ window.BOARD_DATA = {
     3.95,
     10.39,
     8.18,
-    10.92,
+    11.09,
     null
    ],
    "hrSeries": [
@@ -12272,7 +12272,7 @@ window.BOARD_DATA = {
     13,
     11,
     16,
-    3,
+    4,
     null
    ],
    "hrload": [
@@ -12304,7 +12304,7 @@ window.BOARD_DATA = {
     8.16,
     7.43,
     11.44,
-    3.2,
+    3.25,
     null
    ],
    "hrSeries": [
@@ -12435,7 +12435,7 @@ window.BOARD_DATA = {
     477,
     null
    ],
-   "strainYesterday": 3,
+   "strainYesterday": 4,
    "strainToday": null,
    "hrvVsOwnYesterday": "HRV 41.478104 vs own avg 43",
    "hrvVsOwnToday": "HRV \u2014",
@@ -12445,8 +12445,8 @@ window.BOARD_DATA = {
     "avgSleep": 79.5,
     "avgRecovery": 68,
     "avgHrv": 43.2,
-    "avgStrain": 9.5,
-    "totalStrain": 19,
+    "avgStrain": 10.0,
+    "totalStrain": 20,
     "lowRhr": 54.0,
     "bestRec": "Dec 28 (72)",
     "bestSleep": "Dec 28 (84.0)"
@@ -12457,8 +12457,8 @@ window.BOARD_DATA = {
     "avgSleep": 75.9,
     "avgRecovery": 66,
     "avgHrv": 43.3,
-    "avgStrain": 11.4,
-    "totalStrain": 206,
+    "avgStrain": 11.5,
+    "totalStrain": 207,
     "lowRhr": 54.0,
     "bestRec": "Dec 18 (75)",
     "bestSleep": "Dec 23 (88.0)"
