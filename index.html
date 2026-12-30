@@ -366,7 +366,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.03em;
 .record-label{font-size:15px;font-weight:600;color:var(--ink)}
 .record-sub{font-size:13px;color:var(--muted);margin-top:2px}
 .record-holder{display:flex;align-items:center;gap:8px}
-.record-avatar{width:28px;height:28px;border-radius:3px;object-fit:cover;border:1px solid var(--photo-border);background:var(--photo-bg)}
+.record-avatar{cursor:pointer;width:28px;height:28px;border-radius:3px;object-fit:cover;border:1px solid var(--photo-border);background:var(--photo-bg)}
 .record-top2{display:block}
 .record-top2-row{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .record-top2-row.second{color:var(--muted)}
@@ -3078,12 +3078,12 @@ function renderRecords() {
   el.innerHTML = grouped.map((r) => {
     if (r.heading) return '<div class="record-group">' + r.heading + '</div>';
     const avatar = (r.names || [r.name]).filter((n) => PHOTOS[n])
-      .map((n) => '<img class="record-avatar" src="' + PHOTOS[n] + '" alt="">').join("");
+      .map((n) => '<img class="record-avatar" data-person="' + n + '" src="' + PHOTOS[n] + '" alt="">').join("");
     if (r.top2) return '<div class="record-row record-top2"><div class="record-label">' +
       r.label + '</div>' + r.top2.map((e, i) =>
         '<div class="record-top2-row' + (i ? " second" : "") + '">' +
-        '<span class="record-holder">' +
-        (PHOTOS[e.name] ? '<img class="record-avatar" src="' + PHOTOS[e.name] + '" alt="">' : "") +
+        '<span class="record-holder" data-person="' + e.name + '">' +
+        (PHOTOS[e.name] ? '<img class="record-avatar" data-person="' + e.name + '" src="' + PHOTOS[e.name] + '" alt="">' : "") +
         '<span>' + e.sub + '</span></span>' +
         '<span class="record-val">' + e.val + '</span></div>').join("") + '</div>';
     return '<div class="record-row"><div><div class="record-label">' + r.label +
@@ -3154,7 +3154,7 @@ function renderRecords() {
       + (who.length
         ? '<div class="ach-earners">' + who.map((e) =>
             '<span class="ach-earner">'
-            + (PHOTOS[e.name] ? '<img src="' + PHOTOS[e.name] + '" alt="">' : "")
+            + (PHOTOS[e.name] ? '<img data-person="' + e.name + '" src="' + PHOTOS[e.name] + '" alt="">' : "")
             + '<span>' + e.name + '</span><span>' + RDAYS[e.d] + '</span></span>').join("") + '</div>'
         : '<div class="ach-locked">Nobody yet' + (locked ? " \u00b7 " + locked : "") + '</div>')
       + '</div>').join("");
