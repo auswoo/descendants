@@ -1423,7 +1423,13 @@ def archive_history(people, dates, path="history.js"):
         for key in HISTORY_KEYS:
             for d, v in zip(dates, person.get(key, [])):
                 if v is not None:
-                    entry[key][idx[d.isoformat()]] = v
+                    j = idx[d.isoformat()]
+                    # Guest steps: keep highest ever seen for finished days
+                    # (timezone re-bucketing must not shrink records).
+                    if key == "steps" and entry["guest"] and entry[key][j] is not None and d < dates[-1]:
+                        entry[key][j] = max(entry[key][j], v)
+                    else:
+                        entry[key][j] = v
     hist = {"days": days, "people": out_people}
     tmp_path = path + ".tmp"
     with open(tmp_path, "w") as f:

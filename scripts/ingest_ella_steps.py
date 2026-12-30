@@ -108,7 +108,15 @@ def load_store(path=STORE_PATH):
 def merge_days(store, incoming, today):
     """Merge validated incoming days into store, prune old, return sorted."""
     merged = dict(store)
-    merged.update(incoming)
+    for date_iso, row in incoming.items():
+        old = merged.get(date_iso)
+        # Finished days keep the highest value ever pushed: after travel,
+        # Apple Health re-buckets steps across timezone day boundaries and
+        # a later push would otherwise shrink a Japan-time day (Ella's
+        # Dec 21, 2026 fell 35,549 -> 29,254 after returning from Japan).
+        if old and date_iso < today.isoformat() and int(old.get("steps") or 0) > row["steps"]:
+            continue
+        merged[date_iso] = row
     cutoff = today - datetime.timedelta(days=PRUNE_OLDER_THAN_DAYS)
     pruned = {}
     for date_iso in sorted(merged):
