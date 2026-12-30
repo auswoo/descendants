@@ -2809,7 +2809,10 @@ function renderRecords() {
     rows.push({ label: "Longest win streak", name: bs.name,
       names: holders.map((h) => h.name), d: Math.max(...holders.map((h) => h.d)),
       sub: holders.map((h) => h.name + " \u00b7 ended " + RDAYS[h.d]).join("  "),
-      val: bs.v + (bs.v === 1 ? " day" : " days") });
+      val: bs.v + (bs.v === 1 ? " day" : " days"),
+      top2: bsAll.filter((e) => e.v > 0).slice(0, 3).map((e) => ({
+        name: e.name, sub: e.name + " \u00b7 ended " + RDAYS[e.d],
+        val: e.v + (e.v === 1 ? " day" : " days") })) });
   }
   // Biggest family steps day
   let fam = null;
@@ -3035,7 +3038,10 @@ function renderRecords() {
     const fmtAvg = (v) => key === "steps" ? num(Math.round(v)) : v.toFixed(1);
     rows.push({ label: "Highest average " + label, name: avgs[0].name,
       names: [avgs[0].name], d: 0, standing: true,
-      sub: avgs[0].name + " \u00b7 lifetime average", val: fmtAvg(avgs[0].v) });
+      sub: avgs[0].name + " \u00b7 lifetime average", val: fmtAvg(avgs[0].v),
+      top2: key === "sleep" ? avgs.slice(0, 5).map((e) => ({
+        name: e.name, sub: e.name + " \u00b7 lifetime average",
+        val: fmtAvg(e.v) })) : undefined });
     const low = avgs[avgs.length - 1];
     rows.push({ label: "Lowest average " + label, name: low.name,
       names: [low.name], d: 0, standing: true,
