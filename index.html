@@ -2843,21 +2843,22 @@ function renderRecords() {
       ({ name: e.name, sub: e.name + " \u00b7 week of " + RDAYS[e.d], val: num(e.v) })),
     sub: weekBests[0].name + " \u00b7 week of " + RDAYS[weekBests[0].d],
     val: num(weekBests[0].v) });
-  // Longest 10k streak, first setter on tie.
-  let best10k = null;
-  RPEOPLE.forEach((pp) => {
-    let run = 0;
+  // Longest 10k streak per person, top 5, first setter on tie.
+  const streakBests = RPEOPLE.map((pp) => {
+    let run = 0, best = null;
     for (let d = 0; d <= RLAST; d++) {
       run = pp.steps && pp.steps[d] != null && pp.steps[d] >= 10000 ? run + 1 : 0;
-      if (run && (!best10k || run > best10k.v ||
-          (run === best10k.v && d - run < best10k.d - best10k.v)))
-        best10k = { v: run, name: pp.name, d };
+      if (run && (!best || run > best.v)) best = { v: run, name: pp.name, d };
     }
-  });
-  if (best10k) rows.push({ label: "Longest 10k streak", name: best10k.name,
-    names: [best10k.name], d: best10k.d,
-    sub: best10k.name + " \u00b7 ended " + RDAYS[best10k.d],
-    val: best10k.v + (best10k.v === 1 ? " day" : " days") });
+    return best;
+  }).filter(Boolean).sort((a, b) => b.v - a.v || a.d - b.d);
+  if (streakBests.length) rows.push({ label: "Longest 10k streak",
+    name: streakBests[0].name, names: [streakBests[0].name], d: streakBests[0].d,
+    sub: streakBests[0].name + " \u00b7 ended " + RDAYS[streakBests[0].d],
+    val: streakBests[0].v + " days",
+    top2: streakBests.slice(0, 5).map((e) => ({
+      name: e.name, sub: e.name + " \u00b7 ended " + RDAYS[e.d],
+      val: e.v + (e.v === 1 ? " day" : " days") })) });
   // Longest sleep, first setter on tie.
   let bestSleepDur = null;
   RMEMBERS.forEach((pp) => {
