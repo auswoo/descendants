@@ -2406,9 +2406,10 @@ function questForWeek(ds, ws, forceType) {
       frac: active.length ? best / active.length : 0 };
   }
   if (type === 2) {
-    const n = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 20000)).length;
-    return { name: "Three people hit a 20k day", done: n >= 3,
-      prog: n + " of 3 people", frac: Math.min(1, n / 3) };
+    const hit = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 20000));
+    return { name: "Three different people hit a 20k day", done: hit.length >= 3,
+      prog: hit.length + " of 3 people" + (hit.length ? ": " + hit.map((pp) => pp.name).join(", ") : ""),
+      frac: Math.min(1, hit.length / 3) };
   }
   if (type === 3) {
     let best = 0;
@@ -2448,9 +2449,10 @@ function questForWeek(ds, ws, forceType) {
       prog: done ? "A guest topped the board" : "No guest has led yet", frac: done ? 1 : 0 };
   }
   if (type === 8) {
-    const n = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 15000)).length;
-    return { name: "Three people hit a 15k day", done: n >= 3,
-      prog: n + " of 3 people", frac: Math.min(1, n / 3) };
+    const hit = active.filter((pp) => idxs.some((d) => pp.steps[d] >= 15000));
+    return { name: "Three different people hit a 15k day", done: hit.length >= 3,
+      prog: hit.length + " of 3 people" + (hit.length ? ": " + hit.map((pp) => pp.name).join(", ") : ""),
+      frac: Math.min(1, hit.length / 3) };
   }
   if (type === 9) {
     const missing = active.reduce((t, pp) => t + idxs.filter((d) => pp.steps[d] == null).length, 0);
