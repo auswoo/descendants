@@ -1369,7 +1369,7 @@ window.HISTORY_DATA = {
     7725,
     8098,
     9128,
-    6512
+    6706
    ],
    "sleep": [
     null,
