@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 29",
    "Dec 30"
   ],
-  "updatedAt": "2026-12-31T04:26:40.358829Z",
-  "updatedTimePT": "8:26 PM PST",
-  "updatedLongPT": "Dec 30, 8:26 PM PST",
+  "updatedAt": "2026-12-31T04:56:50.378052Z",
+  "updatedTimePT": "8:56 PM PST",
+  "updatedLongPT": "Dec 30, 8:56 PM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     14786,
     16329,
     11444,
-    8266
+    8526
    ],
    "stages": [
     [
@@ -530,9 +530,9 @@ window.BOARD_DATA = {
      111
     ],
     [
-     30,
+     28,
      70,
-     49
+     51
     ]
    ],
    "stress": [
@@ -629,7 +629,7 @@ window.BOARD_DATA = {
     7.87,
     8.69,
     6.48,
-    5.63
+    5.77
    ],
    "strain": [
     11,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     7.89,
     8.2,
     15.0,
-    8.42
+    8.66
    ],
    "hrSeries": [
     [
@@ -2187,8 +2187,8 @@ window.BOARD_DATA = {
      114,
      117,
      109,
-     85,
-     null,
+     83,
+     79,
      null,
      null,
      null,
@@ -3654,41 +3654,41 @@ window.BOARD_DATA = {
      9,
      12,
      16,
-     19,
+     20,
      23,
-     26,
+     27,
      30,
-     33,
+     34,
      37,
-     40,
+     41,
      44,
-     47,
-     52,
+     48,
+     53,
      58,
-     63,
+     64,
      69,
      74,
      74,
      72,
-     70,
+     69,
      67,
      65,
      62,
      60,
-     58,
+     57,
      55,
      53,
-     52,
-     50,
-     48,
-     46,
-     44,
-     42,
-     40,
-     38,
-     36,
-     34,
-     32,
+     51,
+     49,
+     47,
+     45,
+     43,
+     41,
+     39,
+     37,
+     35,
+     33,
+     31,
      30,
      null,
      null,
@@ -3768,8 +3768,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 72 vs own avg 61",
    "hrvVsOwnToday": "HRV 52 vs own avg 61",
    "weekly": {
-    "steps": 36039,
-    "dist": 20.8,
+    "steps": 36299,
+    "dist": 20.94,
     "avgSleep": 67.7,
     "avgRecovery": 66,
     "avgHrv": 63.0,
@@ -3780,8 +3780,8 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 29 (94)"
    },
    "monthly": {
-    "steps": 401509,
-    "dist": 218.61,
+    "steps": 401769,
+    "dist": 218.75,
     "avgSleep": 82.6,
     "avgRecovery": 71,
     "avgHrv": 61.1,
@@ -11210,7 +11210,7 @@ window.BOARD_DATA = {
     7725,
     8098,
     9128,
-    6042
+    6060
    ],
    "stages": [
     null,
@@ -11630,7 +11630,7 @@ window.BOARD_DATA = {
     10.39,
     8.18,
     8.87,
-    5.79
+    5.96
    ],
    "hrSeries": [
     null,
@@ -11765,7 +11765,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 91.506065 vs own avg 113",
    "hrvVsOwnToday": "HRV 91.76338 vs own avg 113",
    "weekly": {
-    "steps": 23268,
+    "steps": 23286,
     "dist": 0.0,
     "avgSleep": 75.7,
     "avgRecovery": 50,
@@ -11777,7 +11777,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 29 (77.0)"
    },
    "monthly": {
-    "steps": 193305,
+    "steps": 193323,
     "dist": 0.0,
     "avgSleep": 72.5,
     "avgRecovery": 64,
@@ -12365,7 +12365,7 @@ window.BOARD_DATA = {
     8.16,
     7.43,
     11.44,
-    4.3,
+    4.35,
     null
    ],
    "hrSeries": [
@@ -14522,7 +14522,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Daniel leads steps</b> &mdash; 48,619 vs 36,039 this week (1.3\u00d7).",
+  "<b>Daniel leads steps</b> &mdash; 48,619 vs 36,299 this week (1.3\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 79.5 vs 75.7.",
   "<b>Jacob leads recovery</b> &mdash; avg 68 vs 66.",
   "<b>Bottom line</b> &mdash; Austin leads the last full day; Jacob leads the week."
