@@ -555,7 +555,7 @@ window.HISTORY_DATA = {
     11933,
     9383,
     8041,
-    788
+    902
    ],
    "sleep": [
     82,
@@ -762,7 +762,7 @@ window.HISTORY_DATA = {
     14,
     14,
     14,
-    1
+    2
    ],
    "sleepStart": [
     69,
@@ -1595,7 +1595,7 @@ window.HISTORY_DATA = {
     14,
     12,
     13,
-    14,
+    15,
     null
    ],
    "sleepStart": [
