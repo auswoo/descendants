@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 30",
    "Dec 31"
   ],
-  "updatedAt": "2027-01-01T04:26:35.068780Z",
-  "updatedTimePT": "8:26 PM PST",
-  "updatedLongPT": "Dec 31, 8:26 PM PST",
+  "updatedAt": "2027-01-01T04:57:10.647485Z",
+  "updatedTimePT": "8:57 PM PST",
+  "updatedLongPT": "Dec 31, 8:57 PM PST",
   "live": true
  },
  "days": [
@@ -11210,7 +11210,7 @@ window.BOARD_DATA = {
     8098,
     9128,
     7660,
-    3352
+    4384
    ],
    "stages": [
     null,
@@ -11538,7 +11538,7 @@ window.BOARD_DATA = {
     165,
     168,
     165,
-    149
+    156
    ],
    "dist": [
     null,
@@ -11602,7 +11602,7 @@ window.BOARD_DATA = {
     12,
     13,
     12,
-    6
+    7
    ],
    "hrload": [
     null,
@@ -11634,7 +11634,7 @@ window.BOARD_DATA = {
     8.18,
     8.87,
     8.63,
-    4.02
+    4.51
    ],
    "hrSeries": [
     null,
@@ -11765,29 +11765,29 @@ window.BOARD_DATA = {
     494
    ],
    "strainYesterday": 12,
-   "strainToday": 6,
+   "strainToday": 7,
    "hrvVsOwnYesterday": "HRV 91.76338 vs own avg 112",
    "hrvVsOwnToday": "HRV 96.98719 vs own avg 112",
    "weekly": {
-    "steps": 28238,
+    "steps": 29270,
     "dist": 0.0,
     "avgSleep": 74.0,
     "avgRecovery": 51,
     "avgHrv": 92.8,
-    "avgStrain": 10.8,
-    "totalStrain": 43,
+    "avgStrain": 11.0,
+    "totalStrain": 44,
     "lowRhr": 52.0,
     "bestRec": "Dec 29 (52)",
     "bestSleep": "Dec 29 (77.0)"
    },
    "monthly": {
-    "steps": 198275,
+    "steps": 199307,
     "dist": 0.0,
     "avgSleep": 72.3,
     "avgRecovery": 64,
     "avgHrv": 111.8,
-    "avgStrain": 12.0,
-    "totalStrain": 240,
+    "avgStrain": 12.1,
+    "totalStrain": 241,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (82)",
     "bestSleep": "Dec 22 (87.0)"
@@ -11954,7 +11954,7 @@ window.BOARD_DATA = {
     13743,
     544,
     null,
-    2927
+    3022
    ],
    "stages": [
     null,
@@ -12374,7 +12374,7 @@ window.BOARD_DATA = {
     11.44,
     9.71,
     null,
-    4.43
+    4.56
    ],
    "hrSeries": [
     null,
@@ -12509,7 +12509,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV 49.649113 vs own avg 44",
    "weekly": {
-    "steps": 17214,
+    "steps": 17309,
     "dist": 0.0,
     "avgSleep": 78.0,
     "avgRecovery": 69,
@@ -12521,7 +12521,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 28 (84.0)"
    },
    "monthly": {
-    "steps": 199588,
+    "steps": 199683,
     "dist": 0.0,
     "avgSleep": 75.9,
     "avgRecovery": 66,
