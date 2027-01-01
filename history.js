@@ -66,7 +66,8 @@ window.HISTORY_DATA = {
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "people": {
   "Austin": {
@@ -138,7 +139,8 @@ window.HISTORY_DATA = {
     16329,
     11444,
     9596,
-    6771
+    6771,
+    null
    ],
    "sleep": [
     53,
@@ -207,7 +209,8 @@ window.HISTORY_DATA = {
     29,
     94,
     80,
-    79
+    79,
+    null
    ],
    "recovery": [
     44,
@@ -276,7 +279,8 @@ window.HISTORY_DATA = {
     46,
     87,
     63,
-    63
+    63,
+    null
    ],
    "strain": [
     10,
@@ -345,7 +349,8 @@ window.HISTORY_DATA = {
     13,
     20,
     16,
-    10
+    10,
+    null
    ],
    "sleepStart": [
     1407,
@@ -414,7 +419,8 @@ window.HISTORY_DATA = {
     366,
     60,
     159,
-    103
+    103,
+    null
    ],
    "sleepEnd": [
     452,
@@ -483,7 +489,8 @@ window.HISTORY_DATA = {
     407,
     535,
     538,
-    496
+    496,
+    null
    ]
   },
   "Jordan": {
@@ -555,7 +562,8 @@ window.HISTORY_DATA = {
     11933,
     9383,
     8041,
-    4278
+    4278,
+    null
    ],
    "sleep": [
     82,
@@ -624,7 +632,8 @@ window.HISTORY_DATA = {
     80,
     59,
     55,
-    72
+    72,
+    null
    ],
    "recovery": [
     79,
@@ -665,35 +674,36 @@ window.HISTORY_DATA = {
     null,
     27,
     19,
+    74,
+    49,
     75,
-    50,
-    76,
     70,
-    65,
-    75,
-    68,
-    44,
+    64,
+    74,
+    67,
+    43,
     78,
     83,
-    89,
-    77,
+    88,
+    76,
     35,
     90,
     58,
-    77,
-    77,
-    62,
-    77,
-    54,
+    76,
+    76,
+    61,
+    76,
+    53,
     38,
-    57,
     56,
-    64,
+    56,
+    63,
     35,
-    68,
+    67,
+    44,
     45,
-    45,
-    59
+    58,
+    null
    ],
    "strain": [
     17,
@@ -762,7 +772,8 @@ window.HISTORY_DATA = {
     14,
     14,
     14,
-    8
+    8,
+    null
    ],
    "sleepStart": [
     69,
@@ -831,7 +842,8 @@ window.HISTORY_DATA = {
     204,
     89,
     202,
-    134
+    134,
+    null
    ],
    "sleepEnd": [
     504,
@@ -900,7 +912,8 @@ window.HISTORY_DATA = {
     615,
     465,
     759,
-    495
+    495,
+    null
    ]
   },
   "Ethan": {
@@ -972,7 +985,8 @@ window.HISTORY_DATA = {
     null,
     6011,
     null,
-    7631
+    7631,
+    null
    ],
    "sleep": [
     86,
@@ -1041,7 +1055,8 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    59
+    59,
+    null
    ],
    "recovery": [
     69,
@@ -1084,11 +1099,11 @@ window.HISTORY_DATA = {
     67,
     86,
     71,
-    53,
+    54,
     49,
     82,
     68,
-    78,
+    79,
     66,
     71,
     null,
@@ -1104,9 +1119,10 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    58,
+    59,
     null,
     22,
+    null,
     null,
     null,
     null,
@@ -1179,7 +1195,8 @@ window.HISTORY_DATA = {
     null,
     6,
     null,
-    9
+    9,
+    null
    ],
    "sleepStart": [
     264,
@@ -1248,7 +1265,8 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    535
+    535,
+    null
    ],
    "sleepEnd": [
     630,
@@ -1317,7 +1335,8 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    935
+    935,
+    null
    ]
   },
   "Jadon": {
@@ -1389,7 +1408,8 @@ window.HISTORY_DATA = {
     8098,
     9128,
     7660,
-    4731
+    4799,
+    null
    ],
    "sleep": [
     null,
@@ -1458,7 +1478,8 @@ window.HISTORY_DATA = {
     75.0,
     77.0,
     75.0,
-    69.0
+    69.0,
+    null
    ],
    "recovery": [
     null,
@@ -1527,7 +1548,8 @@ window.HISTORY_DATA = {
     50,
     52,
     51,
-    51
+    51,
+    null
    ],
    "strain": [
     null,
@@ -1596,7 +1618,8 @@ window.HISTORY_DATA = {
     12,
     13,
     12,
-    8
+    9,
+    null
    ],
    "sleepStart": [
     null,
@@ -1665,7 +1688,8 @@ window.HISTORY_DATA = {
     76,
     80,
     205,
-    128
+    128,
+    null
    ],
    "sleepEnd": [
     null,
@@ -1734,7 +1758,8 @@ window.HISTORY_DATA = {
     521,
     651,
     758,
-    494
+    494,
+    null
    ]
   },
   "Jacob": {
@@ -1806,7 +1831,8 @@ window.HISTORY_DATA = {
     13743,
     544,
     null,
-    3128
+    3243,
+    null
    ],
    "sleep": [
     null,
@@ -1875,7 +1901,8 @@ window.HISTORY_DATA = {
     84.0,
     75.0,
     null,
-    75.0
+    75.0,
+    null
    ],
    "recovery": [
     null,
@@ -1944,7 +1971,8 @@ window.HISTORY_DATA = {
     72,
     64,
     null,
-    70
+    70,
+    null
    ],
    "strain": [
     null,
@@ -2013,7 +2041,8 @@ window.HISTORY_DATA = {
     16,
     10,
     null,
-    7
+    7,
+    null
    ],
    "sleepStart": [
     null,
@@ -2082,7 +2111,8 @@ window.HISTORY_DATA = {
     94,
     86,
     null,
-    117
+    117,
+    null
    ],
    "sleepEnd": [
     null,
@@ -2151,7 +2181,8 @@ window.HISTORY_DATA = {
     503,
     477,
     null,
-    489
+    489,
+    null
    ]
   },
   "Ella": {
@@ -2223,9 +2254,11 @@ window.HISTORY_DATA = {
     5723,
     1675,
     1949,
-    1848
+    1848,
+    null
    ],
    "sleep": [
+    null,
     null,
     null,
     null,
@@ -2361,9 +2394,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "strain": [
+    null,
     null,
     null,
     null,
@@ -2499,9 +2534,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "sleepEnd": [
+    null,
     null,
     null,
     null,
@@ -2640,9 +2677,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "sleep": [
+    null,
     null,
     null,
     null,
@@ -2778,9 +2817,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "strain": [
+    null,
     null,
     null,
     null,
@@ -2916,9 +2957,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "sleepEnd": [
+    null,
     null,
     null,
     null,
@@ -3057,9 +3100,11 @@ window.HISTORY_DATA = {
     17283,
     15624,
     20568,
-    8181
+    9364,
+    0
    ],
    "sleep": [
+    null,
     null,
     null,
     null,
@@ -3195,9 +3240,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "strain": [
+    null,
     null,
     null,
     null,
@@ -3333,9 +3380,11 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
+    null,
     null
    ],
    "sleepEnd": [
+    null,
     null,
     null,
     null,
