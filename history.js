@@ -1618,7 +1618,7 @@ window.HISTORY_DATA = {
     12,
     13,
     12,
-    10,
+    11,
     null
    ],
    "sleepStart": [
