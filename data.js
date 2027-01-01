@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 30",
    "Dec 31"
   ],
-  "updatedAt": "2027-01-01T07:26:30.865996Z",
-  "updatedTimePT": "11:26 PM PST",
-  "updatedLongPT": "Dec 31, 11:26 PM PST",
+  "updatedAt": "2027-01-01T07:57:14.108011Z",
+  "updatedTimePT": "11:57 PM PST",
+  "updatedLongPT": "Dec 31, 11:57 PM PST",
   "live": true
  },
  "days": [
@@ -11602,7 +11602,7 @@ window.BOARD_DATA = {
     12,
     13,
     12,
-    7
+    8
    ],
    "hrload": [
     null,
@@ -11634,7 +11634,7 @@ window.BOARD_DATA = {
     8.18,
     8.87,
     8.63,
-    5.11
+    5.23
    ],
    "hrSeries": [
     null,
@@ -11765,7 +11765,7 @@ window.BOARD_DATA = {
     494
    ],
    "strainYesterday": 12,
-   "strainToday": 7,
+   "strainToday": 8,
    "hrvVsOwnYesterday": "HRV 91.76338 vs own avg 112",
    "hrvVsOwnToday": "HRV 96.98719 vs own avg 112",
    "weekly": {
@@ -11774,8 +11774,8 @@ window.BOARD_DATA = {
     "avgSleep": 74.0,
     "avgRecovery": 51,
     "avgHrv": 92.8,
-    "avgStrain": 11.0,
-    "totalStrain": 44,
+    "avgStrain": 11.3,
+    "totalStrain": 45,
     "lowRhr": 52.0,
     "bestRec": "Dec 29 (52)",
     "bestSleep": "Dec 29 (77.0)"
@@ -11787,7 +11787,7 @@ window.BOARD_DATA = {
     "avgRecovery": 64,
     "avgHrv": 111.8,
     "avgStrain": 12.1,
-    "totalStrain": 241,
+    "totalStrain": 242,
     "lowRhr": 46.0,
     "bestRec": "Dec 13 (82)",
     "bestSleep": "Dec 22 (87.0)"
@@ -11954,7 +11954,7 @@ window.BOARD_DATA = {
     13743,
     544,
     null,
-    3033
+    3128
    ],
    "stages": [
     null,
@@ -12374,7 +12374,7 @@ window.BOARD_DATA = {
     11.44,
     9.71,
     null,
-    5.58
+    5.72
    ],
    "hrSeries": [
     null,
@@ -12509,7 +12509,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV 49.649113 vs own avg 44",
    "weekly": {
-    "steps": 17320,
+    "steps": 17415,
     "dist": 0.0,
     "avgSleep": 78.0,
     "avgRecovery": 69,
@@ -12521,7 +12521,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 28 (84.0)"
    },
    "monthly": {
-    "steps": 199694,
+    "steps": 199789,
     "dist": 0.0,
     "avgSleep": 75.9,
     "avgRecovery": 66,
