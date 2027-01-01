@@ -138,7 +138,7 @@ window.HISTORY_DATA = {
     16329,
     11444,
     9596,
-    3019
+    3539
    ],
    "sleep": [
     53,
@@ -345,7 +345,7 @@ window.HISTORY_DATA = {
     13,
     20,
     16,
-    6
+    7
    ],
    "sleepStart": [
     1407,
@@ -972,7 +972,7 @@ window.HISTORY_DATA = {
     null,
     6011,
     null,
-    117
+    7204
    ],
    "sleep": [
     86,
@@ -1041,7 +1041,7 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    null
+    59
    ],
    "recovery": [
     69,
@@ -1179,7 +1179,7 @@ window.HISTORY_DATA = {
     null,
     6,
     null,
-    0
+    8
    ],
    "sleepStart": [
     264,
@@ -1248,7 +1248,7 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    null
+    535
    ],
    "sleepEnd": [
     630,
@@ -1317,7 +1317,7 @@ window.HISTORY_DATA = {
     null,
     null,
     null,
-    null
+    935
    ]
   },
   "Jadon": {
