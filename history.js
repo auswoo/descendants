@@ -140,7 +140,7 @@ window.HISTORY_DATA = {
     11444,
     9596,
     7032,
-    1787
+    3436
    ],
    "sleep": [
     53,
@@ -350,7 +350,7 @@ window.HISTORY_DATA = {
     20,
     16,
     12,
-    4
+    5
    ],
    "sleepStart": [
     1407,
@@ -563,7 +563,7 @@ window.HISTORY_DATA = {
     9383,
     8041,
     5193,
-    298
+    317
    ],
    "sleep": [
     82,
@@ -633,7 +633,7 @@ window.HISTORY_DATA = {
     59,
     55,
     72,
-    null
+    85
    ],
    "recovery": [
     79,
@@ -677,17 +677,17 @@ window.HISTORY_DATA = {
     74,
     49,
     75,
-    70,
+    69,
     64,
     74,
     67,
     43,
     78,
-    83,
+    82,
     88,
     76,
     35,
-    90,
+    89,
     58,
     76,
     76,
@@ -701,9 +701,9 @@ window.HISTORY_DATA = {
     35,
     67,
     44,
-    45,
+    44,
     59,
-    null
+    79
    ],
    "strain": [
     17,
@@ -843,7 +843,7 @@ window.HISTORY_DATA = {
     89,
     202,
     134,
-    null
+    211
    ],
    "sleepEnd": [
     504,
@@ -913,7 +913,7 @@ window.HISTORY_DATA = {
     465,
     759,
     495,
-    null
+    649
    ]
   },
   "Ethan": {
@@ -2041,7 +2041,7 @@ window.HISTORY_DATA = {
     16,
     10,
     null,
-    8,
+    9,
     null
    ],
    "sleepStart": [
