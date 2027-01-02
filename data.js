@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 31",
    "Jan 1"
   ],
-  "updatedAt": "2027-01-02T06:56:30.634526Z",
-  "updatedTimePT": "10:56 PM PST",
-  "updatedLongPT": "Jan 1, 10:56 PM PST",
+  "updatedAt": "2027-01-02T07:26:41.707586Z",
+  "updatedTimePT": "11:26 PM PST",
+  "updatedLongPT": "Jan 1, 11:26 PM PST",
   "live": true
  },
  "days": [
@@ -233,7 +233,7 @@ window.BOARD_DATA = {
     11444,
     9596,
     7032,
-    8040
+    8053
    ],
    "stages": [
     [
@@ -530,9 +530,9 @@ window.BOARD_DATA = {
      70
     ],
     [
-     12,
+     11,
      34,
-     27
+     28
     ]
    ],
    "stress": [
@@ -629,7 +629,7 @@ window.BOARD_DATA = {
     6.48,
     6.34,
     3.79,
-    4.27
+    4.28
    ],
    "strain": [
     11,
@@ -693,7 +693,7 @@ window.BOARD_DATA = {
     15.0,
     10.83,
     8.03,
-    6.91
+    7.13
    ],
    "hrSeries": [
     [
@@ -2191,9 +2191,9 @@ window.BOARD_DATA = {
      76,
      70,
      73,
-     68,
-     null,
-     null,
+     69,
+     74,
+     67,
      null
     ]
    ],
@@ -3653,28 +3653,28 @@ window.BOARD_DATA = {
      7,
      8,
      9,
-     10,
      11,
+     12,
      13,
      14,
-     15,
      16,
      17,
      18,
      19,
      21,
      22,
+     23,
      25,
-     28,
-     32,
+     29,
+     33,
      36,
      39,
      38,
      37,
      36,
      35,
+     34,
      33,
-     32,
      31,
      30,
      29,
@@ -3683,6 +3683,7 @@ window.BOARD_DATA = {
      26,
      25,
      24,
+     23,
      22,
      21,
      20,
@@ -3693,8 +3694,7 @@ window.BOARD_DATA = {
      14,
      13,
      12,
-     null,
-     null,
+     11,
      null,
      null
     ]
@@ -3768,8 +3768,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 54 vs own avg 61",
    "hrvVsOwnToday": "HRV 44 vs own avg 61",
    "weekly": {
-    "steps": 52441,
-    "dist": 29.57,
+    "steps": 52454,
+    "dist": 29.58,
     "avgSleep": 70.8,
     "avgRecovery": 62,
     "avgHrv": 57.4,
@@ -3780,8 +3780,8 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 29 (94)"
    },
    "monthly": {
-    "steps": 401018,
-    "dist": 217.88,
+    "steps": 401031,
+    "dist": 217.89,
     "avgSleep": 81.8,
     "avgRecovery": 71,
     "avgHrv": 60.6,
@@ -11108,7 +11108,7 @@ window.BOARD_DATA = {
     9128,
     7660,
     6185,
-    9375
+    9450
    ],
    "stages": [
     null,
@@ -11536,7 +11536,7 @@ window.BOARD_DATA = {
     8.87,
     8.63,
     7.53,
-    9.46
+    9.7
    ],
    "hrSeries": [
     null,
@@ -11671,7 +11671,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 96.98719 vs own avg 112",
    "hrvVsOwnToday": "HRV 109.711235 vs own avg 112",
    "weekly": {
-    "steps": 40446,
+    "steps": 40521,
     "dist": 0.0,
     "avgSleep": 74.8,
     "avgRecovery": 54,
@@ -11683,7 +11683,7 @@ window.BOARD_DATA = {
     "bestSleep": "Jan 1 (78.0)"
    },
    "monthly": {
-    "steps": 210483,
+    "steps": 210558,
     "dist": 0.0,
     "avgSleep": 72.6,
     "avgRecovery": 64,
@@ -11856,7 +11856,7 @@ window.BOARD_DATA = {
     544,
     null,
     3837,
-    2571
+    2646
    ],
    "stages": [
     null,
@@ -12280,7 +12280,7 @@ window.BOARD_DATA = {
     9.71,
     null,
     6.96,
-    4.02
+    4.13
    ],
    "hrSeries": [
     null,
@@ -12415,7 +12415,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 49.649113 vs own avg 44",
    "hrvVsOwnToday": "HRV 59.04092 vs own avg 44",
    "weekly": {
-    "steps": 20695,
+    "steps": 20770,
     "dist": 0.0,
     "avgSleep": 78.3,
     "avgRecovery": 71,
@@ -12427,7 +12427,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 28 (84.0)"
    },
    "monthly": {
-    "steps": 203069,
+    "steps": 203144,
     "dist": 0.0,
     "avgSleep": 76.1,
     "avgRecovery": 66,
@@ -14436,7 +14436,7 @@ window.BOARD_DATA = {
   }
  ],
  "summary": [
-  "<b>Daniel leads steps</b> &mdash; 72,416 vs 52,441 this week (1.4\u00d7).",
+  "<b>Daniel leads steps</b> &mdash; 72,416 vs 52,454 this week (1.4\u00d7).",
   "<b>Jacob leads sleep</b> &mdash; avg 78.3 vs 74.8.",
   "<b>Jacob leads recovery</b> &mdash; avg 71 vs 62.",
   "<b>Bottom line</b> &mdash; Jacob leads the last full day; Jacob leads the week."
