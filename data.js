@@ -34,9 +34,9 @@ window.BOARD_DATA = {
    "Dec 31",
    "Jan 1"
   ],
-  "updatedAt": "2027-01-02T06:26:38.714345Z",
-  "updatedTimePT": "10:26 PM PST",
-  "updatedLongPT": "Jan 1, 10:26 PM PST",
+  "updatedAt": "2027-01-02T06:43:44.333814Z",
+  "updatedTimePT": "10:43 PM PST",
+  "updatedLongPT": "Jan 1, 10:43 PM PST",
   "live": true
  },
  "days": [
@@ -11536,7 +11536,7 @@ window.BOARD_DATA = {
     8.87,
     8.63,
     7.53,
-    9.22
+    9.36
    ],
    "hrSeries": [
     null,
@@ -11856,7 +11856,7 @@ window.BOARD_DATA = {
     544,
     null,
     3837,
-    2517
+    2570
    ],
    "stages": [
     null,
@@ -12280,7 +12280,7 @@ window.BOARD_DATA = {
     9.71,
     null,
     6.96,
-    3.53
+    3.98
    ],
    "hrSeries": [
     null,
@@ -12415,7 +12415,7 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV 49.649113 vs own avg 44",
    "hrvVsOwnToday": "HRV 59.04092 vs own avg 44",
    "weekly": {
-    "steps": 20641,
+    "steps": 20694,
     "dist": 0.0,
     "avgSleep": 78.3,
     "avgRecovery": 71,
@@ -12427,7 +12427,7 @@ window.BOARD_DATA = {
     "bestSleep": "Dec 28 (84.0)"
    },
    "monthly": {
-    "steps": 203015,
+    "steps": 203068,
     "dist": 0.0,
     "avgSleep": 76.1,
     "avgRecovery": 66,
@@ -12600,7 +12600,7 @@ window.BOARD_DATA = {
     1675,
     1949,
     2010,
-    730
+    1334
    ],
    "stages": [
     null,
@@ -12880,7 +12880,7 @@ window.BOARD_DATA = {
     0.69,
     0.88,
     0.89,
-    0.31
+    0.55
    ],
    "strain": [
     null,
@@ -13079,8 +13079,8 @@ window.BOARD_DATA = {
    "hrvVsOwnYesterday": "HRV \u2014",
    "hrvVsOwnToday": "HRV \u2014",
    "weekly": {
-    "steps": 12087,
-    "dist": 4.99,
+    "steps": 12691,
+    "dist": 5.23,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
@@ -13091,8 +13091,8 @@ window.BOARD_DATA = {
     "bestSleep": "\u2014"
    },
    "monthly": {
-    "steps": 336405,
-    "dist": 131.44,
+    "steps": 337009,
+    "dist": 131.68,
     "avgSleep": null,
     "avgRecovery": null,
     "avgHrv": null,
